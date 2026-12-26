@@ -1,0 +1,1958 @@
+evaluation,id,group,y,A,B,primary_included
+primary,18:2,Insert BNC.,1,1,1,True
+primary,72:7,Insert BNC.,1,0,0,True
+primary,78:10,Insert BNC.,1,1,0,True
+primary,84:6,Insert BNC.,1,1,1,True
+primary,87:11,Insert BNC.,0,1,1,True
+primary,87:13,Insert BNC.,1,0,0,True
+primary,113:6,Insert BNC.,1,0,0,True
+primary,127:4,Insert BNC.,1,0,0,True
+primary,140:11,Insert BNC.,0,1,1,True
+primary,140:12,Insert BNC.,1,1,1,True
+primary,2:4,Insert BNC.,0,1,1,True
+primary,2:6,Insert BNC.,1,0,0,True
+primary,63:2,Insert BNC.,1,0,0,True
+primary,66:14,Insert BNC.,1,0,0,True
+primary,69:26,Insert BNC.,0,0,0,True
+primary,69:27,Insert BNC.,0,0,1,True
+primary,69:28,Insert BNC.,0,1,1,True
+primary,69:29,Insert BNC.,0,1,1,True
+primary,88:3,Insert BNC.,1,1,1,True
+primary,90:2,Insert BNC.,1,0,0,True
+primary,107:12,Insert BNC.,0,0,0,True
+primary,107:14,Insert BNC.,0,1,1,True
+primary,107:17,Insert BNC.,0,1,1,True
+primary,107:19,Insert BNC.,1,0,1,True
+primary,121:2,Insert BNC.,1,1,0,True
+primary,132:2,Insert BNC.,1,1,1,True
+primary,146:19,Insert BNC.,1,1,0,True
+primary,4:2,Insert BNC.,1,1,1,True
+primary,9:7,Insert BNC.,1,0,0,True
+primary,13:2,Insert BNC.,1,1,1,True
+primary,26:2,Insert BNC.,1,0,0,True
+primary,34:12,Insert BNC.,1,0,0,True
+primary,38:11,Insert BNC.,1,1,0,True
+primary,45:2,Insert BNC.,1,1,1,True
+primary,46:25,Insert BNC.,0,0,1,True
+primary,46:27,Insert BNC.,1,0,1,True
+primary,52:2,Insert BNC.,0,1,0,True
+primary,52:7,Insert BNC.,1,1,1,True
+primary,54:36,Insert BNC.,0,0,1,True
+primary,54:39,Insert BNC.,1,1,1,True
+primary,55:12,Insert BNC.,1,0,0,True
+primary,71:8,Insert BNC.,1,1,1,True
+primary,101:23,Insert BNC.,1,1,0,True
+primary,104:14,Insert BNC.,1,0,0,True
+primary,131:23,Insert BNC.,1,0,0,True
+primary,3:40,Insert BNC.,0,0,0,True
+primary,3:41,Insert BNC.,1,1,1,True
+primary,5:2,Insert BNC.,1,0,0,True
+primary,6:4,Insert BNC.,1,1,1,True
+primary,15:8,Insert BNC.,1,0,1,True
+primary,19:2,Insert BNC.,1,1,0,True
+primary,22:16,Insert BNC.,0,0,0,True
+primary,22:19,Insert BNC.,1,1,1,True
+primary,23:2,Insert BNC.,0,1,1,True
+primary,23:3,Insert BNC.,1,1,1,True
+primary,49:31,Insert BNC.,0,1,1,True
+primary,49:34,Insert BNC.,1,1,1,True
+primary,57:2,Insert BNC.,0,1,0,True
+primary,57:5,Insert BNC.,0,1,1,True
+primary,58:2,Insert BNC.,1,1,1,True
+primary,75:13,Insert BNC.,0,1,1,True
+primary,75:14,Insert BNC.,0,1,1,True
+primary,102:6,Insert BNC.,0,1,0,True
+primary,102:7,Insert BNC.,1,0,0,True
+primary,108:16,Insert BNC.,0,1,1,True
+primary,108:17,Insert BNC.,0,0,0,True
+primary,108:19,Insert BNC.,1,0,1,True
+primary,109:11,Insert BNC.,1,0,0,True
+primary,112:30,Insert BNC.,0,0,1,True
+primary,112:31,Insert BNC.,1,1,1,True
+primary,118:16,Insert BNC.,1,0,0,True
+primary,122:8,Insert BNC.,1,1,1,True
+primary,129:2,Insert BNC.,0,0,0,True
+primary,129:3,Insert BNC.,1,0,1,True
+primary,134:11,Insert BNC.,1,0,1,True
+primary,30:6,Insert BNC.,1,1,1,True
+primary,40:16,Insert BNC.,0,1,1,True
+primary,44:15,Insert BNC.,1,0,0,True
+primary,53:2,Insert BNC.,1,0,0,True
+primary,99:21,Insert BNC.,1,1,0,True
+primary,117:10,Insert BNC.,1,0,0,True
+primary,138:17,Insert BNC.,0,0,0,True
+primary,144:4,Insert BNC.,0,1,1,True
+primary,144:5,Insert BNC.,1,0,0,True
+primary,147:14,Insert BNC.,1,1,1,True
+primary,4:4,Insert D-SUB.,0,0,0,True
+primary,9:31,Insert D-SUB.,1,1,1,True
+primary,13:36,Insert D-SUB.,1,0,0,True
+primary,34:16,Insert D-SUB.,1,0,0,True
+primary,46:2,Insert D-SUB.,1,0,0,True
+primary,54:14,Insert D-SUB.,0,1,1,True
+primary,55:21,Insert D-SUB.,1,1,0,True
+primary,62:2,Insert D-SUB.,1,1,0,True
+primary,71:5,Insert D-SUB.,0,0,0,True
+primary,71:6,Insert D-SUB.,1,0,0,True
+primary,101:25,Insert D-SUB.,1,0,0,True
+primary,104:4,Insert D-SUB.,1,1,1,True
+primary,126:14,Insert D-SUB.,1,0,1,True
+primary,131:25,Insert D-SUB.,1,1,1,True
+primary,5:8,Insert D-SUB.,1,0,1,True
+primary,6:6,Insert D-SUB.,1,1,1,True
+primary,15:20,Insert D-SUB.,1,0,0,True
+primary,19:4,Insert D-SUB.,1,1,1,True
+primary,20:6,Insert D-SUB.,1,0,1,True
+primary,22:21,Insert D-SUB.,1,1,1,True
+primary,49:7,Insert D-SUB.,1,0,0,True
+primary,58:6,Insert D-SUB.,1,1,0,True
+primary,82:4,Insert D-SUB.,1,1,1,True
+primary,94:2,Insert D-SUB.,1,1,1,True
+primary,102:11,Insert D-SUB.,0,1,1,True
+primary,102:12,Insert D-SUB.,1,0,1,True
+primary,108:33,Insert D-SUB.,0,1,1,True
+primary,108:34,Insert D-SUB.,0,0,0,True
+primary,108:35,Insert D-SUB.,0,0,0,True
+primary,109:13,Insert D-SUB.,1,1,1,True
+primary,112:8,Insert D-SUB.,0,0,0,True
+primary,118:22,Insert D-SUB.,1,0,0,True
+primary,122:25,Insert D-SUB.,1,1,0,True
+primary,129:5,Insert D-SUB.,1,1,1,True
+primary,134:13,Insert D-SUB.,1,1,1,True
+primary,18:4,Insert Ethernet.,1,1,1,True
+primary,24:6,Insert Ethernet.,1,0,0,True
+primary,31:4,Insert Ethernet.,0,1,1,True
+primary,31:5,Insert Ethernet.,1,1,1,True
+primary,39:8,Insert Ethernet.,0,0,1,True
+primary,39:9,Insert Ethernet.,1,1,1,True
+primary,78:14,Insert Ethernet.,1,1,1,True
+primary,84:4,Insert Ethernet.,1,0,0,True
+primary,87:9,Insert Ethernet.,1,1,1,True
+primary,113:16,Insert Ethernet.,0,0,0,True
+primary,127:31,Insert Ethernet.,1,1,1,True
+primary,140:9,Insert Ethernet.,1,1,1,True
+primary,2:10,Insert Ethernet.,0,1,1,True
+primary,2:11,Insert Ethernet.,0,0,0,True
+primary,2:12,Insert Ethernet.,1,0,0,True
+primary,43:3,Insert Ethernet.,1,1,1,True
+primary,66:10,Insert Ethernet.,1,1,1,True
+primary,69:9,Insert Ethernet.,1,0,0,True
+primary,88:21,Insert Ethernet.,1,1,1,True
+primary,90:4,Insert Ethernet.,1,1,1,True
+primary,107:2,Insert Ethernet.,1,0,0,True
+primary,121:6,Insert Ethernet.,0,0,0,True
+primary,121:9,Insert Ethernet.,1,1,0,True
+primary,146:8,Insert Ethernet.,1,1,0,True
+primary,4:12,Insert Ethernet.,1,1,0,True
+primary,9:13,Insert Ethernet.,1,0,0,True
+primary,13:11,Insert Ethernet.,1,0,0,True
+primary,26:12,Insert Ethernet.,1,1,1,True
+primary,34:4,Insert Ethernet.,1,1,1,True
+primary,38:27,Insert Ethernet.,1,1,1,True
+primary,46:6,Insert Ethernet.,0,0,1,True
+primary,54:45,Insert Ethernet.,1,0,1,True
+primary,55:5,Insert Ethernet.,0,0,1,True
+primary,55:6,Insert Ethernet.,1,1,0,True
+primary,62:34,Insert Ethernet.,0,1,0,True
+primary,62:36,Insert Ethernet.,1,1,1,True
+primary,71:10,Insert Ethernet.,0,0,1,True
+primary,71:13,Insert Ethernet.,1,1,1,True
+primary,131:21,Insert Ethernet.,1,1,0,True
+primary,3:2,Insert Ethernet.,0,0,1,True
+primary,5:6,Insert Ethernet.,1,1,1,True
+primary,15:2,Insert Ethernet.,1,1,1,True
+primary,19:13,Insert Ethernet.,0,0,1,True
+primary,20:4,Insert Ethernet.,1,1,1,True
+primary,22:39,Insert Ethernet.,1,1,1,True
+primary,23:7,Insert Ethernet.,1,1,1,True
+primary,49:2,Insert Ethernet.,0,0,1,True
+primary,49:5,Insert Ethernet.,1,1,1,True
+primary,58:8,Insert Ethernet.,1,1,1,True
+primary,93:2,Insert Ethernet.,0,1,1,True
+primary,102:9,Insert Ethernet.,1,0,0,True
+primary,108:29,Insert Ethernet.,1,0,0,True
+primary,109:15,Insert Ethernet.,1,1,1,True
+primary,112:13,Insert Ethernet.,1,0,1,True
+primary,118:2,Insert Ethernet.,1,1,1,True
+primary,122:2,Insert Ethernet.,1,1,0,True
+primary,134:5,Insert Ethernet.,0,1,1,True
+primary,134:6,Insert Ethernet.,1,1,0,True
+primary,30:2,Insert Ethernet.,1,0,1,True
+primary,44:4,Insert Ethernet.,1,0,0,True
+primary,51:4,Insert Ethernet.,1,0,1,True
+primary,99:6,Insert Ethernet.,0,1,1,True
+primary,99:10,Insert Ethernet.,1,1,1,True
+primary,117:24,Insert Ethernet.,1,0,0,True
+primary,119:2,Insert Ethernet.,0,1,1,True
+primary,119:3,Insert Ethernet.,0,1,1,True
+primary,138:6,Insert Ethernet.,1,0,1,True
+primary,144:7,Insert Ethernet.,1,1,1,True
+primary,147:8,Insert Ethernet.,0,0,0,True
+primary,147:43,Insert Ethernet.,0,1,1,True
+primary,31:8,Insert USB.,0,1,1,True
+primary,31:9,Insert USB.,0,0,0,True
+primary,72:3,Insert USB.,1,0,1,True
+primary,78:16,Insert USB.,1,1,1,True
+primary,84:2,Insert USB.,1,0,0,True
+primary,87:33,Insert USB.,0,1,1,True
+primary,87:34,Insert USB.,0,0,1,True
+primary,87:37,Insert USB.,1,0,0,True
+primary,113:2,Insert USB.,0,1,1,True
+primary,127:36,Insert USB.,1,0,1,True
+primary,140:18,Insert USB.,1,0,0,True
+primary,2:8,Insert USB.,1,1,1,True
+primary,66:12,Insert USB.,1,0,1,True
+primary,69:7,Insert USB.,1,0,1,True
+primary,88:9,Insert USB.,0,1,1,True
+primary,88:13,Insert USB.,1,0,1,True
+primary,90:8,Insert USB.,0,1,1,True
+primary,121:22,Insert USB.,1,0,0,True
+primary,132:8,Insert USB.,1,1,1,True
+primary,146:10,Insert USB.,0,0,0,True
+primary,146:15,Insert USB.,1,0,0,True
+primary,4:16,Insert USB.,1,1,1,True
+primary,9:9,Insert USB.,0,0,1,True
+primary,9:10,Insert USB.,1,0,0,True
+primary,13:34,Insert USB.,1,0,0,True
+primary,34:2,Insert USB.,1,0,0,True
+primary,46:4,Insert USB.,1,1,1,True
+primary,52:19,Insert USB.,0,1,1,True
+primary,52:23,Insert USB.,0,1,0,True
+primary,54:17,Insert USB.,1,1,1,True
+primary,55:3,Insert USB.,1,0,0,True
+primary,71:21,Insert USB.,1,1,1,True
+primary,101:31,Insert USB.,0,0,0,True
+primary,104:2,Insert USB.,1,1,0,True
+primary,131:19,Insert USB.,1,1,1,True
+primary,3:5,Insert USB.,0,0,0,True
+primary,5:23,Insert USB.,1,0,0,True
+primary,15:4,Insert USB.,1,1,1,True
+primary,19:11,Insert USB.,1,1,1,True
+primary,20:2,Insert USB.,1,1,1,True
+primary,22:25,Insert USB.,0,1,1,True
+primary,22:28,Insert USB.,1,0,0,True
+primary,49:26,Insert USB.,0,1,1,True
+primary,49:29,Insert USB.,1,1,1,True
+primary,58:10,Insert USB.,0,1,1,True
+primary,58:13,Insert USB.,1,1,1,True
+primary,75:3,Insert USB.,0,1,0,True
+primary,75:4,Insert USB.,0,1,1,True
+primary,75:5,Insert USB.,1,0,1,True
+primary,102:2,Insert USB.,1,1,1,True
+primary,108:23,Insert USB.,1,0,1,True
+primary,109:18,Insert USB.,1,0,1,True
+primary,112:6,Insert USB.,1,0,0,True
+primary,118:4,Insert USB.,1,0,0,True
+primary,122:4,Insert USB.,1,0,1,True
+primary,129:7,Insert USB.,1,0,0,True
+primary,134:2,Insert USB.,1,1,0,True
+primary,30:4,Insert USB.,1,1,1,True
+primary,40:2,Insert USB.,1,1,1,True
+primary,44:2,Insert USB.,1,0,1,True
+primary,51:6,Insert USB.,1,1,1,True
+primary,53:4,Insert USB.,1,1,1,True
+primary,99:14,Insert USB.,0,1,1,True
+primary,99:17,Insert USB.,1,1,1,True
+primary,117:29,Insert USB.,1,1,1,True
+primary,138:8,Insert USB.,0,1,1,True
+primary,138:11,Insert USB.,1,1,1,True
+primary,144:22,Insert USB.,0,1,1,True
+primary,147:16,Insert USB.,1,0,0,True
+primary,1:6,Insert bolt 4.,0,1,1,True
+primary,1:8,Insert bolt 4.,1,0,0,True
+primary,18:8,Insert bolt 4.,1,1,1,True
+primary,39:25,Insert bolt 4.,1,0,1,True
+primary,72:31,Insert bolt 4.,0,1,1,True
+primary,72:32,Insert bolt 4.,0,1,1,True
+primary,72:33,Insert bolt 4.,0,0,1,True
+primary,72:36,Insert bolt 4.,1,1,1,True
+primary,78:40,Insert bolt 4.,1,1,1,True
+primary,84:40,Insert bolt 4.,1,1,1,True
+primary,87:45,Insert bolt 4.,1,0,0,True
+primary,113:14,Insert bolt 4.,1,1,1,True
+primary,127:8,Insert bolt 4.,0,0,0,True
+primary,140:38,Insert bolt 4.,1,0,0,True
+primary,2:52,Insert bolt 4.,1,0,0,True
+primary,66:24,Insert bolt 4.,1,1,1,True
+primary,88:23,Insert bolt 4.,1,1,1,True
+primary,107:23,Insert bolt 4.,1,0,1,True
+primary,121:11,Insert bolt 4.,1,1,1,True
+primary,132:12,Insert bolt 4.,0,0,0,True
+primary,132:13,Insert bolt 4.,0,1,0,True
+primary,132:16,Insert bolt 4.,0,1,0,True
+primary,132:17,Insert bolt 4.,1,1,1,True
+primary,142:4,Insert bolt 4.,0,1,1,True
+primary,142:5,Insert bolt 4.,0,1,1,True
+primary,142:7,Insert bolt 4.,1,0,0,True
+primary,146:41,Insert bolt 4.,1,0,1,True
+primary,9:15,Insert bolt 4.,0,1,1,True
+primary,9:18,Insert bolt 4.,0,1,1,True
+primary,9:19,Insert bolt 4.,1,1,1,True
+primary,13:8,Insert bolt 4.,0,1,1,True
+primary,26:4,Insert bolt 4.,0,0,0,True
+primary,26:5,Insert bolt 4.,0,1,1,True
+primary,26:8,Insert bolt 4.,1,0,0,True
+primary,34:14,Insert bolt 4.,1,1,0,True
+primary,38:40,Insert bolt 4.,0,1,0,True
+primary,38:41,Insert bolt 4.,0,0,0,True
+primary,38:42,Insert bolt 4.,1,1,1,True
+primary,45:4,Insert bolt 4.,0,1,0,True
+primary,45:5,Insert bolt 4.,1,1,1,True
+primary,46:33,Insert bolt 4.,1,1,1,True
+primary,54:43,Insert bolt 4.,1,1,0,True
+primary,55:23,Insert bolt 4.,0,0,1,True
+primary,55:25,Insert bolt 4.,1,1,1,True
+primary,62:12,Insert bolt 4.,0,0,1,True
+primary,62:17,Insert bolt 4.,1,1,1,True
+primary,71:43,Insert bolt 4.,1,1,1,True
+primary,101:2,Insert bolt 4.,0,1,0,True
+primary,101:3,Insert bolt 4.,1,1,1,True
+primary,131:29,Insert bolt 4.,1,1,0,True
+primary,3:29,Insert bolt 4.,1,0,0,True
+primary,5:25,Insert bolt 4.,0,1,1,True
+primary,5:26,Insert bolt 4.,0,1,1,True
+primary,5:28,Insert bolt 4.,1,0,0,True
+primary,15:10,Insert bolt 4.,1,0,0,True
+primary,19:8,Insert bolt 4.,0,1,0,True
+primary,20:10,Insert bolt 4.,0,1,1,True
+primary,20:11,Insert bolt 4.,1,1,1,True
+primary,22:30,Insert bolt 4.,0,1,1,True
+primary,23:9,Insert bolt 4.,1,0,1,True
+primary,49:36,Insert bolt 4.,0,1,1,True
+primary,49:37,Insert bolt 4.,1,0,0,True
+primary,58:49,Insert bolt 4.,1,1,1,True
+primary,94:15,Insert bolt 4.,1,1,1,True
+primary,102:30,Insert bolt 4.,1,0,1,True
+primary,108:10,Insert bolt 4.,1,0,0,True
+primary,109:2,Insert bolt 4.,1,1,0,True
+primary,112:22,Insert bolt 4.,1,1,1,True
+primary,118:41,Insert bolt 4.,1,1,0,True
+primary,122:6,Insert bolt 4.,1,0,0,True
+primary,134:42,Insert bolt 4.,0,1,0,True
+primary,134:43,Insert bolt 4.,1,1,1,True
+primary,30:45,Insert bolt 4.,1,0,0,True
+primary,44:38,Insert bolt 4.,0,1,0,True
+primary,44:53,Insert bolt 4.,1,0,0,True
+primary,51:8,Insert bolt 4.,1,1,1,True
+primary,99:44,Insert bolt 4.,1,1,1,True
+primary,117:12,Insert bolt 4.,0,1,0,True
+primary,138:13,Insert bolt 4.,1,1,0,True
+primary,144:35,Insert bolt 4.,1,0,0,True
+primary,147:11,Insert bolt 4.,1,0,0,True
+primary,18:10,Insert large gear.,1,0,0,True
+primary,31:19,Insert large gear.,1,0,0,True
+primary,72:11,Insert large gear.,0,1,1,True
+primary,72:13,Insert large gear.,0,0,1,True
+primary,72:15,Insert large gear.,0,1,1,True
+primary,72:46,Insert large gear.,1,1,1,True
+primary,78:18,Insert large gear.,1,1,1,True
+primary,84:19,Insert large gear.,1,1,1,True
+primary,87:17,Insert large gear.,1,1,1,True
+primary,105:3,Insert large gear.,1,1,1,True
+primary,113:12,Insert large gear.,1,0,1,True
+primary,127:26,Insert large gear.,1,0,0,True
+primary,140:30,Insert large gear.,1,1,1,True
+primary,3:12,Insert large gear.,1,0,1,True
+primary,5:10,Insert large gear.,1,0,0,True
+primary,15:23,Insert large gear.,0,0,0,True
+primary,15:25,Insert large gear.,0,0,0,True
+primary,15:27,Insert large gear.,1,1,1,True
+primary,19:16,Insert large gear.,1,1,1,True
+primary,20:13,Insert large gear.,1,1,1,True
+primary,22:37,Insert large gear.,1,0,0,True
+primary,49:9,Insert large gear.,1,0,1,True
+primary,58:38,Insert large gear.,1,1,1,True
+primary,102:4,Insert large gear.,1,0,0,True
+primary,108:3,Insert large gear.,1,0,0,True
+primary,109:24,Insert large gear.,1,0,0,True
+primary,112:24,Insert large gear.,1,1,1,True
+primary,118:10,Insert large gear.,1,1,0,True
+primary,122:19,Insert large gear.,1,0,0,True
+primary,129:16,Insert large gear.,1,0,0,True
+primary,134:15,Insert large gear.,1,1,1,True
+primary,2:31,Insert medium gear.,0,0,1,True
+primary,2:32,Insert medium gear.,1,0,0,True
+primary,66:3,Insert medium gear.,1,1,1,True
+primary,88:15,Insert medium gear.,1,1,1,True
+primary,90:14,Insert medium gear.,1,0,0,True
+primary,107:26,Insert medium gear.,1,1,0,True
+primary,121:17,Insert medium gear.,1,0,0,True
+primary,132:22,Insert medium gear.,1,0,0,True
+primary,142:9,Insert medium gear.,0,1,1,True
+primary,142:10,Insert medium gear.,1,1,1,True
+primary,146:4,Insert medium gear.,1,0,0,True
+primary,4:8,Insert medium gear.,1,1,1,True
+primary,9:23,Insert medium gear.,1,1,0,True
+primary,13:13,Insert medium gear.,0,1,1,True
+primary,34:20,Insert medium gear.,1,0,0,True
+primary,38:23,Insert medium gear.,0,1,1,True
+primary,38:24,Insert medium gear.,1,1,0,True
+primary,54:32,Insert medium gear.,1,1,1,True
+primary,55:17,Insert medium gear.,1,0,1,True
+primary,62:7,Insert medium gear.,1,0,0,True
+primary,71:17,Insert medium gear.,1,1,0,True
+primary,101:7,Insert medium gear.,1,1,1,True
+primary,104:8,Insert medium gear.,1,1,1,True
+primary,131:33,Insert medium gear.,1,1,1,True
+primary,3:15,Insert medium gear.,1,1,1,True
+primary,5:12,Insert medium gear.,0,0,0,True
+primary,5:16,Insert medium gear.,1,0,0,True
+primary,15:29,Insert medium gear.,1,1,0,True
+primary,19:20,Insert medium gear.,1,0,0,True
+primary,20:15,Insert medium gear.,1,1,0,True
+primary,22:33,Insert medium gear.,1,1,0,True
+primary,49:13,Insert medium gear.,1,0,0,True
+primary,58:40,Insert medium gear.,1,0,0,True
+primary,102:26,Insert medium gear.,1,0,0,True
+primary,108:5,Insert medium gear.,1,0,0,True
+primary,109:20,Insert medium gear.,1,1,1,True
+primary,112:28,Insert medium gear.,1,0,1,True
+primary,118:12,Insert medium gear.,1,0,0,True
+primary,122:21,Insert medium gear.,1,1,1,True
+primary,129:18,Insert medium gear.,0,1,1,True
+primary,134:40,Insert medium gear.,1,1,1,True
+primary,2:49,Insert round peg 1.,0,0,0,True
+primary,2:50,Insert round peg 1.,1,0,0,True
+primary,17:12,Insert round peg 1.,1,1,1,True
+primary,66:35,Insert round peg 1.,1,1,1,True
+primary,69:22,Insert round peg 1.,1,1,1,True
+primary,88:34,Insert round peg 1.,0,0,0,True
+primary,88:35,Insert round peg 1.,1,1,0,True
+primary,107:48,Insert round peg 1.,1,1,0,True
+primary,121:31,Insert round peg 1.,1,1,1,True
+primary,132:39,Insert round peg 1.,1,1,1,True
+primary,135:10,Insert round peg 1.,1,0,0,True
+primary,146:32,Insert round peg 1.,1,0,1,True
+primary,9:45,Insert round peg 1.,1,1,0,True
+primary,13:23,Insert round peg 1.,1,1,0,True
+primary,26:20,Insert round peg 1.,1,1,1,True
+primary,34:22,Insert round peg 1.,1,0,1,True
+primary,38:9,Insert round peg 1.,1,1,1,True
+primary,46:29,Insert round peg 1.,1,1,1,True
+primary,52:9,Insert round peg 1.,0,1,1,True
+primary,52:10,Insert round peg 1.,1,1,1,True
+primary,54:28,Insert round peg 1.,1,0,1,True
+primary,55:35,Insert round peg 1.,0,0,0,True
+primary,55:36,Insert round peg 1.,1,0,0,True
+primary,62:43,Insert round peg 1.,1,0,1,True
+primary,71:30,Insert round peg 1.,1,1,1,True
+primary,101:41,Insert round peg 1.,1,1,1,True
+primary,131:17,Insert round peg 1.,1,1,1,True
+primary,3:8,Insert round peg 1.,1,1,1,True
+primary,5:40,Insert round peg 1.,1,0,0,True
+primary,15:39,Insert round peg 1.,1,1,1,True
+primary,19:38,Insert round peg 1.,1,0,0,True
+primary,22:8,Insert round peg 1.,1,1,0,True
+primary,23:17,Insert round peg 1.,0,1,1,True
+primary,23:18,Insert round peg 1.,1,1,1,True
+primary,49:41,Insert round peg 1.,1,0,0,True
+primary,58:26,Insert round peg 1.,1,1,1,True
+primary,82:8,Insert round peg 1.,1,1,1,True
+primary,94:6,Insert round peg 1.,0,1,1,True
+primary,94:7,Insert round peg 1.,1,0,0,True
+primary,102:42,Insert round peg 1.,1,0,0,True
+primary,112:41,Insert round peg 1.,0,1,1,True
+primary,112:42,Insert round peg 1.,1,0,0,True
+primary,118:30,Insert round peg 1.,1,0,0,True
+primary,122:35,Insert round peg 1.,1,1,1,True
+primary,134:38,Insert round peg 1.,1,1,1,True
+primary,30:36,Insert round peg 1.,0,1,1,True
+primary,44:18,Insert round peg 1.,0,0,0,True
+primary,44:19,Insert round peg 1.,1,1,1,True
+primary,51:16,Insert round peg 1.,1,1,0,True
+primary,99:37,Insert round peg 1.,1,1,1,True
+primary,117:32,Insert round peg 1.,1,1,1,True
+primary,144:41,Insert round peg 1.,1,1,0,True
+primary,147:39,Insert round peg 1.,1,0,0,True
+primary,2:45,Insert round peg 2.,0,0,0,True
+primary,2:47,Insert round peg 2.,1,1,1,True
+primary,17:10,Insert round peg 2.,1,0,1,True
+primary,66:30,Insert round peg 2.,1,1,1,True
+primary,69:14,Insert round peg 2.,0,1,1,True
+primary,69:20,Insert round peg 2.,1,1,1,True
+primary,88:31,Insert round peg 2.,0,1,0,True
+primary,88:32,Insert round peg 2.,1,1,1,True
+primary,107:40,Insert round peg 2.,1,0,0,True
+primary,121:33,Insert round peg 2.,0,0,0,True
+primary,121:34,Insert round peg 2.,1,1,1,True
+primary,132:35,Insert round peg 2.,1,0,1,True
+primary,135:3,Insert round peg 2.,1,0,0,True
+primary,135:8,Insert round peg 2.,0,1,1,True
+primary,146:29,Insert round peg 2.,1,0,0,True
+primary,9:43,Insert round peg 2.,1,0,1,True
+primary,13:25,Insert round peg 2.,0,1,1,True
+primary,13:26,Insert round peg 2.,1,0,0,True
+primary,26:18,Insert round peg 2.,1,1,0,True
+primary,34:24,Insert round peg 2.,1,0,0,True
+primary,38:5,Insert round peg 2.,1,1,1,True
+primary,46:23,Insert round peg 2.,1,1,1,True
+primary,52:12,Insert round peg 2.,0,1,1,True
+primary,52:13,Insert round peg 2.,1,1,1,True
+primary,54:25,Insert round peg 2.,1,1,1,True
+primary,55:38,Insert round peg 2.,1,1,1,True
+primary,62:40,Insert round peg 2.,0,0,1,True
+primary,62:41,Insert round peg 2.,1,0,1,True
+primary,71:28,Insert round peg 2.,1,1,1,True
+primary,101:38,Insert round peg 2.,1,0,0,True
+primary,131:9,Insert round peg 2.,0,1,1,True
+primary,131:10,Insert round peg 2.,1,0,0,True
+primary,3:31,Insert round peg 2.,1,0,1,True
+primary,5:37,Insert round peg 2.,0,1,0,True
+primary,5:38,Insert round peg 2.,1,0,1,True
+primary,15:37,Insert round peg 2.,1,1,1,True
+primary,19:28,Insert round peg 2.,1,0,0,True
+primary,22:6,Insert round peg 2.,1,0,0,True
+primary,23:20,Insert round peg 2.,1,1,1,True
+primary,49:39,Insert round peg 2.,1,0,0,True
+primary,58:24,Insert round peg 2.,1,1,1,True
+primary,82:10,Insert round peg 2.,1,1,1,True
+primary,94:9,Insert round peg 2.,1,0,1,True
+primary,102:40,Insert round peg 2.,1,0,0,True
+primary,112:45,Insert round peg 2.,1,1,1,True
+primary,118:28,Insert round peg 2.,1,0,0,True
+primary,122:33,Insert round peg 2.,1,0,0,True
+primary,134:35,Insert round peg 2.,0,1,1,True
+primary,134:36,Insert round peg 2.,1,1,1,True
+primary,18:22,Insert round peg 3.,0,1,0,True
+primary,18:23,Insert round peg 3.,0,1,1,True
+primary,31:23,Insert round peg 3.,1,1,1,True
+primary,39:11,Insert round peg 3.,1,1,1,True
+primary,72:25,Insert round peg 3.,1,0,0,True
+primary,78:34,Insert round peg 3.,1,1,0,True
+primary,84:23,Insert round peg 3.,1,1,1,True
+primary,87:25,Insert round peg 3.,1,1,1,True
+primary,127:24,Insert round peg 3.,1,0,1,True
+primary,140:26,Insert round peg 3.,1,1,1,True
+primary,2:44,Insert round peg 3.,1,1,1,True
+primary,17:6,Insert round peg 3.,1,0,0,True
+primary,50:13,Insert round peg 3.,1,0,0,True
+primary,66:32,Insert round peg 3.,0,0,1,True
+primary,66:33,Insert round peg 3.,1,1,1,True
+primary,69:17,Insert round peg 3.,0,1,1,True
+primary,88:37,Insert round peg 3.,1,1,1,True
+primary,90:28,Insert round peg 3.,1,1,0,True
+primary,107:36,Insert round peg 3.,0,0,0,True
+primary,107:37,Insert round peg 3.,1,0,0,True
+primary,107:38,Insert round peg 3.,1,0,0,True
+primary,121:36,Insert round peg 3.,1,1,1,True
+primary,132:37,Insert round peg 3.,1,1,0,True
+primary,135:5,Insert round peg 3.,0,0,0,True
+primary,135:6,Insert round peg 3.,1,0,0,True
+primary,142:21,Insert round peg 3.,0,0,0,True
+primary,142:22,Insert round peg 3.,1,1,1,True
+primary,146:34,Insert round peg 3.,1,1,1,True
+primary,9:33,Insert round peg 3.,0,1,1,True
+primary,9:34,Insert round peg 3.,1,0,1,True
+primary,13:41,Insert round peg 3.,1,1,1,True
+primary,26:16,Insert round peg 3.,1,1,1,True
+primary,34:26,Insert round peg 3.,1,1,1,True
+primary,38:2,Insert round peg 3.,1,1,1,True
+primary,46:17,Insert round peg 3.,1,0,1,True
+primary,52:15,Insert round peg 3.,1,1,1,True
+primary,54:22,Insert round peg 3.,1,1,1,True
+primary,55:40,Insert round peg 3.,0,1,1,True
+primary,55:41,Insert round peg 3.,1,0,1,True
+primary,62:38,Insert round peg 3.,1,0,0,True
+primary,71:25,Insert round peg 3.,1,1,1,True
+primary,101:13,Insert round peg 3.,1,1,1,True
+primary,131:12,Insert round peg 3.,1,1,1,True
+primary,3:33,Insert round peg 3.,1,1,0,True
+primary,5:35,Insert round peg 3.,1,1,0,True
+primary,15:18,Insert round peg 3.,1,1,0,True
+primary,19:30,Insert round peg 3.,0,0,0,True
+primary,19:31,Insert round peg 3.,1,1,1,True
+primary,22:4,Insert round peg 3.,1,0,1,True
+primary,23:14,Insert round peg 3.,0,1,1,True
+primary,23:15,Insert round peg 3.,1,1,1,True
+primary,23:25,Insert round peg 3.,1,1,1,True
+primary,49:17,Insert round peg 3.,1,0,0,True
+primary,58:20,Insert round peg 3.,1,0,0,True
+primary,82:12,Insert round peg 3.,0,0,1,True
+primary,94:26,Insert round peg 3.,1,1,1,True
+primary,102:32,Insert round peg 3.,1,0,0,True
+primary,112:20,Insert round peg 3.,1,1,0,True
+primary,118:32,Insert round peg 3.,1,1,1,True
+primary,122:31,Insert round peg 3.,1,1,1,True
+primary,134:21,Insert round peg 3.,1,0,1,True
+primary,30:30,Insert round peg 3.,1,1,0,True
+primary,44:24,Insert round peg 3.,1,0,0,True
+primary,51:24,Insert round peg 3.,1,1,1,True
+primary,99:35,Insert round peg 3.,1,1,1,True
+primary,117:36,Insert round peg 3.,1,0,0,True
+primary,144:17,Insert round peg 3.,0,1,1,True
+primary,144:18,Insert round peg 3.,1,0,0,True
+primary,147:34,Insert round peg 3.,0,1,1,True
+primary,147:35,Insert round peg 3.,1,1,0,True
+primary,9:27,Insert round peg 4.,1,1,1,True
+primary,13:38,Insert round peg 4.,0,1,1,True
+primary,13:39,Insert round peg 4.,1,0,0,True
+primary,26:14,Insert round peg 4.,1,1,1,True
+primary,34:29,Insert round peg 4.,1,1,1,True
+primary,38:7,Insert round peg 4.,1,1,1,True
+primary,46:13,Insert round peg 4.,1,1,1,True
+primary,52:17,Insert round peg 4.,1,0,0,True
+primary,54:20,Insert round peg 4.,1,1,1,True
+primary,55:43,Insert round peg 4.,0,1,1,True
+primary,55:44,Insert round peg 4.,1,1,1,True
+primary,62:15,Insert round peg 4.,1,1,0,True
+primary,71:23,Insert round peg 4.,1,1,1,True
+primary,101:11,Insert round peg 4.,1,1,1,True
+primary,131:2,Insert round peg 4.,1,0,1,True
+primary,3:35,Insert round peg 4.,0,0,1,True
+primary,3:36,Insert round peg 4.,1,0,0,True
+primary,5:4,Insert round peg 4.,1,1,1,True
+primary,15:12,Insert round peg 4.,1,0,0,True
+primary,19:24,Insert round peg 4.,1,0,1,True
+primary,22:2,Insert round peg 4.,1,0,1,True
+primary,23:11,Insert round peg 4.,0,1,1,True
+primary,23:12,Insert round peg 4.,1,0,1,True
+primary,49:11,Insert round peg 4.,1,0,0,True
+primary,58:22,Insert round peg 4.,1,1,0,True
+primary,82:17,Insert round peg 4.,0,0,1,True
+primary,82:18,Insert round peg 4.,1,0,0,True
+primary,94:24,Insert round peg 4.,1,0,1,True
+primary,102:14,Insert round peg 4.,1,1,1,True
+primary,112:15,Insert round peg 4.,1,0,1,True
+primary,118:39,Insert round peg 4.,1,0,0,True
+primary,122:29,Insert round peg 4.,1,1,1,True
+primary,134:19,Insert round peg 4.,1,1,1,True
+primary,2:24,Insert small gear.,1,0,0,False
+primary,66:1,Insert small gear.,1,1,1,False
+primary,88:19,Insert small gear.,1,0,0,False
+primary,90:18,Insert small gear.,1,0,0,False
+primary,107:28,Insert small gear.,0,1,1,False
+primary,121:19,Insert small gear.,0,0,0,False
+primary,121:20,Insert small gear.,1,0,0,False
+primary,142:15,Insert small gear.,1,0,0,False
+primary,146:2,Insert small gear.,1,1,1,False
+primary,18:33,Insert square peg 1.,1,1,0,True
+primary,39:21,Insert square peg 1.,1,1,1,True
+primary,72:40,Insert square peg 1.,1,1,1,True
+primary,78:28,Insert square peg 1.,0,1,1,True
+primary,78:29,Insert square peg 1.,0,1,1,True
+primary,78:30,Insert square peg 1.,1,1,1,True
+primary,84:37,Insert square peg 1.,0,0,0,True
+primary,84:38,Insert square peg 1.,1,1,1,True
+primary,87:31,Insert square peg 1.,1,1,1,True
+primary,127:21,Insert square peg 1.,0,0,0,True
+primary,127:22,Insert square peg 1.,1,0,0,True
+primary,140:24,Insert square peg 1.,1,1,0,True
+primary,2:41,Insert square peg 1.,1,0,0,True
+primary,66:28,Insert square peg 1.,1,1,0,True
+primary,88:25,Insert square peg 1.,1,1,1,True
+primary,90:30,Insert square peg 1.,1,1,1,True
+primary,107:44,Insert square peg 1.,0,1,1,True
+primary,107:45,Insert square peg 1.,0,0,0,True
+primary,107:46,Insert square peg 1.,1,0,0,True
+primary,121:29,Insert square peg 1.,1,0,1,True
+primary,132:31,Insert square peg 1.,1,1,1,True
+primary,142:19,Insert square peg 1.,1,1,1,True
+primary,146:37,Insert square peg 1.,1,1,1,True
+primary,9:2,Insert square peg 1.,0,1,1,True
+primary,9:3,Insert square peg 1.,0,1,1,True
+primary,9:4,Insert square peg 1.,1,0,1,True
+primary,13:20,Insert square peg 1.,1,1,1,True
+primary,26:28,Insert square peg 1.,0,0,0,True
+primary,26:29,Insert square peg 1.,1,0,1,True
+primary,34:34,Insert square peg 1.,1,0,0,True
+primary,38:38,Insert square peg 1.,1,1,1,True
+primary,45:18,Insert square peg 1.,1,0,1,True
+primary,46:31,Insert square peg 1.,1,1,1,True
+primary,52:5,Insert square peg 1.,1,1,1,True
+primary,54:8,Insert square peg 1.,1,1,1,True
+primary,55:27,Insert square peg 1.,1,1,1,True
+primary,62:24,Insert square peg 1.,1,0,0,True
+primary,71:32,Insert square peg 1.,1,1,1,True
+primary,101:43,Insert square peg 1.,1,1,1,True
+primary,3:19,Insert square peg 1.,1,0,0,True
+primary,5:44,Insert square peg 1.,1,0,0,True
+primary,6:2,Insert square peg 1.,1,1,1,True
+primary,15:35,Insert square peg 1.,1,0,0,True
+primary,19:35,Insert square peg 1.,0,1,0,True
+primary,22:10,Insert square peg 1.,1,0,0,True
+primary,23:29,Insert square peg 1.,1,0,0,True
+primary,49:47,Insert square peg 1.,1,0,1,True
+primary,58:28,Insert square peg 1.,0,1,1,True
+primary,58:29,Insert square peg 1.,1,0,0,True
+primary,82:24,Insert square peg 1.,0,1,1,True
+primary,82:25,Insert square peg 1.,1,0,0,True
+primary,94:17,Insert square peg 1.,0,0,0,True
+primary,94:18,Insert square peg 1.,1,1,0,True
+primary,102:16,Insert square peg 1.,1,1,1,True
+primary,108:21,Insert square peg 1.,1,0,1,True
+primary,109:6,Insert square peg 1.,0,0,0,True
+primary,109:7,Insert square peg 1.,1,0,0,True
+primary,112:37,Insert square peg 1.,0,0,1,True
+primary,112:38,Insert square peg 1.,1,1,1,True
+primary,118:35,Insert square peg 1.,1,0,0,True
+primary,122:16,Insert square peg 1.,0,0,0,True
+primary,122:17,Insert square peg 1.,1,1,1,True
+primary,134:33,Insert square peg 1.,0,0,0,True
+primary,30:34,Insert square peg 1.,1,0,0,True
+primary,44:48,Insert square peg 1.,0,1,1,True
+primary,59:4,Insert square peg 1.,1,1,1,True
+primary,99:31,Insert square peg 1.,1,0,0,True
+primary,117:15,Insert square peg 1.,0,1,0,True
+primary,117:16,Insert square peg 1.,1,1,1,True
+primary,144:39,Insert square peg 1.,1,0,0,True
+primary,147:27,Insert square peg 1.,0,1,0,True
+primary,147:28,Insert square peg 1.,1,0,0,True
+primary,2:35,Insert square peg 2.,0,0,0,True
+primary,2:37,Insert square peg 2.,0,0,0,True
+primary,2:38,Insert square peg 2.,0,0,0,True
+primary,2:39,Insert square peg 2.,1,0,0,True
+primary,66:20,Insert square peg 2.,1,0,0,True
+primary,69:24,Insert square peg 2.,1,0,1,True
+primary,88:27,Insert square peg 2.,0,0,0,True
+primary,88:29,Insert square peg 2.,1,1,1,True
+primary,90:26,Insert square peg 2.,1,1,1,True
+primary,107:50,Insert square peg 2.,1,1,0,True
+primary,121:27,Insert square peg 2.,1,1,1,True
+primary,132:29,Insert square peg 2.,1,0,0,True
+primary,146:25,Insert square peg 2.,1,0,0,True
+primary,9:29,Insert square peg 2.,1,1,1,True
+primary,13:30,Insert square peg 2.,1,1,1,True
+primary,26:26,Insert square peg 2.,1,0,0,True
+primary,34:36,Insert square peg 2.,0,0,1,True
+primary,34:37,Insert square peg 2.,0,0,0,True
+primary,34:40,Insert square peg 2.,1,0,0,True
+primary,38:35,Insert square peg 2.,0,1,1,True
+primary,38:36,Insert square peg 2.,1,1,1,True
+primary,45:15,Insert square peg 2.,0,1,0,True
+primary,45:16,Insert square peg 2.,1,1,1,True
+primary,46:21,Insert square peg 2.,1,0,0,True
+primary,54:6,Insert square peg 2.,1,1,0,True
+primary,55:29,Insert square peg 2.,1,1,1,True
+primary,62:19,Insert square peg 2.,0,1,1,True
+primary,62:20,Insert square peg 2.,0,0,0,True
+primary,62:21,Insert square peg 2.,0,1,1,True
+primary,62:26,Insert square peg 2.,0,0,1,True
+primary,62:29,Insert square peg 2.,0,1,1,True
+primary,62:32,Insert square peg 2.,1,0,0,True
+primary,71:34,Insert square peg 2.,1,1,1,True
+primary,101:45,Insert square peg 2.,1,1,1,True
+primary,131:7,Insert square peg 2.,1,1,1,True
+primary,3:22,Insert square peg 2.,1,1,1,True
+primary,5:42,Insert square peg 2.,1,1,1,True
+primary,19:33,Insert square peg 2.,1,0,0,True
+primary,20:19,Insert square peg 2.,1,1,1,True
+primary,22:12,Insert square peg 2.,1,1,1,True
+primary,23:27,Insert square peg 2.,1,1,1,True
+primary,49:45,Insert square peg 2.,1,1,0,True
+primary,58:15,Insert square peg 2.,0,1,0,True
+primary,58:18,Insert square peg 2.,1,1,1,True
+primary,82:22,Insert square peg 2.,1,1,1,True
+primary,94:13,Insert square peg 2.,1,0,1,True
+primary,102:18,Insert square peg 2.,0,1,1,True
+primary,108:14,Insert square peg 2.,1,0,0,True
+primary,109:9,Insert square peg 2.,1,0,0,True
+primary,112:34,Insert square peg 2.,1,0,0,True
+primary,118:37,Insert square peg 2.,1,0,0,True
+primary,122:14,Insert square peg 2.,1,1,0,True
+primary,134:26,Insert square peg 2.,0,1,0,True
+primary,134:29,Insert square peg 2.,1,1,0,True
+primary,9:36,Insert square peg 3.,1,1,1,True
+primary,13:28,Insert square peg 3.,1,1,1,True
+primary,26:24,Insert square peg 3.,1,0,1,True
+primary,34:31,Insert square peg 3.,1,1,1,True
+primary,38:32,Insert square peg 3.,0,1,1,True
+primary,38:33,Insert square peg 3.,1,0,1,True
+primary,45:13,Insert square peg 3.,1,0,1,True
+primary,46:19,Insert square peg 3.,1,1,1,True
+primary,54:4,Insert square peg 3.,1,0,1,True
+primary,55:31,Insert square peg 3.,1,1,1,True
+primary,71:36,Insert square peg 3.,0,1,1,True
+primary,71:37,Insert square peg 3.,1,1,1,True
+primary,101:15,Insert square peg 3.,1,1,0,True
+primary,131:14,Insert square peg 3.,0,0,0,True
+primary,131:15,Insert square peg 3.,1,1,1,True
+primary,3:21,Insert square peg 3.,0,0,1,True
+primary,3:24,Insert square peg 3.,1,0,0,True
+primary,5:32,Insert square peg 3.,1,1,1,True
+primary,15:16,Insert square peg 3.,1,1,1,True
+primary,15:33,Insert square peg 3.,1,1,0,True
+primary,19:26,Insert square peg 3.,1,1,1,True
+primary,20:21,Insert square peg 3.,1,0,1,True
+primary,22:14,Insert square peg 3.,1,1,1,True
+primary,23:24,Insert square peg 3.,0,0,1,True
+primary,49:43,Insert square peg 3.,1,0,1,True
+primary,58:44,Insert square peg 3.,1,1,1,True
+primary,75:11,Insert square peg 3.,1,0,0,True
+primary,82:20,Insert square peg 3.,1,1,1,True
+primary,94:4,Insert square peg 3.,1,1,1,True
+primary,102:34,Insert square peg 3.,1,1,0,True
+primary,108:25,Insert square peg 3.,0,0,0,True
+primary,108:26,Insert square peg 3.,0,1,1,True
+primary,108:27,Insert square peg 3.,1,0,0,True
+primary,112:17,Insert square peg 3.,0,1,1,True
+primary,112:18,Insert square peg 3.,1,1,1,True
+primary,118:26,Insert square peg 3.,1,0,0,True
+primary,122:12,Insert square peg 3.,1,1,0,True
+primary,134:23,Insert square peg 3.,0,0,0,True
+primary,134:24,Insert square peg 3.,1,0,0,True
+primary,30:27,Insert square peg 3.,1,1,0,True
+primary,44:44,Insert square peg 3.,1,1,1,True
+primary,51:26,Insert square peg 3.,0,0,0,True
+primary,99:19,Insert square peg 3.,1,1,1,True
+primary,117:20,Insert square peg 3.,1,0,0,True
+primary,144:11,Insert square peg 3.,0,1,1,True
+primary,147:30,Insert square peg 3.,0,1,1,True
+primary,18:16,Insert square peg 4.,1,0,0,True
+primary,39:4,Insert square peg 4.,1,1,0,True
+primary,72:29,Insert square peg 4.,1,1,1,True
+primary,78:2,Insert square peg 4.,0,1,0,True
+primary,78:5,Insert square peg 4.,0,1,1,True
+primary,78:6,Insert square peg 4.,1,1,1,True
+primary,84:29,Insert square peg 4.,0,1,1,True
+primary,87:2,Insert square peg 4.,0,0,0,True
+primary,87:3,Insert square peg 4.,1,1,1,True
+primary,127:11,Insert square peg 4.,1,0,1,True
+primary,140:2,Insert square peg 4.,1,1,1,True
+primary,2:1,Insert square peg 4.,0,1,1,True
+primary,2:3,Insert square peg 4.,1,1,1,True
+primary,17:4,Insert square peg 4.,1,0,0,True
+primary,66:16,Insert square peg 4.,1,1,0,True
+primary,69:12,Insert square peg 4.,1,0,1,True
+primary,88:39,Insert square peg 4.,1,1,1,True
+primary,90:22,Insert square peg 4.,1,1,1,True
+primary,107:10,Insert square peg 4.,1,0,0,True
+primary,121:24,Insert square peg 4.,0,0,0,True
+primary,121:25,Insert square peg 4.,1,1,1,True
+primary,132:24,Insert square peg 4.,0,0,1,True
+primary,132:25,Insert square peg 4.,1,1,0,True
+primary,146:21,Insert square peg 4.,0,1,1,True
+primary,4:14,Insert square peg 4.,1,1,1,True
+primary,9:38,Insert square peg 4.,1,1,1,True
+primary,13:32,Insert square peg 4.,1,1,1,True
+primary,26:22,Insert square peg 4.,1,1,1,True
+primary,34:8,Insert square peg 4.,1,0,1,True
+primary,38:29,Insert square peg 4.,0,1,1,True
+primary,38:30,Insert square peg 4.,1,0,0,True
+primary,45:11,Insert square peg 4.,1,1,1,True
+primary,46:15,Insert square peg 4.,1,1,1,True
+primary,54:2,Insert square peg 4.,1,1,1,True
+primary,55:33,Insert square peg 4.,1,0,0,True
+primary,71:45,Insert square peg 4.,0,1,1,True
+primary,71:48,Insert square peg 4.,1,0,0,True
+primary,101:29,Insert square peg 4.,1,1,1,True
+primary,131:4,Insert square peg 4.,1,0,1,True
+primary,3:26,Insert square peg 4.,0,1,1,True
+primary,3:27,Insert square peg 4.,1,0,0,True
+primary,5:30,Insert square peg 4.,1,1,1,True
+primary,15:14,Insert square peg 4.,1,1,1,True
+primary,19:22,Insert square peg 4.,1,1,0,True
+primary,20:23,Insert square peg 4.,0,0,1,True
+primary,20:24,Insert square peg 4.,1,0,0,True
+primary,22:41,Insert square peg 4.,1,0,0,True
+primary,23:22,Insert square peg 4.,1,1,0,True
+primary,49:19,Insert square peg 4.,1,1,1,True
+primary,58:46,Insert square peg 4.,1,1,1,True
+primary,75:9,Insert square peg 4.,1,1,1,True
+primary,82:15,Insert square peg 4.,1,1,1,True
+primary,102:36,Insert square peg 4.,0,1,1,True
+primary,102:37,Insert square peg 4.,1,1,1,True
+primary,108:31,Insert square peg 4.,1,1,1,True
+primary,112:4,Insert square peg 4.,1,1,1,True
+primary,118:24,Insert square peg 4.,1,0,1,True
+primary,122:10,Insert square peg 4.,1,1,1,True
+primary,134:31,Insert square peg 4.,1,1,1,True
+primary,9:40,Insert waterproof.,0,1,1,True
+primary,9:41,Insert waterproof.,1,0,0,True
+primary,13:6,Insert waterproof.,1,0,0,True
+primary,34:10,Insert waterproof.,1,1,1,True
+primary,38:13,Insert waterproof.,0,1,1,True
+primary,38:15,Insert waterproof.,0,0,1,True
+primary,38:19,Insert waterproof.,1,0,0,True
+primary,46:11,Insert waterproof.,1,0,0,True
+primary,54:41,Insert waterproof.,1,0,1,True
+primary,55:8,Insert waterproof.,0,0,0,True
+primary,55:10,Insert waterproof.,1,1,0,True
+primary,71:41,Insert waterproof.,1,0,0,True
+primary,101:21,Insert waterproof.,1,1,1,True
+primary,104:6,Insert waterproof.,1,0,0,True
+primary,131:27,Insert waterproof.,1,1,0,True
+primary,3:17,Insert waterproof.,1,1,0,True
+primary,5:20,Insert waterproof.,1,0,0,True
+primary,6:8,Insert waterproof.,0,0,0,True
+primary,15:6,Insert waterproof.,1,1,0,True
+primary,19:6,Insert waterproof.,1,1,1,True
+primary,20:8,Insert waterproof.,1,1,0,True
+primary,22:23,Insert waterproof.,1,1,1,True
+primary,49:23,Insert waterproof.,1,0,0,True
+primary,58:33,Insert waterproof.,0,1,1,True
+primary,58:36,Insert waterproof.,1,0,0,True
+primary,75:7,Insert waterproof.,1,0,0,True
+primary,82:6,Insert waterproof.,1,0,1,True
+primary,94:11,Insert waterproof.,1,0,0,True
+primary,102:21,Insert waterproof.,1,1,1,True
+primary,108:12,Insert waterproof.,1,1,1,True
+primary,109:4,Insert waterproof.,1,1,1,True
+primary,112:2,Insert waterproof.,1,1,1,True
+primary,118:8,Insert waterproof.,1,1,1,True
+primary,122:27,Insert waterproof.,1,1,1,True
+primary,129:9,Insert waterproof.,0,1,1,True
+primary,129:14,Insert waterproof.,1,1,1,True
+primary,133:2,Insert waterproof.,1,1,1,True
+primary,134:8,Insert waterproof.,1,1,1,True
+strict_family,18:2,Insert BNC.,1,1,1,True
+strict_family,72:7,Insert BNC.,1,0,0,True
+strict_family,78:10,Insert BNC.,1,1,0,True
+strict_family,84:6,Insert BNC.,1,1,1,True
+strict_family,87:11,Insert BNC.,0,1,1,True
+strict_family,87:13,Insert BNC.,1,0,0,True
+strict_family,113:6,Insert BNC.,1,0,0,True
+strict_family,127:4,Insert BNC.,1,0,0,True
+strict_family,140:11,Insert BNC.,0,1,1,True
+strict_family,140:12,Insert BNC.,1,1,1,True
+strict_family,2:4,Insert BNC.,0,1,1,True
+strict_family,2:6,Insert BNC.,1,0,0,True
+strict_family,63:2,Insert BNC.,1,0,0,True
+strict_family,66:14,Insert BNC.,1,0,0,True
+strict_family,69:26,Insert BNC.,0,0,0,True
+strict_family,69:27,Insert BNC.,0,0,1,True
+strict_family,69:28,Insert BNC.,0,1,1,True
+strict_family,69:29,Insert BNC.,0,1,1,True
+strict_family,88:3,Insert BNC.,1,1,1,True
+strict_family,90:2,Insert BNC.,1,0,0,True
+strict_family,107:12,Insert BNC.,0,0,0,True
+strict_family,107:14,Insert BNC.,0,1,1,True
+strict_family,107:17,Insert BNC.,0,1,1,True
+strict_family,107:19,Insert BNC.,1,0,1,True
+strict_family,121:2,Insert BNC.,1,1,0,True
+strict_family,132:2,Insert BNC.,1,1,1,True
+strict_family,146:19,Insert BNC.,1,1,0,True
+strict_family,4:2,Insert BNC.,1,1,1,True
+strict_family,9:7,Insert BNC.,1,0,0,True
+strict_family,13:2,Insert BNC.,1,1,1,True
+strict_family,26:2,Insert BNC.,1,0,0,True
+strict_family,34:12,Insert BNC.,1,0,0,True
+strict_family,38:11,Insert BNC.,1,1,0,True
+strict_family,45:2,Insert BNC.,1,1,1,True
+strict_family,46:25,Insert BNC.,0,0,1,True
+strict_family,46:27,Insert BNC.,1,0,1,True
+strict_family,52:2,Insert BNC.,0,1,0,True
+strict_family,52:7,Insert BNC.,1,1,1,True
+strict_family,54:36,Insert BNC.,0,0,1,True
+strict_family,54:39,Insert BNC.,1,1,1,True
+strict_family,55:12,Insert BNC.,1,0,0,True
+strict_family,71:8,Insert BNC.,1,1,1,True
+strict_family,101:23,Insert BNC.,1,1,0,True
+strict_family,104:14,Insert BNC.,1,0,0,True
+strict_family,131:23,Insert BNC.,1,0,0,True
+strict_family,3:40,Insert BNC.,0,0,0,True
+strict_family,3:41,Insert BNC.,1,1,1,True
+strict_family,5:2,Insert BNC.,1,0,0,True
+strict_family,6:4,Insert BNC.,1,1,1,True
+strict_family,15:8,Insert BNC.,1,0,1,True
+strict_family,19:2,Insert BNC.,1,1,0,True
+strict_family,22:16,Insert BNC.,0,0,0,True
+strict_family,22:19,Insert BNC.,1,1,1,True
+strict_family,23:2,Insert BNC.,0,1,1,True
+strict_family,23:3,Insert BNC.,1,1,1,True
+strict_family,49:31,Insert BNC.,0,1,1,True
+strict_family,49:34,Insert BNC.,1,1,1,True
+strict_family,57:2,Insert BNC.,0,1,0,True
+strict_family,57:5,Insert BNC.,0,1,1,True
+strict_family,58:2,Insert BNC.,1,1,1,True
+strict_family,75:13,Insert BNC.,0,1,1,True
+strict_family,75:14,Insert BNC.,0,1,1,True
+strict_family,102:6,Insert BNC.,0,1,0,True
+strict_family,102:7,Insert BNC.,1,0,0,True
+strict_family,108:16,Insert BNC.,0,1,1,True
+strict_family,108:17,Insert BNC.,0,0,0,True
+strict_family,108:19,Insert BNC.,1,0,1,True
+strict_family,109:11,Insert BNC.,1,0,0,True
+strict_family,112:30,Insert BNC.,0,0,1,True
+strict_family,112:31,Insert BNC.,1,1,1,True
+strict_family,118:16,Insert BNC.,1,0,0,True
+strict_family,122:8,Insert BNC.,1,1,1,True
+strict_family,129:2,Insert BNC.,0,0,0,True
+strict_family,129:3,Insert BNC.,1,0,1,True
+strict_family,134:11,Insert BNC.,1,0,1,True
+strict_family,30:6,Insert BNC.,1,1,1,True
+strict_family,40:16,Insert BNC.,0,1,1,True
+strict_family,44:15,Insert BNC.,1,0,0,True
+strict_family,53:2,Insert BNC.,1,0,0,True
+strict_family,99:21,Insert BNC.,1,1,0,True
+strict_family,117:10,Insert BNC.,1,0,0,True
+strict_family,138:17,Insert BNC.,0,0,0,True
+strict_family,144:4,Insert BNC.,0,1,1,True
+strict_family,144:5,Insert BNC.,1,0,0,True
+strict_family,147:14,Insert BNC.,1,1,1,True
+strict_family,4:4,Insert D-SUB.,0,0,0,True
+strict_family,9:31,Insert D-SUB.,1,1,1,True
+strict_family,13:36,Insert D-SUB.,1,0,0,True
+strict_family,34:16,Insert D-SUB.,1,0,0,True
+strict_family,46:2,Insert D-SUB.,1,0,0,True
+strict_family,54:14,Insert D-SUB.,0,1,1,True
+strict_family,55:21,Insert D-SUB.,1,1,0,True
+strict_family,62:2,Insert D-SUB.,1,1,0,True
+strict_family,71:5,Insert D-SUB.,0,0,0,True
+strict_family,71:6,Insert D-SUB.,1,0,0,True
+strict_family,101:25,Insert D-SUB.,1,0,0,True
+strict_family,104:4,Insert D-SUB.,1,1,1,True
+strict_family,126:14,Insert D-SUB.,1,0,1,True
+strict_family,131:25,Insert D-SUB.,1,1,1,True
+strict_family,5:8,Insert D-SUB.,1,0,1,True
+strict_family,6:6,Insert D-SUB.,1,1,1,True
+strict_family,15:20,Insert D-SUB.,1,0,0,True
+strict_family,19:4,Insert D-SUB.,1,1,1,True
+strict_family,20:6,Insert D-SUB.,1,0,1,True
+strict_family,22:21,Insert D-SUB.,1,1,1,True
+strict_family,49:7,Insert D-SUB.,1,0,0,True
+strict_family,58:6,Insert D-SUB.,1,1,0,True
+strict_family,82:4,Insert D-SUB.,1,1,1,True
+strict_family,94:2,Insert D-SUB.,1,1,1,True
+strict_family,102:11,Insert D-SUB.,0,1,1,True
+strict_family,102:12,Insert D-SUB.,1,0,1,True
+strict_family,108:33,Insert D-SUB.,0,1,1,True
+strict_family,108:34,Insert D-SUB.,0,0,0,True
+strict_family,108:35,Insert D-SUB.,0,0,0,True
+strict_family,109:13,Insert D-SUB.,1,1,1,True
+strict_family,112:8,Insert D-SUB.,0,0,0,True
+strict_family,118:22,Insert D-SUB.,1,0,0,True
+strict_family,122:25,Insert D-SUB.,1,1,0,True
+strict_family,129:5,Insert D-SUB.,1,1,1,True
+strict_family,134:13,Insert D-SUB.,1,1,1,True
+strict_family,18:4,Insert Ethernet.,1,1,1,True
+strict_family,24:6,Insert Ethernet.,1,0,0,True
+strict_family,31:4,Insert Ethernet.,0,1,1,True
+strict_family,31:5,Insert Ethernet.,1,1,1,True
+strict_family,39:8,Insert Ethernet.,0,0,1,True
+strict_family,39:9,Insert Ethernet.,1,1,1,True
+strict_family,78:14,Insert Ethernet.,1,1,1,True
+strict_family,84:4,Insert Ethernet.,1,0,0,True
+strict_family,87:9,Insert Ethernet.,1,1,1,True
+strict_family,113:16,Insert Ethernet.,0,0,0,True
+strict_family,127:31,Insert Ethernet.,1,1,1,True
+strict_family,140:9,Insert Ethernet.,1,1,1,True
+strict_family,2:10,Insert Ethernet.,0,1,1,True
+strict_family,2:11,Insert Ethernet.,0,0,0,True
+strict_family,2:12,Insert Ethernet.,1,0,0,True
+strict_family,43:3,Insert Ethernet.,1,1,1,True
+strict_family,66:10,Insert Ethernet.,1,1,1,True
+strict_family,69:9,Insert Ethernet.,1,0,0,True
+strict_family,88:21,Insert Ethernet.,1,1,1,True
+strict_family,90:4,Insert Ethernet.,1,1,1,True
+strict_family,107:2,Insert Ethernet.,1,0,0,True
+strict_family,121:6,Insert Ethernet.,0,0,0,True
+strict_family,121:9,Insert Ethernet.,1,1,0,True
+strict_family,146:8,Insert Ethernet.,1,1,0,True
+strict_family,4:12,Insert Ethernet.,1,1,0,True
+strict_family,9:13,Insert Ethernet.,1,0,0,True
+strict_family,13:11,Insert Ethernet.,1,0,0,True
+strict_family,26:12,Insert Ethernet.,1,1,1,True
+strict_family,34:4,Insert Ethernet.,1,1,1,True
+strict_family,38:27,Insert Ethernet.,1,1,1,True
+strict_family,46:6,Insert Ethernet.,0,0,1,True
+strict_family,54:45,Insert Ethernet.,1,0,1,True
+strict_family,55:5,Insert Ethernet.,0,0,1,True
+strict_family,55:6,Insert Ethernet.,1,1,0,True
+strict_family,62:34,Insert Ethernet.,0,1,0,True
+strict_family,62:36,Insert Ethernet.,1,1,1,True
+strict_family,71:10,Insert Ethernet.,0,0,1,True
+strict_family,71:13,Insert Ethernet.,1,1,1,True
+strict_family,131:21,Insert Ethernet.,1,1,0,True
+strict_family,3:2,Insert Ethernet.,0,0,1,True
+strict_family,5:6,Insert Ethernet.,1,1,1,True
+strict_family,15:2,Insert Ethernet.,1,1,1,True
+strict_family,19:13,Insert Ethernet.,0,0,1,True
+strict_family,20:4,Insert Ethernet.,1,1,1,True
+strict_family,22:39,Insert Ethernet.,1,1,1,True
+strict_family,23:7,Insert Ethernet.,1,1,1,True
+strict_family,49:2,Insert Ethernet.,0,0,1,True
+strict_family,49:5,Insert Ethernet.,1,1,1,True
+strict_family,58:8,Insert Ethernet.,1,1,1,True
+strict_family,93:2,Insert Ethernet.,0,1,1,True
+strict_family,102:9,Insert Ethernet.,1,0,0,True
+strict_family,108:29,Insert Ethernet.,1,0,0,True
+strict_family,109:15,Insert Ethernet.,1,1,1,True
+strict_family,112:13,Insert Ethernet.,1,0,1,True
+strict_family,118:2,Insert Ethernet.,1,1,1,True
+strict_family,122:2,Insert Ethernet.,1,1,0,True
+strict_family,134:5,Insert Ethernet.,0,1,1,True
+strict_family,134:6,Insert Ethernet.,1,1,0,True
+strict_family,30:2,Insert Ethernet.,1,0,1,True
+strict_family,44:4,Insert Ethernet.,1,0,0,True
+strict_family,51:4,Insert Ethernet.,1,0,1,True
+strict_family,99:6,Insert Ethernet.,0,1,1,True
+strict_family,99:10,Insert Ethernet.,1,1,1,True
+strict_family,117:24,Insert Ethernet.,1,0,0,True
+strict_family,119:2,Insert Ethernet.,0,1,1,True
+strict_family,119:3,Insert Ethernet.,0,1,1,True
+strict_family,138:6,Insert Ethernet.,1,0,1,True
+strict_family,144:7,Insert Ethernet.,1,1,1,True
+strict_family,147:8,Insert Ethernet.,0,0,0,True
+strict_family,147:43,Insert Ethernet.,0,1,1,True
+strict_family,31:8,Insert USB.,0,1,1,True
+strict_family,31:9,Insert USB.,0,0,0,True
+strict_family,72:3,Insert USB.,1,0,1,True
+strict_family,78:16,Insert USB.,1,1,1,True
+strict_family,84:2,Insert USB.,1,0,0,True
+strict_family,87:33,Insert USB.,0,1,1,True
+strict_family,87:34,Insert USB.,0,0,1,True
+strict_family,87:37,Insert USB.,1,0,0,True
+strict_family,113:2,Insert USB.,0,1,1,True
+strict_family,127:36,Insert USB.,1,0,1,True
+strict_family,140:18,Insert USB.,1,0,0,True
+strict_family,2:8,Insert USB.,1,1,1,True
+strict_family,66:12,Insert USB.,1,0,1,True
+strict_family,69:7,Insert USB.,1,0,1,True
+strict_family,88:9,Insert USB.,0,1,1,True
+strict_family,88:13,Insert USB.,1,0,1,True
+strict_family,90:8,Insert USB.,0,1,1,True
+strict_family,121:22,Insert USB.,1,0,0,True
+strict_family,132:8,Insert USB.,1,1,1,True
+strict_family,146:10,Insert USB.,0,0,0,True
+strict_family,146:15,Insert USB.,1,0,0,True
+strict_family,4:16,Insert USB.,1,1,1,True
+strict_family,9:9,Insert USB.,0,0,1,True
+strict_family,9:10,Insert USB.,1,0,0,True
+strict_family,13:34,Insert USB.,1,0,0,True
+strict_family,34:2,Insert USB.,1,0,0,True
+strict_family,46:4,Insert USB.,1,1,1,True
+strict_family,52:19,Insert USB.,0,1,1,True
+strict_family,52:23,Insert USB.,0,1,0,True
+strict_family,54:17,Insert USB.,1,1,1,True
+strict_family,55:3,Insert USB.,1,0,0,True
+strict_family,71:21,Insert USB.,1,1,1,True
+strict_family,101:31,Insert USB.,0,0,0,True
+strict_family,104:2,Insert USB.,1,1,0,True
+strict_family,131:19,Insert USB.,1,1,1,True
+strict_family,3:5,Insert USB.,0,0,0,True
+strict_family,5:23,Insert USB.,1,0,0,True
+strict_family,15:4,Insert USB.,1,1,1,True
+strict_family,19:11,Insert USB.,1,1,1,True
+strict_family,20:2,Insert USB.,1,1,1,True
+strict_family,22:25,Insert USB.,0,1,1,True
+strict_family,22:28,Insert USB.,1,0,0,True
+strict_family,49:26,Insert USB.,0,1,1,True
+strict_family,49:29,Insert USB.,1,1,1,True
+strict_family,58:10,Insert USB.,0,1,1,True
+strict_family,58:13,Insert USB.,1,1,1,True
+strict_family,75:3,Insert USB.,0,1,0,True
+strict_family,75:4,Insert USB.,0,1,1,True
+strict_family,75:5,Insert USB.,1,0,1,True
+strict_family,102:2,Insert USB.,1,1,1,True
+strict_family,108:23,Insert USB.,1,0,1,True
+strict_family,109:18,Insert USB.,1,0,1,True
+strict_family,112:6,Insert USB.,1,0,0,True
+strict_family,118:4,Insert USB.,1,0,0,True
+strict_family,122:4,Insert USB.,1,0,1,True
+strict_family,129:7,Insert USB.,1,0,0,True
+strict_family,134:2,Insert USB.,1,1,0,True
+strict_family,30:4,Insert USB.,1,1,1,True
+strict_family,40:2,Insert USB.,1,1,1,True
+strict_family,44:2,Insert USB.,1,0,1,True
+strict_family,51:6,Insert USB.,1,1,1,True
+strict_family,53:4,Insert USB.,1,1,1,True
+strict_family,99:14,Insert USB.,0,1,1,True
+strict_family,99:17,Insert USB.,1,1,1,True
+strict_family,117:29,Insert USB.,1,1,1,True
+strict_family,138:8,Insert USB.,0,1,1,True
+strict_family,138:11,Insert USB.,1,1,1,True
+strict_family,144:22,Insert USB.,0,1,1,True
+strict_family,147:16,Insert USB.,1,0,0,True
+strict_family,1:6,Insert bolt 4.,0,1,1,True
+strict_family,1:8,Insert bolt 4.,1,0,0,True
+strict_family,18:8,Insert bolt 4.,1,1,1,True
+strict_family,39:25,Insert bolt 4.,1,0,1,True
+strict_family,72:31,Insert bolt 4.,0,1,1,True
+strict_family,72:32,Insert bolt 4.,0,1,1,True
+strict_family,72:33,Insert bolt 4.,0,0,1,True
+strict_family,72:36,Insert bolt 4.,1,1,1,True
+strict_family,78:40,Insert bolt 4.,1,1,1,True
+strict_family,84:40,Insert bolt 4.,1,1,1,True
+strict_family,87:45,Insert bolt 4.,1,0,0,True
+strict_family,113:14,Insert bolt 4.,1,1,1,True
+strict_family,127:8,Insert bolt 4.,0,0,0,True
+strict_family,140:38,Insert bolt 4.,1,0,0,True
+strict_family,2:52,Insert bolt 4.,1,0,0,True
+strict_family,66:24,Insert bolt 4.,1,1,1,True
+strict_family,88:23,Insert bolt 4.,1,1,1,True
+strict_family,107:23,Insert bolt 4.,1,0,1,True
+strict_family,121:11,Insert bolt 4.,1,1,1,True
+strict_family,132:12,Insert bolt 4.,0,0,0,True
+strict_family,132:13,Insert bolt 4.,0,1,0,True
+strict_family,132:16,Insert bolt 4.,0,1,0,True
+strict_family,132:17,Insert bolt 4.,1,1,1,True
+strict_family,142:4,Insert bolt 4.,0,1,1,True
+strict_family,142:5,Insert bolt 4.,0,1,1,True
+strict_family,142:7,Insert bolt 4.,1,0,0,True
+strict_family,146:41,Insert bolt 4.,1,0,1,True
+strict_family,9:15,Insert bolt 4.,0,1,1,True
+strict_family,9:18,Insert bolt 4.,0,1,1,True
+strict_family,9:19,Insert bolt 4.,1,1,1,True
+strict_family,13:8,Insert bolt 4.,0,1,1,True
+strict_family,26:4,Insert bolt 4.,0,0,0,True
+strict_family,26:5,Insert bolt 4.,0,1,1,True
+strict_family,26:8,Insert bolt 4.,1,0,0,True
+strict_family,34:14,Insert bolt 4.,1,1,0,True
+strict_family,38:40,Insert bolt 4.,0,1,0,True
+strict_family,38:41,Insert bolt 4.,0,0,0,True
+strict_family,38:42,Insert bolt 4.,1,1,1,True
+strict_family,45:4,Insert bolt 4.,0,1,0,True
+strict_family,45:5,Insert bolt 4.,1,1,1,True
+strict_family,46:33,Insert bolt 4.,1,1,1,True
+strict_family,54:43,Insert bolt 4.,1,1,0,True
+strict_family,55:23,Insert bolt 4.,0,0,1,True
+strict_family,55:25,Insert bolt 4.,1,1,1,True
+strict_family,62:12,Insert bolt 4.,0,0,1,True
+strict_family,62:17,Insert bolt 4.,1,1,1,True
+strict_family,71:43,Insert bolt 4.,1,1,1,True
+strict_family,101:2,Insert bolt 4.,0,1,0,True
+strict_family,101:3,Insert bolt 4.,1,1,1,True
+strict_family,131:29,Insert bolt 4.,1,1,0,True
+strict_family,3:29,Insert bolt 4.,1,0,0,True
+strict_family,5:25,Insert bolt 4.,0,1,1,True
+strict_family,5:26,Insert bolt 4.,0,1,1,True
+strict_family,5:28,Insert bolt 4.,1,0,0,True
+strict_family,15:10,Insert bolt 4.,1,0,0,True
+strict_family,19:8,Insert bolt 4.,0,1,0,True
+strict_family,20:10,Insert bolt 4.,0,1,1,True
+strict_family,20:11,Insert bolt 4.,1,1,1,True
+strict_family,22:30,Insert bolt 4.,0,1,1,True
+strict_family,23:9,Insert bolt 4.,1,0,1,True
+strict_family,49:36,Insert bolt 4.,0,1,1,True
+strict_family,49:37,Insert bolt 4.,1,0,0,True
+strict_family,58:49,Insert bolt 4.,1,1,1,True
+strict_family,94:15,Insert bolt 4.,1,1,1,True
+strict_family,102:30,Insert bolt 4.,1,0,1,True
+strict_family,108:10,Insert bolt 4.,1,0,0,True
+strict_family,109:2,Insert bolt 4.,1,1,0,True
+strict_family,112:22,Insert bolt 4.,1,1,1,True
+strict_family,118:41,Insert bolt 4.,1,1,0,True
+strict_family,122:6,Insert bolt 4.,1,0,0,True
+strict_family,134:42,Insert bolt 4.,0,1,0,True
+strict_family,134:43,Insert bolt 4.,1,1,1,True
+strict_family,30:45,Insert bolt 4.,1,0,0,True
+strict_family,44:38,Insert bolt 4.,0,1,0,True
+strict_family,44:53,Insert bolt 4.,1,0,0,True
+strict_family,51:8,Insert bolt 4.,1,1,1,True
+strict_family,99:44,Insert bolt 4.,1,1,1,True
+strict_family,117:12,Insert bolt 4.,0,1,0,True
+strict_family,138:13,Insert bolt 4.,1,1,0,True
+strict_family,144:35,Insert bolt 4.,1,0,0,True
+strict_family,147:11,Insert bolt 4.,1,0,0,True
+strict_family,9:40,Insert waterproof.,0,1,1,True
+strict_family,9:41,Insert waterproof.,1,0,0,True
+strict_family,13:6,Insert waterproof.,1,0,0,True
+strict_family,34:10,Insert waterproof.,1,1,1,True
+strict_family,38:13,Insert waterproof.,0,1,1,True
+strict_family,38:15,Insert waterproof.,0,0,1,True
+strict_family,38:19,Insert waterproof.,1,0,0,True
+strict_family,46:11,Insert waterproof.,1,0,0,True
+strict_family,54:41,Insert waterproof.,1,0,1,True
+strict_family,55:8,Insert waterproof.,0,0,0,True
+strict_family,55:10,Insert waterproof.,1,1,0,True
+strict_family,71:41,Insert waterproof.,1,0,0,True
+strict_family,101:21,Insert waterproof.,1,1,1,True
+strict_family,104:6,Insert waterproof.,1,0,0,True
+strict_family,131:27,Insert waterproof.,1,1,0,True
+strict_family,3:17,Insert waterproof.,1,1,0,True
+strict_family,5:20,Insert waterproof.,1,0,0,True
+strict_family,6:8,Insert waterproof.,0,0,0,True
+strict_family,15:6,Insert waterproof.,1,1,0,True
+strict_family,19:6,Insert waterproof.,1,1,1,True
+strict_family,20:8,Insert waterproof.,1,1,0,True
+strict_family,22:23,Insert waterproof.,1,1,1,True
+strict_family,49:23,Insert waterproof.,1,0,0,True
+strict_family,58:33,Insert waterproof.,0,1,1,True
+strict_family,58:36,Insert waterproof.,1,0,0,True
+strict_family,75:7,Insert waterproof.,1,0,0,True
+strict_family,82:6,Insert waterproof.,1,0,1,True
+strict_family,94:11,Insert waterproof.,1,0,0,True
+strict_family,102:21,Insert waterproof.,1,1,1,True
+strict_family,108:12,Insert waterproof.,1,1,1,True
+strict_family,109:4,Insert waterproof.,1,1,1,True
+strict_family,112:2,Insert waterproof.,1,1,1,True
+strict_family,118:8,Insert waterproof.,1,1,1,True
+strict_family,122:27,Insert waterproof.,1,1,1,True
+strict_family,129:9,Insert waterproof.,0,1,1,True
+strict_family,129:14,Insert waterproof.,1,1,1,True
+strict_family,133:2,Insert waterproof.,1,1,1,True
+strict_family,134:8,Insert waterproof.,1,1,1,True
+strict_family,18:10,gear,1,0,0,True
+strict_family,18:12,gear,1,1,1,True
+strict_family,31:14,gear,0,1,1,True
+strict_family,31:16,gear,1,1,1,True
+strict_family,31:19,gear,1,1,0,True
+strict_family,39:2,gear,1,1,1,True
+strict_family,72:11,gear,0,1,1,True
+strict_family,72:13,gear,0,0,1,True
+strict_family,72:15,gear,0,1,1,True
+strict_family,72:19,gear,1,0,0,True
+strict_family,72:21,gear,1,0,0,True
+strict_family,72:46,gear,1,1,1,True
+strict_family,78:18,gear,1,1,1,True
+strict_family,78:20,gear,1,1,1,True
+strict_family,78:22,gear,1,1,1,True
+strict_family,84:15,gear,1,1,1,True
+strict_family,84:17,gear,1,1,1,True
+strict_family,84:19,gear,1,1,1,True
+strict_family,87:15,gear,1,1,1,True
+strict_family,87:17,gear,1,1,1,True
+strict_family,87:19,gear,1,1,1,True
+strict_family,105:3,gear,1,1,1,True
+strict_family,105:5,gear,1,1,1,True
+strict_family,105:7,gear,1,0,1,True
+strict_family,113:8,gear,1,0,0,True
+strict_family,113:10,gear,1,1,1,True
+strict_family,113:12,gear,1,0,1,True
+strict_family,127:6,gear,1,1,1,True
+strict_family,127:26,gear,1,0,0,True
+strict_family,127:29,gear,1,1,1,True
+strict_family,140:30,gear,1,1,1,True
+strict_family,140:32,gear,1,1,1,True
+strict_family,140:34,gear,1,1,0,True
+strict_family,2:22,gear,1,0,0,True
+strict_family,2:24,gear,1,0,0,True
+strict_family,2:31,gear,0,1,1,True
+strict_family,2:32,gear,1,1,1,True
+strict_family,66:1,gear,1,1,1,True
+strict_family,66:3,gear,1,0,1,True
+strict_family,66:5,gear,1,1,1,True
+strict_family,88:15,gear,1,1,0,True
+strict_family,88:17,gear,1,0,0,True
+strict_family,88:19,gear,1,0,0,True
+strict_family,90:14,gear,1,0,0,True
+strict_family,90:16,gear,1,1,1,True
+strict_family,90:18,gear,1,0,0,True
+strict_family,107:26,gear,1,1,1,True
+strict_family,107:28,gear,0,1,1,True
+strict_family,107:32,gear,1,0,1,True
+strict_family,121:15,gear,1,0,1,True
+strict_family,121:17,gear,1,0,0,True
+strict_family,121:19,gear,0,0,0,True
+strict_family,121:20,gear,1,0,0,True
+strict_family,132:20,gear,1,1,1,True
+strict_family,132:22,gear,1,0,0,True
+strict_family,142:9,gear,0,0,0,True
+strict_family,142:10,gear,1,1,1,True
+strict_family,142:12,gear,1,1,1,True
+strict_family,142:15,gear,1,0,0,True
+strict_family,146:2,gear,1,1,1,True
+strict_family,146:4,gear,1,1,0,True
+strict_family,146:6,gear,1,1,1,True
+strict_family,4:8,gear,1,1,1,True
+strict_family,4:10,gear,1,1,1,True
+strict_family,4:18,gear,1,1,1,True
+strict_family,9:21,gear,1,1,1,True
+strict_family,9:23,gear,1,1,0,True
+strict_family,9:25,gear,1,0,0,True
+strict_family,13:13,gear,0,1,1,True
+strict_family,13:16,gear,0,0,0,True
+strict_family,13:18,gear,1,1,1,True
+strict_family,34:6,gear,1,1,0,True
+strict_family,34:18,gear,1,0,0,True
+strict_family,34:20,gear,1,0,0,True
+strict_family,38:21,gear,1,0,0,True
+strict_family,38:23,gear,0,1,1,True
+strict_family,38:24,gear,1,1,0,True
+strict_family,38:25,gear,1,1,0,True
+strict_family,45:7,gear,0,1,1,True
+strict_family,54:30,gear,1,1,1,True
+strict_family,54:32,gear,1,1,1,True
+strict_family,54:34,gear,1,1,1,True
+strict_family,55:15,gear,1,1,0,True
+strict_family,55:17,gear,1,0,1,True
+strict_family,55:19,gear,1,1,1,True
+strict_family,62:4,gear,1,0,1,True
+strict_family,62:7,gear,1,0,0,True
+strict_family,62:10,gear,1,1,1,True
+strict_family,71:15,gear,1,1,1,True
+strict_family,71:17,gear,1,1,0,True
+strict_family,71:19,gear,1,1,1,True
+strict_family,101:5,gear,1,1,1,True
+strict_family,101:7,gear,1,1,1,True
+strict_family,101:9,gear,1,1,1,True
+strict_family,104:8,gear,1,1,1,True
+strict_family,104:10,gear,1,0,0,True
+strict_family,104:12,gear,1,0,0,True
+strict_family,131:31,gear,1,1,1,True
+strict_family,131:33,gear,1,1,1,True
+strict_family,131:35,gear,1,0,0,True
+strict_family,3:10,gear,1,1,1,True
+strict_family,3:12,gear,1,0,1,True
+strict_family,3:15,gear,1,1,1,True
+strict_family,5:10,gear,1,0,0,True
+strict_family,5:12,gear,0,0,0,True
+strict_family,5:16,gear,1,0,0,True
+strict_family,5:18,gear,1,0,1,True
+strict_family,15:23,gear,0,1,1,True
+strict_family,15:25,gear,0,0,0,True
+strict_family,15:27,gear,1,1,1,True
+strict_family,15:29,gear,1,1,0,True
+strict_family,15:31,gear,1,0,1,True
+strict_family,19:16,gear,1,1,1,True
+strict_family,19:18,gear,1,1,0,True
+strict_family,19:20,gear,1,0,0,True
+strict_family,20:13,gear,1,1,1,True
+strict_family,20:15,gear,1,1,1,True
+strict_family,20:17,gear,1,1,1,True
+strict_family,22:33,gear,1,1,1,True
+strict_family,22:35,gear,1,1,0,True
+strict_family,22:37,gear,1,1,0,True
+strict_family,49:9,gear,1,0,0,True
+strict_family,49:13,gear,1,0,0,True
+strict_family,49:15,gear,1,1,1,True
+strict_family,58:38,gear,1,1,1,True
+strict_family,58:40,gear,1,0,0,True
+strict_family,58:42,gear,1,0,1,True
+strict_family,102:4,gear,1,0,0,True
+strict_family,102:26,gear,1,0,0,True
+strict_family,102:28,gear,1,1,1,True
+strict_family,108:3,gear,1,0,0,True
+strict_family,108:5,gear,1,0,0,True
+strict_family,108:8,gear,1,0,0,True
+strict_family,109:20,gear,1,1,1,True
+strict_family,109:24,gear,1,0,0,True
+strict_family,109:26,gear,0,0,0,True
+strict_family,109:27,gear,1,0,0,True
+strict_family,112:24,gear,1,1,1,True
+strict_family,112:26,gear,1,0,0,True
+strict_family,112:28,gear,1,0,1,True
+strict_family,118:10,gear,1,1,1,True
+strict_family,118:12,gear,1,0,0,True
+strict_family,118:14,gear,1,0,0,True
+strict_family,122:19,gear,1,0,0,True
+strict_family,122:21,gear,1,1,1,True
+strict_family,122:23,gear,1,1,1,True
+strict_family,129:16,gear,1,0,0,True
+strict_family,129:18,gear,0,1,1,True
+strict_family,134:15,gear,1,1,1,True
+strict_family,134:17,gear,1,1,1,True
+strict_family,134:40,gear,1,1,0,True
+strict_family,1:2,round peg,1,0,1,True
+strict_family,1:4,round peg,1,1,1,True
+strict_family,18:18,round peg,1,0,0,True
+strict_family,18:22,round peg,0,1,0,True
+strict_family,18:23,round peg,0,1,1,True
+strict_family,18:27,round peg,1,0,1,True
+strict_family,18:29,round peg,1,0,0,True
+strict_family,31:21,round peg,1,1,1,True
+strict_family,31:23,round peg,1,1,1,True
+strict_family,31:26,round peg,1,0,0,True
+strict_family,31:28,round peg,1,0,0,True
+strict_family,39:6,round peg,1,1,1,True
+strict_family,39:11,round peg,1,1,1,True
+strict_family,39:17,round peg,1,1,0,True
+strict_family,39:19,round peg,1,1,1,True
+strict_family,72:23,round peg,1,0,0,True
+strict_family,72:25,round peg,1,0,0,True
+strict_family,72:42,round peg,1,1,1,True
+strict_family,72:44,round peg,1,1,1,True
+strict_family,78:32,round peg,1,0,0,True
+strict_family,78:34,round peg,1,1,0,True
+strict_family,78:36,round peg,1,1,1,True
+strict_family,78:38,round peg,1,1,0,True
+strict_family,84:21,round peg,1,1,1,True
+strict_family,84:23,round peg,1,1,1,True
+strict_family,84:25,round peg,1,1,1,True
+strict_family,84:27,round peg,1,1,1,True
+strict_family,87:5,round peg,1,1,1,True
+strict_family,87:7,round peg,1,1,1,True
+strict_family,87:21,round peg,0,1,1,True
+strict_family,87:22,round peg,1,1,1,True
+strict_family,87:25,round peg,1,1,1,True
+strict_family,127:15,round peg,1,0,0,True
+strict_family,127:17,round peg,1,0,1,True
+strict_family,127:24,round peg,1,0,1,True
+strict_family,127:38,round peg,1,0,1,True
+strict_family,140:4,round peg,1,1,1,True
+strict_family,140:6,round peg,0,0,0,True
+strict_family,140:26,round peg,1,1,1,True
+strict_family,140:28,round peg,1,0,1,True
+strict_family,2:27,round peg,1,0,0,True
+strict_family,2:44,round peg,1,1,1,True
+strict_family,2:45,round peg,0,0,0,True
+strict_family,2:47,round peg,1,1,1,True
+strict_family,2:49,round peg,0,0,0,True
+strict_family,2:50,round peg,1,0,0,True
+strict_family,17:6,round peg,1,1,1,True
+strict_family,17:8,round peg,1,1,1,True
+strict_family,17:10,round peg,1,0,1,True
+strict_family,17:12,round peg,1,0,1,True
+strict_family,50:13,round peg,1,0,0,True
+strict_family,66:22,round peg,1,0,1,True
+strict_family,66:30,round peg,1,1,1,True
+strict_family,66:32,round peg,0,1,1,True
+strict_family,66:33,round peg,1,1,1,True
+strict_family,66:35,round peg,1,1,0,True
+strict_family,69:14,round peg,0,1,1,True
+strict_family,69:17,round peg,0,1,0,True
+strict_family,69:20,round peg,1,1,1,True
+strict_family,69:22,round peg,1,1,1,True
+strict_family,88:31,round peg,0,1,0,True
+strict_family,88:32,round peg,1,1,1,True
+strict_family,88:34,round peg,0,0,0,True
+strict_family,88:35,round peg,1,1,1,True
+strict_family,88:37,round peg,1,1,1,True
+strict_family,88:43,round peg,1,1,1,True
+strict_family,90:20,round peg,1,0,0,True
+strict_family,90:28,round peg,1,1,0,True
+strict_family,107:21,round peg,1,0,0,True
+strict_family,107:36,round peg,0,0,0,True
+strict_family,107:37,round peg,1,0,0,True
+strict_family,107:38,round peg,1,0,0,True
+strict_family,107:40,round peg,1,0,0,True
+strict_family,107:48,round peg,1,1,1,True
+strict_family,121:31,round peg,1,1,1,True
+strict_family,121:33,round peg,0,0,0,True
+strict_family,121:34,round peg,1,1,1,True
+strict_family,121:36,round peg,1,1,1,True
+strict_family,121:38,round peg,1,0,0,True
+strict_family,132:33,round peg,1,0,0,True
+strict_family,132:35,round peg,1,0,1,True
+strict_family,132:37,round peg,1,1,0,True
+strict_family,132:39,round peg,1,1,1,True
+strict_family,135:3,round peg,1,0,0,True
+strict_family,135:5,round peg,0,0,0,True
+strict_family,135:6,round peg,1,0,1,True
+strict_family,135:8,round peg,0,1,0,True
+strict_family,135:10,round peg,1,0,1,True
+strict_family,135:12,round peg,1,0,1,True
+strict_family,142:17,round peg,1,1,1,True
+strict_family,142:21,round peg,0,0,0,True
+strict_family,142:22,round peg,1,0,1,True
+strict_family,146:27,round peg,1,1,1,True
+strict_family,146:29,round peg,1,0,1,True
+strict_family,146:32,round peg,1,0,1,True
+strict_family,146:34,round peg,1,1,1,True
+strict_family,9:27,round peg,1,1,1,True
+strict_family,9:33,round peg,0,1,1,True
+strict_family,9:34,round peg,1,0,1,True
+strict_family,9:43,round peg,1,0,0,True
+strict_family,9:45,round peg,1,0,0,True
+strict_family,13:23,round peg,1,0,0,True
+strict_family,13:25,round peg,0,1,1,True
+strict_family,13:26,round peg,1,0,0,True
+strict_family,13:38,round peg,0,1,1,True
+strict_family,13:39,round peg,1,0,0,True
+strict_family,13:41,round peg,1,1,1,True
+strict_family,26:14,round peg,1,1,1,True
+strict_family,26:16,round peg,1,1,1,True
+strict_family,26:18,round peg,1,0,0,True
+strict_family,26:20,round peg,1,1,1,True
+strict_family,34:22,round peg,1,0,1,True
+strict_family,34:24,round peg,1,0,0,True
+strict_family,34:26,round peg,1,1,1,True
+strict_family,34:29,round peg,1,1,1,True
+strict_family,38:2,round peg,1,1,1,True
+strict_family,38:5,round peg,1,1,1,True
+strict_family,38:7,round peg,1,1,1,True
+strict_family,38:9,round peg,1,1,1,True
+strict_family,46:13,round peg,1,1,1,True
+strict_family,46:17,round peg,1,0,0,True
+strict_family,46:23,round peg,1,1,1,True
+strict_family,46:29,round peg,1,1,1,True
+strict_family,52:9,round peg,0,1,1,True
+strict_family,52:10,round peg,1,1,1,True
+strict_family,52:12,round peg,0,1,0,True
+strict_family,52:13,round peg,1,1,1,True
+strict_family,52:15,round peg,1,1,0,True
+strict_family,52:17,round peg,1,0,0,True
+strict_family,54:20,round peg,1,1,1,True
+strict_family,54:22,round peg,1,1,1,True
+strict_family,54:25,round peg,1,1,1,True
+strict_family,54:28,round peg,1,1,1,True
+strict_family,55:35,round peg,0,0,0,True
+strict_family,55:36,round peg,1,0,0,True
+strict_family,55:38,round peg,1,0,0,True
+strict_family,55:40,round peg,0,0,1,True
+strict_family,55:41,round peg,1,0,1,True
+strict_family,55:43,round peg,0,0,1,True
+strict_family,55:44,round peg,1,1,1,True
+strict_family,62:15,round peg,1,1,1,True
+strict_family,62:38,round peg,1,0,0,True
+strict_family,62:40,round peg,0,0,0,True
+strict_family,62:41,round peg,1,0,1,True
+strict_family,62:43,round peg,1,0,1,True
+strict_family,71:23,round peg,1,1,1,True
+strict_family,71:25,round peg,1,1,1,True
+strict_family,71:28,round peg,1,1,1,True
+strict_family,71:30,round peg,1,1,1,True
+strict_family,101:11,round peg,1,1,0,True
+strict_family,101:13,round peg,1,1,1,True
+strict_family,101:38,round peg,1,1,1,True
+strict_family,101:41,round peg,1,1,1,True
+strict_family,131:2,round peg,1,0,1,True
+strict_family,131:9,round peg,0,1,1,True
+strict_family,131:10,round peg,1,1,0,True
+strict_family,131:12,round peg,1,1,1,True
+strict_family,131:17,round peg,1,1,1,True
+strict_family,3:8,round peg,1,1,1,True
+strict_family,3:31,round peg,1,0,1,True
+strict_family,3:33,round peg,1,1,0,True
+strict_family,3:35,round peg,0,0,1,True
+strict_family,3:36,round peg,1,0,0,True
+strict_family,5:4,round peg,1,1,1,True
+strict_family,5:35,round peg,1,1,1,True
+strict_family,5:37,round peg,0,0,0,True
+strict_family,5:38,round peg,1,0,1,True
+strict_family,5:40,round peg,1,0,1,True
+strict_family,15:12,round peg,1,0,0,True
+strict_family,15:18,round peg,1,1,0,True
+strict_family,15:37,round peg,1,1,1,True
+strict_family,15:39,round peg,1,0,1,True
+strict_family,19:24,round peg,1,0,1,True
+strict_family,19:28,round peg,1,0,0,True
+strict_family,19:30,round peg,0,0,0,True
+strict_family,19:31,round peg,1,1,1,True
+strict_family,19:38,round peg,1,0,0,True
+strict_family,22:2,round peg,1,0,1,True
+strict_family,22:4,round peg,1,1,1,True
+strict_family,22:6,round peg,1,0,0,True
+strict_family,22:8,round peg,1,1,1,True
+strict_family,23:11,round peg,0,1,1,True
+strict_family,23:12,round peg,1,0,0,True
+strict_family,23:14,round peg,0,0,0,True
+strict_family,23:15,round peg,1,1,1,True
+strict_family,23:17,round peg,0,1,1,True
+strict_family,23:18,round peg,1,1,1,True
+strict_family,23:20,round peg,1,1,1,True
+strict_family,23:25,round peg,1,1,1,True
+strict_family,49:11,round peg,1,0,0,True
+strict_family,49:17,round peg,1,0,0,True
+strict_family,49:39,round peg,1,1,0,True
+strict_family,49:41,round peg,1,0,1,True
+strict_family,58:20,round peg,1,0,0,True
+strict_family,58:22,round peg,1,0,0,True
+strict_family,58:24,round peg,1,1,1,True
+strict_family,58:26,round peg,1,1,1,True
+strict_family,82:8,round peg,1,1,1,True
+strict_family,82:10,round peg,1,1,1,True
+strict_family,82:12,round peg,0,1,1,True
+strict_family,82:17,round peg,0,0,1,True
+strict_family,82:18,round peg,1,0,0,True
+strict_family,94:6,round peg,0,1,1,True
+strict_family,94:7,round peg,1,0,0,True
+strict_family,94:9,round peg,1,0,1,True
+strict_family,94:24,round peg,1,0,1,True
+strict_family,94:26,round peg,1,1,1,True
+strict_family,102:14,round peg,1,1,1,True
+strict_family,102:32,round peg,1,0,0,True
+strict_family,102:40,round peg,1,0,0,True
+strict_family,102:42,round peg,1,0,0,True
+strict_family,112:15,round peg,1,1,1,True
+strict_family,112:20,round peg,1,1,0,True
+strict_family,112:41,round peg,0,1,1,True
+strict_family,112:42,round peg,1,0,0,True
+strict_family,112:45,round peg,1,1,1,True
+strict_family,118:28,round peg,1,0,0,True
+strict_family,118:30,round peg,1,0,1,True
+strict_family,118:32,round peg,1,1,1,True
+strict_family,118:39,round peg,1,0,0,True
+strict_family,122:29,round peg,1,1,1,True
+strict_family,122:31,round peg,1,0,1,True
+strict_family,122:33,round peg,1,0,0,True
+strict_family,122:35,round peg,1,1,1,True
+strict_family,134:19,round peg,1,1,1,True
+strict_family,134:21,round peg,1,0,1,True
+strict_family,134:35,round peg,0,1,1,True
+strict_family,134:36,round peg,1,0,1,True
+strict_family,134:38,round peg,1,0,0,True
+strict_family,30:30,round peg,1,1,1,True
+strict_family,30:32,round peg,1,1,1,True
+strict_family,30:36,round peg,0,1,1,True
+strict_family,30:41,round peg,1,1,1,True
+strict_family,44:18,round peg,0,0,0,True
+strict_family,44:19,round peg,1,1,1,True
+strict_family,44:22,round peg,1,0,1,True
+strict_family,44:24,round peg,1,1,1,True
+strict_family,44:51,round peg,1,1,1,True
+strict_family,51:16,round peg,1,1,0,True
+strict_family,51:18,round peg,0,1,0,True
+strict_family,51:24,round peg,1,1,1,True
+strict_family,51:29,round peg,1,1,1,True
+strict_family,99:33,round peg,1,1,1,True
+strict_family,99:35,round peg,1,1,1,True
+strict_family,99:37,round peg,1,1,1,True
+strict_family,99:40,round peg,1,1,1,True
+strict_family,117:32,round peg,1,0,0,True
+strict_family,117:34,round peg,1,0,1,True
+strict_family,117:36,round peg,1,0,0,True
+strict_family,117:38,round peg,1,0,1,True
+strict_family,144:15,round peg,1,1,0,True
+strict_family,144:17,round peg,0,1,1,True
+strict_family,144:18,round peg,1,0,0,True
+strict_family,144:20,round peg,1,1,0,True
+strict_family,144:41,round peg,1,1,0,True
+strict_family,147:34,round peg,0,1,1,True
+strict_family,147:35,round peg,1,1,1,True
+strict_family,147:37,round peg,1,1,1,True
+strict_family,147:39,round peg,1,0,0,True
+strict_family,147:41,round peg,1,1,1,True
+strict_family,18:16,square peg,1,0,0,True
+strict_family,18:20,square peg,1,0,0,True
+strict_family,18:31,square peg,1,0,0,True
+strict_family,18:33,square peg,1,1,0,True
+strict_family,39:4,square peg,1,1,0,True
+strict_family,39:13,square peg,1,0,0,True
+strict_family,39:15,square peg,1,0,0,True
+strict_family,39:21,square peg,1,1,0,True
+strict_family,72:27,square peg,1,1,1,True
+strict_family,72:29,square peg,1,1,1,True
+strict_family,72:38,square peg,1,1,1,True
+strict_family,72:40,square peg,1,1,1,True
+strict_family,78:2,square peg,0,1,0,True
+strict_family,78:5,square peg,0,1,1,True
+strict_family,78:6,square peg,1,1,1,True
+strict_family,78:8,square peg,1,0,0,True
+strict_family,78:28,square peg,0,1,1,True
+strict_family,78:29,square peg,0,1,1,True
+strict_family,78:30,square peg,1,1,1,True
+strict_family,78:42,square peg,1,1,1,True
+strict_family,84:29,square peg,0,1,1,True
+strict_family,84:33,square peg,1,0,0,True
+strict_family,84:35,square peg,1,1,1,True
+strict_family,84:37,square peg,0,0,0,True
+strict_family,84:38,square peg,1,1,1,True
+strict_family,87:2,square peg,0,0,0,True
+strict_family,87:3,square peg,1,1,1,True
+strict_family,87:27,square peg,1,0,0,True
+strict_family,87:29,square peg,1,1,0,True
+strict_family,87:31,square peg,1,1,1,True
+strict_family,127:11,square peg,1,0,0,True
+strict_family,127:13,square peg,1,0,0,True
+strict_family,127:19,square peg,1,0,1,True
+strict_family,127:21,square peg,0,0,0,True
+strict_family,127:22,square peg,1,1,1,True
+strict_family,140:2,square peg,1,1,1,True
+strict_family,140:16,square peg,1,1,1,True
+strict_family,140:20,square peg,1,1,1,True
+strict_family,140:24,square peg,1,1,0,True
+strict_family,2:1,square peg,0,0,0,True
+strict_family,2:3,square peg,1,1,1,True
+strict_family,2:34,square peg,1,0,1,True
+strict_family,2:35,square peg,0,0,0,True
+strict_family,2:37,square peg,0,0,0,True
+strict_family,2:38,square peg,0,0,0,True
+strict_family,2:39,square peg,1,1,0,True
+strict_family,2:41,square peg,1,0,1,True
+strict_family,17:2,square peg,1,0,0,True
+strict_family,17:4,square peg,1,0,0,True
+strict_family,66:16,square peg,1,0,0,True
+strict_family,66:18,square peg,1,0,0,True
+strict_family,66:20,square peg,1,0,0,True
+strict_family,66:28,square peg,1,0,0,True
+strict_family,69:2,square peg,0,0,0,True
+strict_family,69:12,square peg,1,1,1,True
+strict_family,69:24,square peg,1,0,1,True
+strict_family,88:25,square peg,1,1,1,True
+strict_family,88:27,square peg,0,1,1,True
+strict_family,88:29,square peg,1,1,1,True
+strict_family,88:39,square peg,1,1,1,True
+strict_family,88:41,square peg,1,1,1,True
+strict_family,90:22,square peg,1,0,1,True
+strict_family,90:24,square peg,1,1,1,True
+strict_family,90:26,square peg,1,1,1,True
+strict_family,90:30,square peg,1,1,1,True
+strict_family,107:10,square peg,1,0,0,True
+strict_family,107:42,square peg,1,1,1,True
+strict_family,107:44,square peg,0,1,1,True
+strict_family,107:45,square peg,0,0,0,True
+strict_family,107:46,square peg,1,0,0,True
+strict_family,107:50,square peg,1,1,0,True
+strict_family,121:24,square peg,0,0,0,True
+strict_family,121:25,square peg,1,1,1,True
+strict_family,121:27,square peg,1,1,1,True
+strict_family,121:29,square peg,1,0,1,True
+strict_family,121:40,square peg,1,1,0,True
+strict_family,132:24,square peg,0,0,1,True
+strict_family,132:25,square peg,1,0,0,True
+strict_family,132:27,square peg,1,1,1,True
+strict_family,132:29,square peg,1,1,0,True
+strict_family,132:31,square peg,1,0,0,True
+strict_family,142:19,square peg,1,0,0,True
+strict_family,142:24,square peg,1,0,0,True
+strict_family,146:21,square peg,0,1,1,True
+strict_family,146:25,square peg,1,1,1,True
+strict_family,146:37,square peg,1,1,1,True
+strict_family,146:45,square peg,1,1,1,True
+strict_family,4:14,square peg,1,1,1,True
+strict_family,9:2,square peg,0,1,1,True
+strict_family,9:3,square peg,0,1,1,True
+strict_family,9:4,square peg,1,0,0,True
+strict_family,9:29,square peg,1,1,1,True
+strict_family,9:36,square peg,1,1,1,True
+strict_family,9:38,square peg,1,1,1,True
+strict_family,13:20,square peg,1,1,1,True
+strict_family,13:28,square peg,1,1,1,True
+strict_family,13:30,square peg,1,1,1,True
+strict_family,13:32,square peg,1,1,0,True
+strict_family,26:22,square peg,1,1,1,True
+strict_family,26:24,square peg,1,0,1,True
+strict_family,26:26,square peg,1,0,1,True
+strict_family,26:28,square peg,0,0,0,True
+strict_family,26:29,square peg,1,1,1,True
+strict_family,34:8,square peg,1,0,1,True
+strict_family,34:31,square peg,1,1,1,True
+strict_family,34:34,square peg,1,0,0,True
+strict_family,34:36,square peg,0,1,1,True
+strict_family,34:37,square peg,0,0,0,True
+strict_family,34:40,square peg,1,0,0,True
+strict_family,38:29,square peg,0,1,1,True
+strict_family,38:30,square peg,1,0,0,True
+strict_family,38:32,square peg,0,1,1,True
+strict_family,38:33,square peg,1,0,0,True
+strict_family,38:35,square peg,0,1,1,True
+strict_family,38:36,square peg,1,1,1,True
+strict_family,38:38,square peg,1,1,1,True
+strict_family,45:11,square peg,1,0,1,True
+strict_family,45:13,square peg,1,0,0,True
+strict_family,45:15,square peg,0,1,0,True
+strict_family,45:16,square peg,1,1,1,True
+strict_family,45:18,square peg,1,0,1,True
+strict_family,46:15,square peg,1,1,1,True
+strict_family,46:19,square peg,1,1,0,True
+strict_family,46:21,square peg,1,0,0,True
+strict_family,46:31,square peg,1,0,1,True
+strict_family,52:5,square peg,1,1,1,True
+strict_family,54:2,square peg,1,1,1,True
+strict_family,54:4,square peg,1,0,0,True
+strict_family,54:6,square peg,1,1,1,True
+strict_family,54:8,square peg,1,1,1,True
+strict_family,55:27,square peg,1,1,1,True
+strict_family,55:29,square peg,1,0,0,True
+strict_family,55:31,square peg,1,1,0,True
+strict_family,55:33,square peg,1,0,1,True
+strict_family,62:19,square peg,0,1,1,True
+strict_family,62:20,square peg,0,0,0,True
+strict_family,62:21,square peg,0,1,1,True
+strict_family,62:24,square peg,1,0,0,True
+strict_family,62:26,square peg,0,0,1,True
+strict_family,62:29,square peg,0,1,0,True
+strict_family,62:32,square peg,1,0,0,True
+strict_family,71:32,square peg,1,1,1,True
+strict_family,71:34,square peg,1,1,1,True
+strict_family,71:36,square peg,0,1,1,True
+strict_family,71:37,square peg,1,0,1,True
+strict_family,71:45,square peg,0,1,1,True
+strict_family,71:48,square peg,1,0,0,True
+strict_family,101:15,square peg,1,1,1,True
+strict_family,101:29,square peg,1,1,1,True
+strict_family,101:43,square peg,1,1,1,True
+strict_family,101:45,square peg,1,1,1,True
+strict_family,131:4,square peg,1,0,0,True
+strict_family,131:7,square peg,1,1,0,True
+strict_family,131:14,square peg,0,0,0,True
+strict_family,131:15,square peg,1,1,1,True
+strict_family,3:19,square peg,1,0,0,True
+strict_family,3:21,square peg,0,0,1,True
+strict_family,3:22,square peg,1,1,1,True
+strict_family,3:24,square peg,1,0,0,True
+strict_family,3:26,square peg,0,1,1,True
+strict_family,3:27,square peg,1,0,0,True
+strict_family,5:30,square peg,1,1,1,True
+strict_family,5:32,square peg,1,1,1,True
+strict_family,5:42,square peg,1,1,1,True
+strict_family,5:44,square peg,1,0,0,True
+strict_family,6:2,square peg,1,0,0,True
+strict_family,15:14,square peg,1,1,1,True
+strict_family,15:16,square peg,1,1,1,True
+strict_family,15:33,square peg,1,1,0,True
+strict_family,15:35,square peg,1,0,1,True
+strict_family,19:22,square peg,1,1,0,True
+strict_family,19:26,square peg,1,1,0,True
+strict_family,19:33,square peg,1,0,0,True
+strict_family,19:35,square peg,0,0,0,True
+strict_family,20:19,square peg,1,1,1,True
+strict_family,20:21,square peg,1,0,1,True
+strict_family,20:23,square peg,0,1,1,True
+strict_family,20:24,square peg,1,0,0,True
+strict_family,22:10,square peg,1,0,0,True
+strict_family,22:12,square peg,1,0,1,True
+strict_family,22:14,square peg,1,1,1,True
+strict_family,22:41,square peg,1,0,0,True
+strict_family,23:22,square peg,1,1,0,True
+strict_family,23:24,square peg,0,1,1,True
+strict_family,23:27,square peg,1,1,1,True
+strict_family,23:29,square peg,1,1,1,True
+strict_family,49:19,square peg,1,1,1,True
+strict_family,49:43,square peg,1,0,1,True
+strict_family,49:45,square peg,1,0,0,True
+strict_family,49:47,square peg,1,0,1,True
+strict_family,58:15,square peg,0,1,0,True
+strict_family,58:18,square peg,1,1,1,True
+strict_family,58:28,square peg,0,1,1,True
+strict_family,58:29,square peg,1,0,0,True
+strict_family,58:44,square peg,1,1,1,True
+strict_family,58:46,square peg,1,1,1,True
+strict_family,75:9,square peg,1,1,1,True
+strict_family,75:11,square peg,1,1,1,True
+strict_family,82:15,square peg,1,1,1,True
+strict_family,82:20,square peg,1,1,1,True
+strict_family,82:22,square peg,1,1,1,True
+strict_family,82:24,square peg,0,1,1,True
+strict_family,82:25,square peg,1,0,1,True
+strict_family,94:4,square peg,1,1,1,True
+strict_family,94:13,square peg,1,0,1,True
+strict_family,94:17,square peg,0,0,0,True
+strict_family,94:18,square peg,1,1,0,True
+strict_family,102:16,square peg,1,1,0,True
+strict_family,102:18,square peg,0,1,1,True
+strict_family,102:34,square peg,1,1,0,True
+strict_family,102:36,square peg,0,1,1,True
+strict_family,102:37,square peg,1,1,1,True
+strict_family,108:14,square peg,1,0,0,True
+strict_family,108:21,square peg,1,0,1,True
+strict_family,108:25,square peg,0,1,0,True
+strict_family,108:26,square peg,0,1,1,True
+strict_family,108:27,square peg,1,0,0,True
+strict_family,108:31,square peg,1,1,0,True
+strict_family,109:6,square peg,0,0,0,True
+strict_family,109:7,square peg,1,0,0,True
+strict_family,109:9,square peg,1,0,0,True
+strict_family,112:4,square peg,1,1,1,True
+strict_family,112:17,square peg,0,1,0,True
+strict_family,112:18,square peg,1,1,1,True
+strict_family,112:34,square peg,1,0,1,True
+strict_family,112:37,square peg,0,0,0,True
+strict_family,112:38,square peg,1,1,0,True
+strict_family,118:24,square peg,1,0,0,True
+strict_family,118:26,square peg,1,1,0,True
+strict_family,118:35,square peg,1,0,1,True
+strict_family,118:37,square peg,1,1,0,True
+strict_family,122:10,square peg,1,1,1,True
+strict_family,122:12,square peg,1,1,1,True
+strict_family,122:14,square peg,1,0,0,True
+strict_family,122:16,square peg,0,0,0,True
+strict_family,122:17,square peg,1,1,0,True
+strict_family,134:23,square peg,0,0,0,True
+strict_family,134:24,square peg,1,0,0,True
+strict_family,134:26,square peg,0,1,0,True
+strict_family,134:29,square peg,1,1,0,True
+strict_family,134:31,square peg,1,1,1,True
+strict_family,134:33,square peg,0,0,0,True
+strict_family,30:25,square peg,1,1,0,True
+strict_family,30:27,square peg,1,0,0,True
+strict_family,30:34,square peg,1,0,0,True
+strict_family,30:43,square peg,1,0,1,True
+strict_family,44:41,square peg,1,0,1,True
+strict_family,44:43,square peg,0,1,1,True
+strict_family,44:44,square peg,1,1,1,True
+strict_family,44:46,square peg,1,1,1,True
+strict_family,44:48,square peg,0,1,1,True
+strict_family,51:22,square peg,1,1,1,True
+strict_family,51:26,square peg,0,0,0,True
+strict_family,51:31,square peg,0,1,1,True
+strict_family,59:4,square peg,1,0,0,True
+strict_family,99:19,square peg,1,1,1,True
+strict_family,99:29,square peg,1,1,1,True
+strict_family,99:31,square peg,1,0,0,True
+strict_family,99:42,square peg,1,1,1,True
+strict_family,117:15,square peg,0,0,0,True
+strict_family,117:16,square peg,1,1,1,True
+strict_family,117:18,square peg,1,1,1,True
+strict_family,117:20,square peg,1,0,1,True
+strict_family,117:22,square peg,1,1,1,True
+strict_family,144:9,square peg,1,1,0,True
+strict_family,144:11,square peg,0,1,1,True
+strict_family,144:37,square peg,1,1,0,True
+strict_family,144:39,square peg,1,1,1,True
+strict_family,147:23,square peg,1,1,1,True
+strict_family,147:25,square peg,1,1,1,True
+strict_family,147:27,square peg,0,1,0,True
+strict_family,147:28,square peg,1,0,0,True
+strict_family,147:30,square peg,0,0,0,True

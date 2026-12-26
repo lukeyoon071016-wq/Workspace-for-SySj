@@ -1,0 +1,1932 @@
+{
+  "date": "2026-12-26",
+  "acquired_files": 117,
+  "bytes": 463277237,
+  "H1": "PASS_CORE_CONVERSION",
+  "source": {
+    "reassemble": {
+      "counts": {
+        "frames_parsed": 1433406,
+        "annotated_segments": 4845,
+        "insertion_segments": 1163,
+        "candidates": 9430,
+        "recordings_parsed": 149,
+        "eligible_insertions": 1139,
+        "full_source": 1
+      },
+      "rejected": {
+        "known_source_issue_recording": 22,
+        "shorter_than_30_rows": 2
+      },
+      "valid_scalar_cells": {
+        "observation.state.ee_pose": 10033842,
+        "observation.force": 4300218,
+        "observation.torque": 4300218,
+        "observation.force.base": 4300218,
+        "observation.torque.base": 4300218,
+        "observation.state.joint_position": 10033842,
+        "observation.state.gripper_position": 2866812,
+        "observation.state": 51602616,
+        "action": 12900654
+      },
+      "masked_scalar_cells": {
+        "observation.state.ee_pose": 0,
+        "observation.force": 0,
+        "observation.torque": 0,
+        "observation.force.base": 0,
+        "observation.torque.base": 0,
+        "observation.state.joint_position": 0,
+        "observation.state.gripper_position": 0,
+        "observation.state": 0,
+        "action": 0
+      },
+      "acquired_files": 15,
+      "failures": [],
+      "expected_episodes": 149,
+      "expected_frames": 1433406,
+      "source_license": "CC BY 4.0",
+      "source_revision": "37d242d3532fb17b6f749a26dad6d7aaacf810cd"
+    },
+    "piper": {
+      "counts": {
+        "episodes": 100,
+        "frames": 50000
+      },
+      "acquired_files": 102,
+      "valid_scalar_cells": {
+        "observation.state": 700000,
+        "observation.effort": 700000,
+        "action": 700000
+      },
+      "masked_scalar_cells": {
+        "observation.state": 0,
+        "observation.effort": 0,
+        "action": 0
+      },
+      "failures": [],
+      "expected_episodes": 100,
+      "expected_frames": 50000
+    }
+  },
+  "eligible_success": 897,
+  "eligible_failure": 242,
+  "H2": {
+    "primary": {
+      "group_by": "task",
+      "status": "NOT_SUPPORTED",
+      "eligible_groups": 16,
+      "evaluated_success": 660,
+      "evaluated_failure": 226,
+      "macro_balanced_accuracy": {
+        "A": 0.4993999182671025,
+        "B": 0.467799986911742
+      },
+      "delta": -0.03159993135536049,
+      "groups": [
+        {
+          "group": "Insert BNC.",
+          "n": 85,
+          "success": 56,
+          "failure": 29,
+          "eligible": true,
+          "A": 0.4396551724137931,
+          "B": 0.4134852216748769,
+          "A_cm": [
+            [
+              11,
+              18
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "B_cm": [
+            [
+              10,
+              19
+            ],
+            [
+              29,
+              27
+            ]
+          ]
+        },
+        {
+          "group": "Insert D-SUB.",
+          "n": 35,
+          "success": 27,
+          "failure": 8,
+          "eligible": true,
+          "A": 0.5902777777777778,
+          "B": 0.5902777777777778,
+          "A_cm": [
+            [
+              5,
+              3
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "B_cm": [
+            [
+              5,
+              3
+            ],
+            [
+              12,
+              15
+            ]
+          ]
+        },
+        {
+          "group": "Insert Ethernet.",
+          "n": 70,
+          "success": 50,
+          "failure": 20,
+          "eligible": true,
+          "A": 0.615,
+          "B": 0.445,
+          "A_cm": [
+            [
+              11,
+              9
+            ],
+            [
+              16,
+              34
+            ]
+          ],
+          "B_cm": [
+            [
+              5,
+              15
+            ],
+            [
+              18,
+              32
+            ]
+          ]
+        },
+        {
+          "group": "Insert USB.",
+          "n": 69,
+          "success": 48,
+          "failure": 21,
+          "eligible": true,
+          "A": 0.38244047619047616,
+          "B": 0.46577380952380953,
+          "A_cm": [
+            [
+              6,
+              15
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          "B_cm": [
+            [
+              6,
+              15
+            ],
+            [
+              17,
+              31
+            ]
+          ]
+        },
+        {
+          "group": "Insert bolt 4.",
+          "n": 81,
+          "success": 51,
+          "failure": 30,
+          "eligible": true,
+          "A": 0.4107843137254902,
+          "B": 0.5009803921568627,
+          "A_cm": [
+            [
+              7,
+              23
+            ],
+            [
+              21,
+              30
+            ]
+          ],
+          "B_cm": [
+            [
+              13,
+              17
+            ],
+            [
+              22,
+              29
+            ]
+          ]
+        },
+        {
+          "group": "Insert large gear.",
+          "n": 31,
+          "success": 26,
+          "failure": 5,
+          "eligible": true,
+          "A": 0.55,
+          "B": 0.48846153846153845,
+          "A_cm": [
+            [
+              3,
+              2
+            ],
+            [
+              13,
+              13
+            ]
+          ],
+          "B_cm": [
+            [
+              2,
+              3
+            ],
+            [
+              11,
+              15
+            ]
+          ]
+        },
+        {
+          "group": "Insert medium gear.",
+          "n": 41,
+          "success": 35,
+          "failure": 6,
+          "eligible": true,
+          "A": 0.4380952380952381,
+          "B": 0.2833333333333333,
+          "A_cm": [
+            [
+              2,
+              4
+            ],
+            [
+              16,
+              19
+            ]
+          ],
+          "B_cm": [
+            [
+              1,
+              5
+            ],
+            [
+              21,
+              14
+            ]
+          ]
+        },
+        {
+          "group": "Insert round peg 1.",
+          "n": 53,
+          "success": 44,
+          "failure": 9,
+          "eligible": true,
+          "A": 0.5517676767676767,
+          "B": 0.5176767676767677,
+          "A_cm": [
+            [
+              4,
+              5
+            ],
+            [
+              15,
+              29
+            ]
+          ],
+          "B_cm": [
+            [
+              4,
+              5
+            ],
+            [
+              18,
+              26
+            ]
+          ]
+        },
+        {
+          "group": "Insert round peg 2.",
+          "n": 49,
+          "success": 38,
+          "failure": 11,
+          "eligible": true,
+          "A": 0.3732057416267942,
+          "B": 0.49760765550239233,
+          "A_cm": [
+            [
+              3,
+              8
+            ],
+            [
+              20,
+              18
+            ]
+          ],
+          "B_cm": [
+            [
+              4,
+              7
+            ],
+            [
+              14,
+              24
+            ]
+          ]
+        },
+        {
+          "group": "Insert round peg 3.",
+          "n": 70,
+          "success": 56,
+          "failure": 14,
+          "eligible": true,
+          "A": 0.5446428571428571,
+          "B": 0.4821428571428571,
+          "A_cm": [
+            [
+              6,
+              8
+            ],
+            [
+              19,
+              37
+            ]
+          ],
+          "B_cm": [
+            [
+              5,
+              9
+            ],
+            [
+              22,
+              34
+            ]
+          ]
+        },
+        {
+          "group": "Insert round peg 4.",
+          "n": 33,
+          "success": 28,
+          "failure": 5,
+          "eligible": true,
+          "A": 0.46785714285714286,
+          "B": 0.3392857142857143,
+          "A_cm": [
+            [
+              2,
+              3
+            ],
+            [
+              13,
+              15
+            ]
+          ],
+          "B_cm": [
+            [
+              0,
+              5
+            ],
+            [
+              9,
+              19
+            ]
+          ]
+        },
+        {
+          "group": "Insert small gear.",
+          "n": 9,
+          "success": 7,
+          "failure": 2,
+          "eligible": false,
+          "A": 0.39285714285714285,
+          "B": 0.39285714285714285,
+          "A_cm": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "B_cm": [
+            [
+              1,
+              1
+            ],
+            [
+              5,
+              2
+            ]
+          ]
+        },
+        {
+          "group": "Insert square peg 1.",
+          "n": 72,
+          "success": 52,
+          "failure": 20,
+          "eligible": true,
+          "A": 0.49423076923076925,
+          "B": 0.5634615384615385,
+          "A_cm": [
+            [
+              9,
+              11
+            ],
+            [
+              24,
+              28
+            ]
+          ],
+          "B_cm": [
+            [
+              11,
+              9
+            ],
+            [
+              22,
+              30
+            ]
+          ]
+        },
+        {
+          "group": "Insert square peg 2.",
+          "n": 54,
+          "success": 38,
+          "failure": 16,
+          "eligible": true,
+          "A": 0.5526315789473684,
+          "B": 0.544407894736842,
+          "A_cm": [
+            [
+              8,
+              8
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          "B_cm": [
+            [
+              9,
+              7
+            ],
+            [
+              18,
+              20
+            ]
+          ]
+        },
+        {
+          "group": "Insert square peg 3.",
+          "n": 46,
+          "success": 34,
+          "failure": 12,
+          "eligible": true,
+          "A": 0.5735294117647058,
+          "B": 0.5049019607843137,
+          "A_cm": [
+            [
+              6,
+              6
+            ],
+            [
+              12,
+              22
+            ]
+          ],
+          "B_cm": [
+            [
+              4,
+              8
+            ],
+            [
+              11,
+              23
+            ]
+          ]
+        },
+        {
+          "group": "Insert square peg 4.",
+          "n": 59,
+          "success": 46,
+          "failure": 13,
+          "eligible": true,
+          "A": 0.5016722408026756,
+          "B": 0.46321070234113715,
+          "A_cm": [
+            [
+              4,
+              9
+            ],
+            [
+              14,
+              32
+            ]
+          ],
+          "B_cm": [
+            [
+              3,
+              10
+            ],
+            [
+              14,
+              32
+            ]
+          ]
+        },
+        {
+          "group": "Insert waterproof.",
+          "n": 38,
+          "success": 31,
+          "failure": 7,
+          "eligible": true,
+          "A": 0.5046082949308756,
+          "B": 0.3847926267281106,
+          "A_cm": [
+            [
+              3,
+              4
+            ],
+            [
+              13,
+              18
+            ]
+          ],
+          "B_cm": [
+            [
+              2,
+              5
+            ],
+            [
+              16,
+              15
+            ]
+          ]
+        }
+      ],
+      "excluded_folds": [
+        {
+          "group": "Insert D-SUB.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 911
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 1,
+          "test_n": 10,
+          "test_success": 9,
+          "train_n": 884
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 4,
+          "test_n": 8,
+          "test_success": 7,
+          "train_n": 939
+        },
+        {
+          "group": "Insert large gear.",
+          "fold": 1,
+          "test_n": 9,
+          "test_success": 9,
+          "train_n": 882
+        },
+        {
+          "group": "Insert large gear.",
+          "fold": 2,
+          "test_n": 13,
+          "test_success": 12,
+          "train_n": 823
+        },
+        {
+          "group": "Insert large gear.",
+          "fold": 4,
+          "test_n": 9,
+          "test_success": 9,
+          "train_n": 939
+        },
+        {
+          "group": "Insert medium gear.",
+          "fold": 0,
+          "test_n": 11,
+          "test_success": 10,
+          "train_n": 915
+        },
+        {
+          "group": "Insert medium gear.",
+          "fold": 4,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 940
+        },
+        {
+          "group": "Insert round peg 1.",
+          "fold": 0,
+          "test_n": 10,
+          "test_success": 9,
+          "train_n": 911
+        },
+        {
+          "group": "Insert round peg 2.",
+          "fold": 0,
+          "test_n": 10,
+          "test_success": 10,
+          "train_n": 908
+        },
+        {
+          "group": "Insert round peg 2.",
+          "fold": 4,
+          "test_n": 7,
+          "test_success": 6,
+          "train_n": 933
+        },
+        {
+          "group": "Insert round peg 4.",
+          "fold": 0,
+          "test_n": 10,
+          "test_success": 9,
+          "train_n": 913
+        },
+        {
+          "group": "Insert round peg 4.",
+          "fold": 1,
+          "test_n": 11,
+          "test_success": 11,
+          "train_n": 885
+        },
+        {
+          "group": "Insert round peg 4.",
+          "fold": 4,
+          "test_n": 7,
+          "test_success": 7,
+          "train_n": 938
+        },
+        {
+          "group": "Insert small gear.",
+          "fold": 0,
+          "test_n": 9,
+          "test_success": 9,
+          "train_n": 919
+        },
+        {
+          "group": "Insert small gear.",
+          "fold": 2,
+          "test_n": 12,
+          "test_success": 11,
+          "train_n": 830
+        },
+        {
+          "group": "Insert small gear.",
+          "fold": 3,
+          "test_n": 16,
+          "test_success": 15,
+          "train_n": 755
+        },
+        {
+          "group": "Insert small gear.",
+          "fold": 4,
+          "test_n": 8,
+          "test_success": 7,
+          "train_n": 946
+        },
+        {
+          "group": "Insert square peg 2.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 902
+        },
+        {
+          "group": "Insert square peg 2.",
+          "fold": 4,
+          "test_n": 8,
+          "test_success": 7,
+          "train_n": 930
+        },
+        {
+          "group": "Insert square peg 3.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 907
+        },
+        {
+          "group": "Insert square peg 3.",
+          "fold": 1,
+          "test_n": 11,
+          "test_success": 10,
+          "train_n": 881
+        },
+        {
+          "group": "Insert square peg 4.",
+          "fold": 4,
+          "test_n": 7,
+          "test_success": 6,
+          "train_n": 933
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 908
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 1,
+          "test_n": 9,
+          "test_success": 9,
+          "train_n": 880
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 4,
+          "test_n": 9,
+          "test_success": 8,
+          "train_n": 937
+        }
+      ],
+      "fitted_models": 118,
+      "folds": [
+        {
+          "group": "Insert BNC.",
+          "fold": 0,
+          "train_n": 889,
+          "test_n": 10,
+          "A": 0.25,
+          "B": 0.1875
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 1,
+          "train_n": 867,
+          "test_n": 17,
+          "A": 0.4097222222222222,
+          "B": 0.29166666666666663
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 2,
+          "train_n": 805,
+          "test_n": 18,
+          "A": 0.6,
+          "B": 0.4
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 3,
+          "train_n": 738,
+          "test_n": 30,
+          "A": 0.4570135746606335,
+          "B": 0.583710407239819
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 4,
+          "train_n": 917,
+          "test_n": 10,
+          "A": 0.38095238095238093,
+          "B": 0.30952380952380953
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 2,
+          "train_n": 825,
+          "test_n": 14,
+          "A": 0.5606060606060606,
+          "B": 0.5151515151515151
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 3,
+          "train_n": 753,
+          "test_n": 21,
+          "A": 0.6125,
+          "B": 0.64375
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 0,
+          "train_n": 906,
+          "test_n": 12,
+          "A": 0.7222222222222222,
+          "B": 0.5555555555555556
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 1,
+          "train_n": 877,
+          "test_n": 12,
+          "A": 0.6666666666666666,
+          "B": 0.5555555555555556
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 2,
+          "train_n": 817,
+          "test_n": 15,
+          "A": 0.7386363636363636,
+          "B": 0.3977272727272727
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 3,
+          "train_n": 742,
+          "test_n": 19,
+          "A": 0.6928571428571428,
+          "B": 0.35714285714285715
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 4,
+          "train_n": 934,
+          "test_n": 12,
+          "A": 0.24285714285714285,
+          "B": 0.4571428571428572
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 0,
+          "train_n": 906,
+          "test_n": 11,
+          "A": 0.2833333333333333,
+          "B": 0.35
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 1,
+          "train_n": 876,
+          "test_n": 10,
+          "A": 0.30952380952380953,
+          "B": 0.5238095238095238
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 2,
+          "train_n": 817,
+          "test_n": 14,
+          "A": 0.55,
+          "B": 0.5
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 3,
+          "train_n": 746,
+          "test_n": 22,
+          "A": 0.3020833333333333,
+          "B": 0.47916666666666663
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 4,
+          "train_n": 935,
+          "test_n": 12,
+          "A": 0.3888888888888889,
+          "B": 0.4444444444444444
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 0,
+          "train_n": 897,
+          "test_n": 14,
+          "A": 0.4777777777777778,
+          "B": 0.43333333333333335
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 1,
+          "train_n": 867,
+          "test_n": 13,
+          "A": 0.35,
+          "B": 0.675
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 2,
+          "train_n": 814,
+          "test_n": 23,
+          "A": 0.6401515151515151,
+          "B": 0.5606060606060606
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 3,
+          "train_n": 734,
+          "test_n": 22,
+          "A": 0.23333333333333334,
+          "B": 0.3761904761904762
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 4,
+          "train_n": 920,
+          "test_n": 9,
+          "A": 0.21428571428571427,
+          "B": 0.6428571428571428
+        },
+        {
+          "group": "Insert large gear.",
+          "fold": 0,
+          "train_n": 915,
+          "test_n": 13,
+          "A": 0.4666666666666667,
+          "B": 0.35
+        },
+        {
+          "group": "Insert large gear.",
+          "fold": 3,
+          "train_n": 749,
+          "test_n": 18,
+          "A": 0.71875,
+          "B": 0.75
+        },
+        {
+          "group": "Insert medium gear.",
+          "fold": 1,
+          "train_n": 886,
+          "test_n": 11,
+          "A": 0.4722222222222222,
+          "B": 0.16666666666666666
+        },
+        {
+          "group": "Insert medium gear.",
+          "fold": 2,
+          "train_n": 825,
+          "test_n": 13,
+          "A": 0.36363636363636365,
+          "B": 0.2727272727272727
+        },
+        {
+          "group": "Insert medium gear.",
+          "fold": 3,
+          "train_n": 750,
+          "test_n": 17,
+          "A": 0.48333333333333334,
+          "B": 0.41666666666666663
+        },
+        {
+          "group": "Insert round peg 1.",
+          "fold": 1,
+          "train_n": 884,
+          "test_n": 12,
+          "A": 0.85,
+          "B": 0.8
+        },
+        {
+          "group": "Insert round peg 1.",
+          "fold": 2,
+          "train_n": 824,
+          "test_n": 15,
+          "A": 0.5961538461538461,
+          "B": 0.6346153846153846
+        },
+        {
+          "group": "Insert round peg 1.",
+          "fold": 3,
+          "train_n": 748,
+          "test_n": 18,
+          "A": 0.26666666666666666,
+          "B": 0.23333333333333334
+        },
+        {
+          "group": "Insert round peg 1.",
+          "fold": 4,
+          "train_n": 937,
+          "test_n": 8,
+          "A": 0.6666666666666667,
+          "B": 0.5
+        },
+        {
+          "group": "Insert round peg 2.",
+          "fold": 1,
+          "train_n": 884,
+          "test_n": 15,
+          "A": 0.45,
+          "B": 0.6499999999999999
+        },
+        {
+          "group": "Insert round peg 2.",
+          "fold": 2,
+          "train_n": 823,
+          "test_n": 17,
+          "A": 0.3942307692307692,
+          "B": 0.3076923076923077
+        },
+        {
+          "group": "Insert round peg 2.",
+          "fold": 3,
+          "train_n": 744,
+          "test_n": 17,
+          "A": 0.2,
+          "B": 0.55
+        },
+        {
+          "group": "Insert round peg 3.",
+          "fold": 0,
+          "train_n": 904,
+          "test_n": 10,
+          "A": 0.375,
+          "B": 0.625
+        },
+        {
+          "group": "Insert round peg 3.",
+          "fold": 1,
+          "train_n": 883,
+          "test_n": 18,
+          "A": 0.7076923076923077,
+          "B": 0.5307692307692308
+        },
+        {
+          "group": "Insert round peg 3.",
+          "fold": 2,
+          "train_n": 817,
+          "test_n": 15,
+          "A": 0.34615384615384615,
+          "B": 0.46153846153846156
+        },
+        {
+          "group": "Insert round peg 3.",
+          "fold": 3,
+          "train_n": 741,
+          "test_n": 18,
+          "A": 0.6666666666666666,
+          "B": 0.43333333333333335
+        },
+        {
+          "group": "Insert round peg 3.",
+          "fold": 4,
+          "train_n": 931,
+          "test_n": 9,
+          "A": 0.2857142857142857,
+          "B": 0.14285714285714285
+        },
+        {
+          "group": "Insert round peg 4.",
+          "fold": 2,
+          "train_n": 826,
+          "test_n": 15,
+          "A": 0.38461538461538464,
+          "B": 0.38461538461538464
+        },
+        {
+          "group": "Insert round peg 4.",
+          "fold": 3,
+          "train_n": 750,
+          "test_n": 18,
+          "A": 0.5,
+          "B": 0.3
+        },
+        {
+          "group": "Insert small gear.",
+          "fold": 1,
+          "train_n": 890,
+          "test_n": 9,
+          "A": 0.39285714285714285,
+          "B": 0.39285714285714285
+        },
+        {
+          "group": "Insert square peg 1.",
+          "fold": 0,
+          "train_n": 904,
+          "test_n": 12,
+          "A": 0.6875,
+          "B": 0.5625
+        },
+        {
+          "group": "Insert square peg 1.",
+          "fold": 1,
+          "train_n": 874,
+          "test_n": 11,
+          "A": 0.5833333333333333,
+          "B": 0.5833333333333333
+        },
+        {
+          "group": "Insert square peg 1.",
+          "fold": 2,
+          "train_n": 816,
+          "test_n": 16,
+          "A": 0.47435897435897434,
+          "B": 0.5897435897435898
+        },
+        {
+          "group": "Insert square peg 1.",
+          "fold": 3,
+          "train_n": 745,
+          "test_n": 24,
+          "A": 0.46875,
+          "B": 0.5
+        },
+        {
+          "group": "Insert square peg 1.",
+          "fold": 4,
+          "train_n": 929,
+          "test_n": 9,
+          "A": 0.16666666666666666,
+          "B": 0.5
+        },
+        {
+          "group": "Insert square peg 2.",
+          "fold": 1,
+          "train_n": 878,
+          "test_n": 13,
+          "A": 0.7222222222222222,
+          "B": 0.7222222222222222
+        },
+        {
+          "group": "Insert square peg 2.",
+          "fold": 2,
+          "train_n": 824,
+          "test_n": 22,
+          "A": 0.5683760683760684,
+          "B": 0.47435897435897434
+        },
+        {
+          "group": "Insert square peg 2.",
+          "fold": 3,
+          "train_n": 742,
+          "test_n": 19,
+          "A": 0.3125,
+          "B": 0.5833333333333333
+        },
+        {
+          "group": "Insert square peg 3.",
+          "fold": 2,
+          "train_n": 822,
+          "test_n": 15,
+          "A": 0.5,
+          "B": 0.625
+        },
+        {
+          "group": "Insert square peg 3.",
+          "fold": 3,
+          "train_n": 752,
+          "test_n": 24,
+          "A": 0.6388888888888888,
+          "B": 0.4444444444444444
+        },
+        {
+          "group": "Insert square peg 3.",
+          "fold": 4,
+          "train_n": 934,
+          "test_n": 7,
+          "A": 0.5416666666666666,
+          "B": 0.41666666666666663
+        },
+        {
+          "group": "Insert square peg 4.",
+          "fold": 0,
+          "train_n": 909,
+          "test_n": 11,
+          "A": 0.48214285714285715,
+          "B": 0.6071428571428572
+        },
+        {
+          "group": "Insert square peg 4.",
+          "fold": 1,
+          "train_n": 882,
+          "test_n": 13,
+          "A": 0.5833333333333333,
+          "B": 0.4027777777777778
+        },
+        {
+          "group": "Insert square peg 4.",
+          "fold": 2,
+          "train_n": 821,
+          "test_n": 15,
+          "A": 0.3076923076923077,
+          "B": 0.38461538461538464
+        },
+        {
+          "group": "Insert square peg 4.",
+          "fold": 3,
+          "train_n": 747,
+          "test_n": 20,
+          "A": 0.5490196078431372,
+          "B": 0.35294117647058826
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 2,
+          "train_n": 823,
+          "test_n": 15,
+          "A": 0.4318181818181818,
+          "B": 0.26136363636363635
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 3,
+          "train_n": 752,
+          "test_n": 23,
+          "A": 0.5166666666666666,
+          "B": 0.4666666666666667
+        }
+      ]
+    },
+    "strict_family": {
+      "group_by": "family",
+      "status": "NOT_SUPPORTED",
+      "eligible_groups": 9,
+      "evaluated_success": 824,
+      "evaluated_failure": 238,
+      "macro_balanced_accuracy": {
+        "A": 0.4954953748494694,
+        "B": 0.486960982704512
+      },
+      "delta": -0.008534392144957437,
+      "groups": [
+        {
+          "group": "Insert BNC.",
+          "n": 85,
+          "success": 56,
+          "failure": 29,
+          "eligible": true,
+          "A": 0.4396551724137931,
+          "B": 0.4134852216748769,
+          "A_cm": [
+            [
+              11,
+              18
+            ],
+            [
+              28,
+              28
+            ]
+          ],
+          "B_cm": [
+            [
+              10,
+              19
+            ],
+            [
+              29,
+              27
+            ]
+          ]
+        },
+        {
+          "group": "Insert D-SUB.",
+          "n": 35,
+          "success": 27,
+          "failure": 8,
+          "eligible": true,
+          "A": 0.5902777777777778,
+          "B": 0.5902777777777778,
+          "A_cm": [
+            [
+              5,
+              3
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "B_cm": [
+            [
+              5,
+              3
+            ],
+            [
+              12,
+              15
+            ]
+          ]
+        },
+        {
+          "group": "Insert Ethernet.",
+          "n": 70,
+          "success": 50,
+          "failure": 20,
+          "eligible": true,
+          "A": 0.615,
+          "B": 0.445,
+          "A_cm": [
+            [
+              11,
+              9
+            ],
+            [
+              16,
+              34
+            ]
+          ],
+          "B_cm": [
+            [
+              5,
+              15
+            ],
+            [
+              18,
+              32
+            ]
+          ]
+        },
+        {
+          "group": "Insert USB.",
+          "n": 69,
+          "success": 48,
+          "failure": 21,
+          "eligible": true,
+          "A": 0.38244047619047616,
+          "B": 0.46577380952380953,
+          "A_cm": [
+            [
+              6,
+              15
+            ],
+            [
+              25,
+              23
+            ]
+          ],
+          "B_cm": [
+            [
+              6,
+              15
+            ],
+            [
+              17,
+              31
+            ]
+          ]
+        },
+        {
+          "group": "Insert bolt 4.",
+          "n": 81,
+          "success": 51,
+          "failure": 30,
+          "eligible": true,
+          "A": 0.4107843137254902,
+          "B": 0.5009803921568627,
+          "A_cm": [
+            [
+              7,
+              23
+            ],
+            [
+              21,
+              30
+            ]
+          ],
+          "B_cm": [
+            [
+              13,
+              17
+            ],
+            [
+              22,
+              29
+            ]
+          ]
+        },
+        {
+          "group": "Insert waterproof.",
+          "n": 38,
+          "success": 31,
+          "failure": 7,
+          "eligible": true,
+          "A": 0.5046082949308756,
+          "B": 0.3847926267281106,
+          "A_cm": [
+            [
+              3,
+              4
+            ],
+            [
+              13,
+              18
+            ]
+          ],
+          "B_cm": [
+            [
+              2,
+              5
+            ],
+            [
+              16,
+              15
+            ]
+          ]
+        },
+        {
+          "group": "gear",
+          "n": 151,
+          "success": 134,
+          "failure": 17,
+          "eligible": true,
+          "A": 0.5081211589113257,
+          "B": 0.4675153643546971,
+          "A_cm": [
+            [
+              7,
+              10
+            ],
+            [
+              53,
+              81
+            ]
+          ],
+          "B_cm": [
+            [
+              6,
+              11
+            ],
+            [
+              56,
+              78
+            ]
+          ]
+        },
+        {
+          "group": "round peg",
+          "n": 260,
+          "success": 218,
+          "failure": 42,
+          "eligible": true,
+          "A": 0.5009829619921363,
+          "B": 0.5729576234163389,
+          "A_cm": [
+            [
+              18,
+              24
+            ],
+            [
+              93,
+              125
+            ]
+          ],
+          "B_cm": [
+            [
+              20,
+              22
+            ],
+            [
+              72,
+              146
+            ]
+          ]
+        },
+        {
+          "group": "square peg",
+          "n": 273,
+          "success": 209,
+          "failure": 64,
+          "eligible": true,
+          "A": 0.5075882177033493,
+          "B": 0.541866028708134,
+          "A_cm": [
+            [
+              27,
+              37
+            ],
+            [
+              85,
+              124
+            ]
+          ],
+          "B_cm": [
+            [
+              32,
+              32
+            ],
+            [
+              87,
+              122
+            ]
+          ]
+        }
+      ],
+      "excluded_folds": [
+        {
+          "group": "Insert D-SUB.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 911
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 1,
+          "test_n": 10,
+          "test_success": 9,
+          "train_n": 884
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 4,
+          "test_n": 8,
+          "test_success": 7,
+          "train_n": 939
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 0,
+          "test_n": 8,
+          "test_success": 8,
+          "train_n": 908
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 1,
+          "test_n": 9,
+          "test_success": 9,
+          "train_n": 880
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 4,
+          "test_n": 9,
+          "test_success": 8,
+          "train_n": 937
+        },
+        {
+          "group": "gear",
+          "fold": 4,
+          "test_n": 25,
+          "test_success": 24,
+          "train_n": 841
+        }
+      ],
+      "fitted_models": 76,
+      "folds": [
+        {
+          "group": "Insert BNC.",
+          "fold": 0,
+          "train_n": 889,
+          "test_n": 10,
+          "A": 0.25,
+          "B": 0.1875
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 1,
+          "train_n": 867,
+          "test_n": 17,
+          "A": 0.4097222222222222,
+          "B": 0.29166666666666663
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 2,
+          "train_n": 805,
+          "test_n": 18,
+          "A": 0.6,
+          "B": 0.4
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 3,
+          "train_n": 738,
+          "test_n": 30,
+          "A": 0.4570135746606335,
+          "B": 0.583710407239819
+        },
+        {
+          "group": "Insert BNC.",
+          "fold": 4,
+          "train_n": 917,
+          "test_n": 10,
+          "A": 0.38095238095238093,
+          "B": 0.30952380952380953
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 2,
+          "train_n": 825,
+          "test_n": 14,
+          "A": 0.5606060606060606,
+          "B": 0.5151515151515151
+        },
+        {
+          "group": "Insert D-SUB.",
+          "fold": 3,
+          "train_n": 753,
+          "test_n": 21,
+          "A": 0.6125,
+          "B": 0.64375
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 0,
+          "train_n": 906,
+          "test_n": 12,
+          "A": 0.7222222222222222,
+          "B": 0.5555555555555556
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 1,
+          "train_n": 877,
+          "test_n": 12,
+          "A": 0.6666666666666666,
+          "B": 0.5555555555555556
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 2,
+          "train_n": 817,
+          "test_n": 15,
+          "A": 0.7386363636363636,
+          "B": 0.3977272727272727
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 3,
+          "train_n": 742,
+          "test_n": 19,
+          "A": 0.6928571428571428,
+          "B": 0.35714285714285715
+        },
+        {
+          "group": "Insert Ethernet.",
+          "fold": 4,
+          "train_n": 934,
+          "test_n": 12,
+          "A": 0.24285714285714285,
+          "B": 0.4571428571428572
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 0,
+          "train_n": 906,
+          "test_n": 11,
+          "A": 0.2833333333333333,
+          "B": 0.35
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 1,
+          "train_n": 876,
+          "test_n": 10,
+          "A": 0.30952380952380953,
+          "B": 0.5238095238095238
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 2,
+          "train_n": 817,
+          "test_n": 14,
+          "A": 0.55,
+          "B": 0.5
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 3,
+          "train_n": 746,
+          "test_n": 22,
+          "A": 0.3020833333333333,
+          "B": 0.47916666666666663
+        },
+        {
+          "group": "Insert USB.",
+          "fold": 4,
+          "train_n": 935,
+          "test_n": 12,
+          "A": 0.3888888888888889,
+          "B": 0.4444444444444444
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 0,
+          "train_n": 897,
+          "test_n": 14,
+          "A": 0.4777777777777778,
+          "B": 0.43333333333333335
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 1,
+          "train_n": 867,
+          "test_n": 13,
+          "A": 0.35,
+          "B": 0.675
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 2,
+          "train_n": 814,
+          "test_n": 23,
+          "A": 0.6401515151515151,
+          "B": 0.5606060606060606
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 3,
+          "train_n": 734,
+          "test_n": 22,
+          "A": 0.23333333333333334,
+          "B": 0.3761904761904762
+        },
+        {
+          "group": "Insert bolt 4.",
+          "fold": 4,
+          "train_n": 920,
+          "test_n": 9,
+          "A": 0.21428571428571427,
+          "B": 0.6428571428571428
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 2,
+          "train_n": 823,
+          "test_n": 15,
+          "A": 0.4318181818181818,
+          "B": 0.26136363636363635
+        },
+        {
+          "group": "Insert waterproof.",
+          "fold": 3,
+          "train_n": 752,
+          "test_n": 23,
+          "A": 0.5166666666666666,
+          "B": 0.4666666666666667
+        },
+        {
+          "group": "gear",
+          "fold": 0,
+          "train_n": 821,
+          "test_n": 33,
+          "A": 0.5043103448275862,
+          "B": 0.3793103448275862
+        },
+        {
+          "group": "gear",
+          "fold": 1,
+          "train_n": 788,
+          "test_n": 29,
+          "A": 0.49,
+          "B": 0.51
+        },
+        {
+          "group": "gear",
+          "fold": 2,
+          "train_n": 734,
+          "test_n": 38,
+          "A": 0.47794117647058826,
+          "B": 0.41911764705882354
+        },
+        {
+          "group": "gear",
+          "fold": 3,
+          "train_n": 668,
+          "test_n": 51,
+          "A": 0.55,
+          "B": 0.55
+        },
+        {
+          "group": "round peg",
+          "fold": 0,
+          "train_n": 744,
+          "test_n": 40,
+          "A": 0.4305555555555556,
+          "B": 0.5972222222222222
+        },
+        {
+          "group": "round peg",
+          "fold": 1,
+          "train_n": 731,
+          "test_n": 56,
+          "A": 0.553030303030303,
+          "B": 0.7575757575757576
+        },
+        {
+          "group": "round peg",
+          "fold": 2,
+          "train_n": 674,
+          "test_n": 62,
+          "A": 0.5269230769230769,
+          "B": 0.5057692307692307
+        },
+        {
+          "group": "round peg",
+          "fold": 3,
+          "train_n": 604,
+          "test_n": 71,
+          "A": 0.45227272727272727,
+          "B": 0.43636363636363634
+        },
+        {
+          "group": "round peg",
+          "fold": 4,
+          "train_n": 763,
+          "test_n": 31,
+          "A": 0.4653846153846154,
+          "B": 0.5461538461538462
+        },
+        {
+          "group": "square peg",
+          "fold": 0,
+          "train_n": 730,
+          "test_n": 39,
+          "A": 0.5100806451612903,
+          "B": 0.5080645161290323
+        },
+        {
+          "group": "square peg",
+          "fold": 1,
+          "train_n": 710,
+          "test_n": 48,
+          "A": 0.6339066339066339,
+          "B": 0.6019656019656019
+        },
+        {
+          "group": "square peg",
+          "fold": 2,
+          "train_n": 667,
+          "test_n": 68,
+          "A": 0.4411764705882353,
+          "B": 0.5098039215686274
+        },
+        {
+          "group": "square peg",
+          "fold": 3,
+          "train_n": 607,
+          "test_n": 87,
+          "A": 0.491044776119403,
+          "B": 0.5436567164179105
+        },
+        {
+          "group": "square peg",
+          "fold": 4,
+          "train_n": 750,
+          "test_n": 31,
+          "A": 0.5135869565217391,
+          "B": 0.5760869565217391
+        }
+      ]
+    }
+  },
+  "post_hoc_diagnostic": {
+    "status": "POST_HOC_DESCRIPTIVE_ONLY",
+    "limitation": "Uses source-annotated segment end, not deployable at onset; no new confirmatory test.",
+    "matched": 1139,
+    "skipped": [],
+    "task": {
+      "early": {
+        "eligible_groups": 16,
+        "evaluated_success": 660,
+        "evaluated_failure": 226,
+        "macro_balanced_accuracy": {
+          "A": 0.4993999182671025,
+          "B": 0.467799986911742
+        },
+        "delta": -0.03159993135536049,
+        "fitted_models": 118
+      },
+      "late": {
+        "eligible_groups": 16,
+        "evaluated_success": 660,
+        "evaluated_failure": 226,
+        "macro_balanced_accuracy": {
+          "A": 0.6937853936231984,
+          "B": 0.6515073726564644
+        },
+        "delta": -0.04227802096673394,
+        "fitted_models": 118
+      }
+    },
+    "family": {
+      "early": {
+        "eligible_groups": 9,
+        "evaluated_success": 824,
+        "evaluated_failure": 238,
+        "macro_balanced_accuracy": {
+          "A": 0.4954953748494694,
+          "B": 0.486960982704512
+        },
+        "delta": -0.008534392144957437,
+        "fitted_models": 76
+      },
+      "late": {
+        "eligible_groups": 9,
+        "evaluated_success": 824,
+        "evaluated_failure": 238,
+        "macro_balanced_accuracy": {
+          "A": 0.6980294202719107,
+          "B": 0.6669298733567405
+        },
+        "delta": -0.03109954691517025,
+        "fitted_models": 76
+      }
+    }
+  },
+  "tests": {
+    "python_pass": 15
+  },
+  "source_manifest_sha256": "b9b54cce75ec79f644e774dccdc948a7eeb95f4d9b1c746704318eaa599571e0"
+}

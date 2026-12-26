@@ -10,3 +10,5 @@ good
 - [v0.1 프로토타입 및 실행 방법](prototype/README.md)
 - [v0.2 실제 로봇 데이터 실험 및 재현 방법](real_data/README.md)
 - [v0.2 실험 결과](real_data/RESULTS.md)
+- [v0.3 정밀 조립·접촉 상태 전이 실험](contact_v03/README.md)
+- [v0.3 실험 결과 및 한계](contact_v03/RESULTS.md)

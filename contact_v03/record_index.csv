@@ -1,0 +1,1140 @@
+id,recording,task,family,label,shard,prefix_first,prefix_last,segment_first,segment_last,candidate_count
+1:2,1,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,12141,12170,12141,12516,2
+1:4,1,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,12922,12951,12922,13465,15
+1:6,1,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,13808,13837,13808,14492,3
+1:8,1,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-000.parquet,14794,14823,14794,15395,16
+2:1,2,Insert square peg 4.,square peg,0,data/chunk-000/file-000.parquet,15562,15591,15562,15726,9
+2:3,2,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,15990,16019,15990,16453,6
+2:4,2,Insert BNC.,Insert BNC.,0,data/chunk-000/file-000.parquet,16454,16483,16454,16598,15
+2:6,2,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,17034,17063,17034,18089,8
+2:8,2,Insert USB.,Insert USB.,1,data/chunk-000/file-000.parquet,18393,18422,18393,18902,1
+2:10,2,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-000.parquet,19226,19255,19226,19943,20
+2:11,2,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-000.parquet,19944,19973,19944,20514,2
+2:12,2,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-000.parquet,20515,20544,20515,20902,9
+2:15,2,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-000.parquet,21516,21545,21516,21943,2
+2:18,2,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-000.parquet,22461,22490,22461,22797,10
+2:20,2,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-000.parquet,23124,23153,23124,24183,17
+2:22,2,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,24478,24507,24478,24952,6
+2:24,2,Insert small gear.,gear,1,data/chunk-000/file-000.parquet,25229,25258,25229,25582,9
+2:27,2,Insert round peg 4.,round peg,1,data/chunk-000/file-000.parquet,26094,26123,26094,26442,5
+2:31,2,Insert medium gear.,gear,0,data/chunk-000/file-000.parquet,27000,27029,27000,27772,14
+2:32,2,Insert medium gear.,gear,1,data/chunk-000/file-000.parquet,27773,27802,27773,28301,10
+2:34,2,Insert square peg 3.,square peg,1,data/chunk-000/file-000.parquet,28614,28643,28614,29375,10
+2:35,2,Insert square peg 2.,square peg,0,data/chunk-000/file-000.parquet,29376,29405,29376,29539,4
+2:37,2,Insert square peg 2.,square peg,0,data/chunk-000/file-000.parquet,29787,29816,29787,30299,10
+2:38,2,Insert square peg 2.,square peg,0,data/chunk-000/file-000.parquet,30300,30329,30300,30608,3
+2:39,2,Insert square peg 2.,square peg,1,data/chunk-000/file-000.parquet,30609,30638,30609,30917,12
+2:41,2,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,31253,31282,31253,31923,16
+2:44,2,Insert round peg 3.,round peg,1,data/chunk-000/file-000.parquet,32404,32433,32404,33030,5
+2:45,2,Insert round peg 2.,round peg,0,data/chunk-000/file-000.parquet,33031,33060,33031,33256,11
+2:47,2,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,33468,33497,33468,33874,7
+2:49,2,Insert round peg 1.,round peg,0,data/chunk-000/file-000.parquet,34165,34194,34165,34542,5
+2:50,2,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,34543,34572,34543,35062,13
+2:52,2,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-000.parquet,35360,35389,35360,35872,2
+3:2,3,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-000.parquet,36283,36312,36283,36631,13
+3:5,3,Insert USB.,Insert USB.,0,data/chunk-000/file-000.parquet,37102,37131,37102,37200,3
+3:8,3,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,37689,37718,37689,38021,12
+3:10,3,Insert small gear.,gear,1,data/chunk-000/file-000.parquet,38229,38258,38229,38712,9
+3:12,3,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,38932,38961,38932,39344,16
+3:15,3,Insert medium gear.,gear,1,data/chunk-000/file-000.parquet,39737,39766,39737,40528,8
+3:17,3,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-000.parquet,40759,40788,40759,42023,12
+3:19,3,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,42331,42360,42331,42680,14
+3:21,3,Insert square peg 3.,square peg,0,data/chunk-000/file-000.parquet,42896,42925,42896,43391,8
+3:22,3,Insert square peg 2.,square peg,1,data/chunk-000/file-000.parquet,43392,43421,43392,43670,1
+3:24,3,Insert square peg 3.,square peg,1,data/chunk-000/file-000.parquet,43886,43915,43886,44393,5
+3:26,3,Insert square peg 4.,square peg,0,data/chunk-000/file-000.parquet,44643,44672,44643,45043,8
+3:27,3,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,45044,45073,45044,45179,13
+3:29,3,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-000.parquet,45458,45487,45458,46047,11
+3:31,3,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,46300,46329,46300,46668,1
+3:33,3,Insert round peg 3.,round peg,1,data/chunk-000/file-000.parquet,46896,46925,46896,47164,15
+3:35,3,Insert round peg 4.,round peg,0,data/chunk-000/file-000.parquet,47380,47409,47380,47865,1
+3:36,3,Insert round peg 4.,round peg,1,data/chunk-000/file-000.parquet,47866,47895,47866,47994,3
+3:40,3,Insert BNC.,Insert BNC.,0,data/chunk-000/file-000.parquet,48460,48489,48460,49386,5
+3:41,3,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,49387,49416,49387,50020,3
+4:2,4,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,50110,50139,50110,50509,6
+4:4,4,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-000.parquet,50820,50849,50820,51863,12
+4:8,4,Insert medium gear.,gear,1,data/chunk-000/file-000.parquet,52406,52435,52406,52729,8
+4:10,4,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,52939,52968,52939,53339,8
+4:12,4,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-000.parquet,53567,53596,53567,54176,13
+4:14,4,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,54484,54513,54484,55023,2
+4:16,4,Insert USB.,Insert USB.,1,data/chunk-000/file-000.parquet,55302,55331,55302,55702,10
+4:18,4,Insert small gear.,gear,1,data/chunk-000/file-000.parquet,55990,56019,55990,56920,4
+5:2,5,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,57351,57380,57351,58285,15
+5:4,5,Insert round peg 4.,round peg,1,data/chunk-000/file-000.parquet,58588,58617,58588,59063,13
+5:6,5,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-000.parquet,59320,59349,59320,59906,1
+5:8,5,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-000.parquet,60208,60237,60208,61095,13
+5:10,5,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,61359,61388,61359,62245,8
+5:12,5,Insert medium gear.,gear,0,data/chunk-000/file-000.parquet,62510,62539,62510,62613,7
+5:16,5,Insert medium gear.,gear,1,data/chunk-000/file-000.parquet,63265,63294,63265,63773,15
+5:18,5,Insert small gear.,gear,1,data/chunk-000/file-000.parquet,64000,64029,64000,64758,12
+5:20,5,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-000.parquet,64977,65006,64977,65723,3
+5:23,5,Insert USB.,Insert USB.,1,data/chunk-000/file-000.parquet,66182,66211,66182,66618,13
+5:25,5,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,67044,67073,67044,67653,5
+5:26,5,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,67654,67683,67654,68089,1
+5:28,5,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-000.parquet,68306,68335,68306,68687,5
+5:30,5,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,68947,68976,68947,69209,7
+5:32,5,Insert square peg 3.,square peg,1,data/chunk-000/file-000.parquet,69407,69436,69407,70057,11
+5:35,5,Insert round peg 3.,round peg,1,data/chunk-000/file-000.parquet,70544,70573,70544,70791,6
+5:37,5,Insert round peg 2.,round peg,0,data/chunk-000/file-000.parquet,71050,71079,71050,71279,8
+5:38,5,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,71280,71309,71280,71447,7
+5:40,5,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,71709,71738,71709,71948,2
+5:42,5,Insert square peg 2.,square peg,1,data/chunk-000/file-000.parquet,72291,72320,72291,72582,2
+5:44,5,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,72827,72856,72827,73424,3
+6:2,6,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,73994,74023,73994,74815,9
+6:4,6,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,75242,75271,75242,76208,5
+6:6,6,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-000.parquet,76595,76624,76595,77204,1
+6:8,6,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-000.parquet,77579,77608,77579,77977,8
+9:2,9,Insert square peg 1.,square peg,0,data/chunk-000/file-000.parquet,96954,96983,96954,97926,10
+9:3,9,Insert square peg 1.,square peg,0,data/chunk-000/file-000.parquet,97927,97956,97927,98177,3
+9:4,9,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,98178,98207,98178,98343,14
+9:7,9,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,98925,98954,98925,99627,7
+9:9,9,Insert USB.,Insert USB.,0,data/chunk-000/file-000.parquet,99891,99920,99891,100521,1
+9:10,9,Insert USB.,Insert USB.,1,data/chunk-000/file-000.parquet,100522,100551,100522,100724,10
+9:13,9,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-000.parquet,101482,101511,101482,102088,6
+9:15,9,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,102388,102417,102388,102790,1
+9:18,9,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,103065,103094,103065,103525,5
+9:19,9,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-000.parquet,103526,103555,103526,103944,1
+9:21,9,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,104131,104160,104131,104561,11
+9:23,9,Insert medium gear.,gear,1,data/chunk-000/file-000.parquet,104836,104865,104836,105176,3
+9:25,9,Insert small gear.,gear,1,data/chunk-000/file-000.parquet,105324,105353,105324,105927,14
+9:27,9,Insert round peg 4.,round peg,1,data/chunk-000/file-000.parquet,106148,106177,106148,106398,2
+9:29,9,Insert square peg 2.,square peg,1,data/chunk-000/file-000.parquet,106611,106640,106611,107083,5
+9:31,9,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-000.parquet,107369,107398,107369,107879,12
+9:33,9,Insert round peg 3.,round peg,0,data/chunk-000/file-000.parquet,108113,108142,108113,108406,18
+9:34,9,Insert round peg 3.,round peg,1,data/chunk-000/file-000.parquet,108407,108436,108407,108517,3
+9:36,9,Insert square peg 3.,square peg,1,data/chunk-000/file-000.parquet,108755,108784,108755,109726,14
+9:38,9,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,110054,110083,110054,110509,10
+9:40,9,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-000.parquet,110748,110777,110748,111630,2
+9:41,9,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-000.parquet,111631,111660,111631,112445,16
+9:43,9,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,112744,112773,112744,113051,9
+9:45,9,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,113223,113252,113223,113551,13
+13:2,13,Insert BNC.,Insert BNC.,1,data/chunk-000/file-000.parquet,128181,128210,128181,128778,14
+13:6,13,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-000.parquet,129214,129243,129214,129810,3
+13:8,13,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-000.parquet,130070,130099,130070,130260,7
+13:11,13,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-000.parquet,130664,130693,130664,131128,13
+13:13,13,Insert medium gear.,gear,0,data/chunk-000/file-000.parquet,131433,131462,131433,131626,1
+13:16,13,Insert large gear.,gear,0,data/chunk-000/file-000.parquet,131965,131994,131965,132426,15
+13:18,13,Insert large gear.,gear,1,data/chunk-000/file-000.parquet,132630,132659,132630,133106,12
+13:20,13,Insert square peg 1.,square peg,1,data/chunk-000/file-000.parquet,133386,133415,133386,134406,13
+13:23,13,Insert round peg 1.,round peg,1,data/chunk-000/file-000.parquet,134838,134867,134838,135092,5
+13:25,13,Insert round peg 2.,round peg,0,data/chunk-000/file-000.parquet,135233,135262,135233,135608,1
+13:26,13,Insert round peg 2.,round peg,1,data/chunk-000/file-000.parquet,135609,135638,135609,135704,7
+13:28,13,Insert square peg 3.,square peg,1,data/chunk-000/file-000.parquet,135964,135993,135964,136795,16
+13:30,13,Insert square peg 2.,square peg,1,data/chunk-000/file-000.parquet,137036,137065,137036,137292,1
+13:32,13,Insert square peg 4.,square peg,1,data/chunk-000/file-000.parquet,137578,137607,137578,137918,7
+13:34,13,Insert USB.,Insert USB.,1,data/chunk-000/file-000.parquet,138197,138226,138197,138700,15
+13:36,13,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-000.parquet,138936,138965,138936,139696,5
+13:38,13,Insert round peg 4.,round peg,0,data/chunk-000/file-000.parquet,139917,139946,139917,140273,13
+13:39,13,Insert round peg 4.,round peg,1,data/chunk-000/file-000.parquet,140274,140303,140274,140488,9
+13:41,13,Insert round peg 3.,round peg,1,data/chunk-000/file-000.parquet,140698,140727,140698,141100,4
+15:2,15,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,149130,149159,149130,149768,10
+15:4,15,Insert USB.,Insert USB.,1,data/chunk-000/file-001.parquet,150298,150327,150298,151278,2
+15:6,15,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-001.parquet,151682,151711,151682,152483,10
+15:8,15,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,152884,152913,152884,154672,9
+15:10,15,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-001.parquet,155178,155207,155178,155868,7
+15:12,15,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,156267,156296,156267,156536,7
+15:14,15,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,156870,156899,156870,157496,4
+15:16,15,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,157783,157812,157783,158128,15
+15:18,15,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,158381,158410,158381,158677,4
+15:20,15,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-001.parquet,158936,158965,158936,159280,1
+15:23,15,Insert large gear.,gear,0,data/chunk-000/file-001.parquet,159800,159829,159800,159916,8
+15:25,15,Insert large gear.,gear,0,data/chunk-000/file-001.parquet,160152,160181,160152,160281,10
+15:27,15,Insert large gear.,gear,1,data/chunk-000/file-001.parquet,160554,160583,160554,161149,5
+15:29,15,Insert medium gear.,gear,1,data/chunk-000/file-001.parquet,161456,161485,161456,162171,13
+15:31,15,Insert small gear.,gear,1,data/chunk-000/file-001.parquet,162455,162484,162455,163094,19
+15:33,15,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,163378,163407,163378,163860,13
+15:35,15,Insert square peg 1.,square peg,1,data/chunk-000/file-001.parquet,164119,164148,164119,164660,5
+15:37,15,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,164952,164981,164952,165419,8
+15:39,15,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,165704,165733,165704,166546,14
+17:2,17,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,177468,177497,177468,177841,7
+17:4,17,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,178156,178185,178156,178818,4
+17:6,17,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,179122,179151,179122,179505,9
+17:8,17,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,179857,179886,179857,180119,15
+17:10,17,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,180401,180430,180401,180784,7
+17:12,17,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,181097,181126,181097,181448,6
+18:2,18,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,181498,181527,181498,182005,1
+18:4,18,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,182239,182268,182239,182911,12
+18:6,18,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-001.parquet,183313,183342,183313,184396,14
+18:8,18,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-001.parquet,184712,184741,184712,185317,1
+18:10,18,Insert large gear.,gear,1,data/chunk-000/file-001.parquet,185547,185576,185547,186105,2
+18:12,18,Insert medium gear.,gear,1,data/chunk-000/file-001.parquet,186466,186495,186466,187243,4
+18:14,18,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-001.parquet,187594,187623,187594,187984,2
+18:16,18,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,188304,188333,188304,188705,13
+18:18,18,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,188943,188972,188943,189501,10
+18:20,18,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,189761,189790,189761,190400,13
+18:22,18,Insert round peg 3.,round peg,0,data/chunk-000/file-001.parquet,190679,190708,190679,191190,17
+18:23,18,Insert round peg 3.,round peg,0,data/chunk-000/file-001.parquet,191191,191220,191191,191346,12
+18:27,18,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,192224,192253,192224,192553,2
+18:29,18,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,192746,192775,192746,193017,13
+18:31,18,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,193307,193336,193307,193680,3
+18:33,18,Insert square peg 1.,square peg,1,data/chunk-000/file-001.parquet,193901,193930,193901,194306,6
+19:2,19,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,194775,194804,194775,195470,12
+19:4,19,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-001.parquet,195857,195886,195857,196440,1
+19:6,19,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-001.parquet,196775,196804,196775,197453,11
+19:8,19,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-001.parquet,197825,197854,197825,198392,6
+19:11,19,Insert USB.,Insert USB.,1,data/chunk-000/file-001.parquet,198844,198873,198844,199295,14
+19:13,19,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-001.parquet,199681,199710,199681,200285,1
+19:16,19,Insert large gear.,gear,1,data/chunk-000/file-001.parquet,200558,200587,200558,201184,13
+19:18,19,Insert small gear.,gear,1,data/chunk-000/file-001.parquet,201453,201482,201453,201979,3
+19:20,19,Insert medium gear.,gear,1,data/chunk-000/file-001.parquet,202252,202281,202252,202846,6
+19:22,19,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,203207,203236,203207,203604,16
+19:24,19,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,203894,203923,203894,204274,3
+19:26,19,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,204585,204614,204585,204985,5
+19:28,19,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,205345,205374,205345,205816,11
+19:30,19,Insert round peg 3.,round peg,0,data/chunk-000/file-001.parquet,206068,206097,206068,206521,15
+19:31,19,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,206522,206551,206522,206651,4
+19:33,19,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,207071,207100,207071,207544,11
+19:35,19,Insert square peg 1.,square peg,0,data/chunk-000/file-001.parquet,207820,207849,207820,208740,11
+19:38,19,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,209175,209204,209175,209418,5
+20:2,20,Insert USB.,Insert USB.,1,data/chunk-000/file-001.parquet,209898,209927,209898,210343,2
+20:4,20,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,210639,210668,210639,211141,9
+20:6,20,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-001.parquet,211392,211421,211392,211751,8
+20:8,20,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-001.parquet,212059,212088,212059,212854,8
+20:10,20,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-001.parquet,213270,213299,213270,213968,20
+20:11,20,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-001.parquet,213969,213998,213969,214453,16
+20:13,20,Insert large gear.,gear,1,data/chunk-000/file-001.parquet,214716,214745,214716,215133,5
+20:15,20,Insert medium gear.,gear,1,data/chunk-000/file-001.parquet,215443,215472,215443,216001,14
+20:17,20,Insert small gear.,gear,1,data/chunk-000/file-001.parquet,216243,216272,216243,216817,15
+20:19,20,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,217123,217152,217123,217980,5
+20:21,20,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,218326,218355,218326,218711,1
+20:23,20,Insert square peg 4.,square peg,0,data/chunk-000/file-001.parquet,219004,219033,219004,219498,1
+20:24,20,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,219499,219528,219499,219631,7
+22:2,22,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,220707,220736,220707,220900,7
+22:4,22,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,221065,221094,221065,221388,12
+22:6,22,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,221606,221635,221606,221864,1
+22:8,22,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,222052,222081,222052,222280,10
+22:10,22,Insert square peg 1.,square peg,1,data/chunk-000/file-001.parquet,222449,222478,222449,222894,8
+22:12,22,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,223112,223141,223112,223486,8
+22:14,22,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,223685,223714,223685,224488,16
+22:16,22,Insert BNC.,Insert BNC.,0,data/chunk-000/file-001.parquet,224704,224733,224704,225382,14
+22:19,22,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,225713,225742,225713,226169,11
+22:21,22,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-001.parquet,226394,226423,226394,226810,3
+22:23,22,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-001.parquet,227047,227076,227047,227570,2
+22:25,22,Insert USB.,Insert USB.,0,data/chunk-000/file-001.parquet,227778,227807,227778,228232,10
+22:28,22,Insert USB.,Insert USB.,1,data/chunk-000/file-001.parquet,228904,228933,228904,229401,7
+22:30,22,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-001.parquet,229608,229637,229608,230024,11
+22:33,22,Insert medium gear.,gear,1,data/chunk-000/file-001.parquet,230448,230477,230448,230705,14
+22:35,22,Insert small gear.,gear,1,data/chunk-000/file-001.parquet,230931,230960,230931,231586,11
+22:37,22,Insert large gear.,gear,1,data/chunk-000/file-001.parquet,231813,231842,231813,232599,13
+22:39,22,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,232861,232890,232861,233375,3
+22:41,22,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,233602,233631,233602,234058,17
+23:2,23,Insert BNC.,Insert BNC.,0,data/chunk-000/file-001.parquet,234458,234487,234458,235012,8
+23:3,23,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,235013,235042,235013,235463,9
+23:7,23,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,236002,236031,236002,236462,7
+23:9,23,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-001.parquet,236722,236751,236722,237181,11
+23:11,23,Insert round peg 4.,round peg,0,data/chunk-000/file-001.parquet,237354,237383,237354,237556,14
+23:12,23,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,237557,237586,237557,237640,10
+23:14,23,Insert round peg 3.,round peg,0,data/chunk-000/file-001.parquet,237814,237843,237814,238256,4
+23:15,23,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,238257,238286,238257,238447,1
+23:17,23,Insert round peg 1.,round peg,0,data/chunk-000/file-001.parquet,238698,238727,238698,238924,3
+23:18,23,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,238925,238954,238925,239018,7
+23:20,23,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,239199,239228,239199,239435,7
+23:22,23,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,239690,239719,239690,239917,10
+23:24,23,Insert square peg 3.,square peg,0,data/chunk-000/file-001.parquet,240100,240129,240100,241054,1
+23:25,23,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,241055,241084,241055,241169,11
+23:27,23,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,241366,241395,241366,241663,1
+23:29,23,Insert square peg 1.,square peg,1,data/chunk-000/file-001.parquet,241830,241859,241830,242189,12
+24:6,24,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,243215,243244,243215,243716,11
+26:2,26,Insert BNC.,Insert BNC.,1,data/chunk-000/file-001.parquet,256565,256594,256565,257245,15
+26:4,26,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-001.parquet,257485,257514,257485,258084,2
+26:5,26,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-001.parquet,258085,258114,258085,258702,1
+26:8,26,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-001.parquet,259109,259138,259109,259640,9
+26:12,26,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-001.parquet,260262,260291,260262,261155,15
+26:14,26,Insert round peg 4.,round peg,1,data/chunk-000/file-001.parquet,261377,261406,261377,261657,3
+26:16,26,Insert round peg 3.,round peg,1,data/chunk-000/file-001.parquet,261841,261870,261841,262129,9
+26:18,26,Insert round peg 2.,round peg,1,data/chunk-000/file-001.parquet,262309,262338,262309,262593,5
+26:20,26,Insert round peg 1.,round peg,1,data/chunk-000/file-001.parquet,262788,262817,262788,263179,6
+26:22,26,Insert square peg 4.,square peg,1,data/chunk-000/file-001.parquet,263441,263470,263441,264183,13
+26:24,26,Insert square peg 3.,square peg,1,data/chunk-000/file-001.parquet,264422,264451,264422,265446,1
+26:26,26,Insert square peg 2.,square peg,1,data/chunk-000/file-001.parquet,265720,265749,265720,266101,9
+26:28,26,Insert square peg 1.,square peg,0,data/chunk-000/file-001.parquet,266300,266329,266300,266808,4
+26:29,26,Insert square peg 1.,square peg,1,data/chunk-000/file-001.parquet,266809,266838,266809,267025,16
+30:2,30,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,283540,283569,283540,284256,13
+30:4,30,Insert USB.,Insert USB.,1,data/chunk-000/file-002.parquet,284551,284580,284551,285427,6
+30:6,30,Insert BNC.,Insert BNC.,1,data/chunk-000/file-002.parquet,285833,285862,285833,286766,15
+30:11,30,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,287853,287882,287853,288429,10
+30:13,30,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,288724,288753,288724,289279,13
+30:18,30,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,290355,290384,290355,291027,5
+30:20,30,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-002.parquet,291267,291296,291267,291788,15
+30:21,30,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-002.parquet,291789,291818,291789,292165,3
+30:23,30,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,292489,292518,292489,293339,8
+30:25,30,Insert square peg 4.,square peg,1,data/chunk-000/file-002.parquet,293698,293727,293698,294456,8
+30:27,30,Insert square peg 3.,square peg,1,data/chunk-000/file-002.parquet,294867,294896,294867,295321,1
+30:30,30,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,295956,295985,295956,296388,6
+30:32,30,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,296702,296731,296702,297052,8
+30:34,30,Insert square peg 1.,square peg,1,data/chunk-000/file-002.parquet,297393,297422,297393,298872,7
+30:36,30,Insert round peg 1.,round peg,0,data/chunk-000/file-002.parquet,299217,299246,299217,299688,4
+30:41,30,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,300835,300864,300835,301359,9
+30:43,30,Insert square peg 2.,square peg,1,data/chunk-000/file-002.parquet,301729,301758,301729,302101,10
+30:45,30,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-002.parquet,302438,302467,302438,303148,9
+31:2,31,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,303737,303766,303737,304468,3
+31:4,31,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-002.parquet,304768,304797,304768,305352,10
+31:5,31,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,305353,305382,305353,305737,13
+31:8,31,Insert USB.,Insert USB.,0,data/chunk-000/file-002.parquet,306359,306388,306359,306696,1
+31:9,31,Insert USB.,Insert USB.,0,data/chunk-000/file-002.parquet,306697,306726,306697,306946,11
+31:12,31,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-002.parquet,307564,307593,307564,307994,9
+31:14,31,Insert medium gear.,gear,0,data/chunk-000/file-002.parquet,308288,308317,308288,308384,9
+31:16,31,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,308616,308645,308616,309238,17
+31:19,31,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,309777,309806,309777,310564,13
+31:21,31,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,310855,310884,310855,311194,16
+31:23,31,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,311527,311556,311527,312032,14
+31:26,31,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,312498,312527,312498,312878,13
+31:28,31,Insert round peg 1.,round peg,1,data/chunk-000/file-002.parquet,313198,313227,313198,313543,5
+34:2,34,Insert USB.,Insert USB.,1,data/chunk-000/file-002.parquet,324642,324671,324642,325182,13
+34:4,34,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,325441,325470,325441,325925,2
+34:6,34,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,326154,326183,326154,326499,3
+34:8,34,Insert square peg 4.,square peg,1,data/chunk-000/file-002.parquet,326785,326814,326785,327674,16
+34:10,34,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,327904,327933,327904,328623,6
+34:12,34,Insert BNC.,Insert BNC.,1,data/chunk-000/file-002.parquet,328843,328872,328843,329563,11
+34:14,34,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-002.parquet,329893,329922,329893,330346,17
+34:16,34,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-002.parquet,330578,330607,330578,331072,1
+34:18,34,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,331366,331395,331366,331949,3
+34:20,34,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,332161,332190,332161,332511,7
+34:22,34,Insert round peg 1.,round peg,1,data/chunk-000/file-002.parquet,332854,332883,332854,333145,8
+34:24,34,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,333386,333415,333386,334196,15
+34:26,34,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,334487,334516,334487,334903,1
+34:29,34,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,335333,335362,335333,335661,3
+34:31,34,Insert square peg 3.,square peg,1,data/chunk-000/file-002.parquet,335972,336001,335972,336547,13
+34:34,34,Insert square peg 1.,square peg,1,data/chunk-000/file-002.parquet,336994,337023,336994,337429,14
+34:36,34,Insert square peg 2.,square peg,0,data/chunk-000/file-002.parquet,337703,337732,337703,338448,2
+34:37,34,Insert square peg 2.,square peg,0,data/chunk-000/file-002.parquet,338449,338478,338449,338915,11
+34:40,34,Insert square peg 2.,square peg,1,data/chunk-000/file-002.parquet,339650,339679,339650,340120,7
+38:2,38,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,369479,369508,369479,369725,8
+38:5,38,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,370071,370100,370071,370445,18
+38:7,38,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,370701,370730,370701,370918,3
+38:9,38,Insert round peg 1.,round peg,1,data/chunk-000/file-002.parquet,371087,371116,371087,371357,2
+38:11,38,Insert BNC.,Insert BNC.,1,data/chunk-000/file-002.parquet,371669,371698,371669,372143,17
+38:13,38,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-002.parquet,372403,372432,372403,372941,16
+38:15,38,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-002.parquet,373179,373208,373179,374157,17
+38:19,38,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,374610,374639,374610,375146,13
+38:21,38,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,375371,375400,375371,375663,11
+38:23,38,Insert medium gear.,gear,0,data/chunk-000/file-002.parquet,375805,375834,375805,376390,11
+38:24,38,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,376391,376420,376391,376977,1
+38:25,38,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,376978,377007,376978,377311,9
+38:27,38,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,377502,377531,377502,377833,3
+38:29,38,Insert square peg 4.,square peg,0,data/chunk-000/file-002.parquet,378071,378100,378071,378482,3
+38:30,38,Insert square peg 4.,square peg,1,data/chunk-000/file-002.parquet,378483,378512,378483,378565,11
+38:32,38,Insert square peg 3.,square peg,0,data/chunk-000/file-002.parquet,378788,378817,378788,379471,3
+38:33,38,Insert square peg 3.,square peg,1,data/chunk-000/file-002.parquet,379472,379501,379472,379582,10
+38:35,38,Insert square peg 2.,square peg,0,data/chunk-000/file-002.parquet,379811,379840,379811,380325,10
+38:36,38,Insert square peg 2.,square peg,1,data/chunk-000/file-002.parquet,380326,380355,380326,380542,7
+38:38,38,Insert square peg 1.,square peg,1,data/chunk-000/file-002.parquet,380754,380783,380754,381112,3
+38:40,38,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-002.parquet,381414,381443,381414,381863,9
+38:41,38,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-002.parquet,381864,381893,381864,382353,4
+38:42,38,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-002.parquet,382354,382383,382354,382864,11
+39:2,39,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,383209,383238,383209,383641,1
+39:4,39,Insert square peg 4.,square peg,1,data/chunk-000/file-002.parquet,383845,383874,383845,384275,11
+39:6,39,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,384467,384496,384467,384748,9
+39:8,39,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-002.parquet,385035,385064,385035,385575,15
+39:9,39,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,385576,385605,385576,385949,3
+39:11,39,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,386146,386175,386146,386428,10
+39:13,39,Insert square peg 3.,square peg,1,data/chunk-000/file-002.parquet,386623,386652,386623,386909,14
+39:15,39,Insert square peg 2.,square peg,1,data/chunk-000/file-002.parquet,387085,387114,387085,387458,17
+39:17,39,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,387630,387659,387630,387865,3
+39:19,39,Insert round peg 1.,round peg,1,data/chunk-000/file-002.parquet,388023,388052,388023,388221,11
+39:21,39,Insert square peg 1.,square peg,1,data/chunk-000/file-002.parquet,388455,388484,388455,388880,9
+39:25,39,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-002.parquet,389394,389423,389394,389985,3
+40:2,40,Insert USB.,Insert USB.,1,data/chunk-000/file-002.parquet,390404,390433,390404,390992,8
+40:4,40,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,391183,391212,391183,391600,1
+40:6,40,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-002.parquet,391759,391788,391759,392733,15
+40:10,40,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,393185,393214,393185,393649,5
+40:12,40,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,393881,393910,393881,394366,11
+40:14,40,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,394562,394591,394562,395329,12
+40:16,40,Insert BNC.,Insert BNC.,0,data/chunk-000/file-002.parquet,395505,395534,395505,395947,8
+43:3,43,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,403484,403513,403484,403966,2
+44:2,44,Insert USB.,Insert USB.,1,data/chunk-000/file-002.parquet,413024,413053,413024,413557,16
+44:4,44,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-002.parquet,413836,413865,413836,414170,17
+44:8,44,Insert small gear.,gear,1,data/chunk-000/file-002.parquet,414688,414717,414688,415103,4
+44:10,44,Insert large gear.,gear,1,data/chunk-000/file-002.parquet,415271,415300,415271,415749,5
+44:13,44,Insert medium gear.,gear,1,data/chunk-000/file-002.parquet,415963,415992,415963,416949,6
+44:15,44,Insert BNC.,Insert BNC.,1,data/chunk-000/file-002.parquet,417164,417193,417164,417898,14
+44:18,44,Insert round peg 1.,round peg,0,data/chunk-000/file-002.parquet,418275,418304,418275,418778,12
+44:19,44,Insert round peg 1.,round peg,1,data/chunk-000/file-002.parquet,418779,418808,418779,419067,7
+44:22,44,Insert round peg 2.,round peg,1,data/chunk-000/file-002.parquet,419401,419430,419401,419668,5
+44:24,44,Insert round peg 3.,round peg,1,data/chunk-000/file-002.parquet,419891,419920,419891,420244,3
+44:30,44,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-002.parquet,421004,421033,421004,421312,9
+44:34,44,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-002.parquet,421814,421843,421814,422597,13
+44:38,44,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-002.parquet,423271,423300,423271,423738,7
+44:41,44,Insert square peg 4.,square peg,1,data/chunk-000/file-002.parquet,424159,424188,424159,424349,7
+44:43,44,Insert square peg 2.,square peg,0,data/chunk-000/file-002.parquet,424611,424640,424611,424950,5
+44:44,44,Insert square peg 3.,square peg,1,data/chunk-000/file-002.parquet,424951,424980,424951,425174,5
+44:46,44,Insert square peg 2.,square peg,1,data/chunk-000/file-002.parquet,425374,425403,425374,425626,12
+44:48,44,Insert square peg 1.,square peg,0,data/chunk-000/file-002.parquet,425797,425826,425797,426946,4
+44:51,44,Insert round peg 4.,round peg,1,data/chunk-000/file-002.parquet,427625,427654,427625,427983,17
+44:53,44,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-002.parquet,428215,428244,428215,428622,17
+45:2,45,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,429173,429202,429173,429808,11
+45:4,45,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-003.parquet,430120,430149,430120,430871,3
+45:5,45,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,430872,430901,430872,431311,12
+45:7,45,Insert small gear.,gear,0,data/chunk-000/file-003.parquet,431661,431690,431661,432015,9
+45:11,45,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,432650,432679,432650,432988,16
+45:13,45,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,433222,433251,433222,433985,3
+45:15,45,Insert square peg 2.,square peg,0,data/chunk-000/file-003.parquet,434238,434267,434238,435167,12
+45:16,45,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,435168,435197,435168,435432,5
+45:18,45,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,435802,435831,435802,436221,7
+46:2,46,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-003.parquet,436959,436988,436959,437403,7
+46:4,46,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,437729,437758,437729,438286,5
+46:6,46,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-003.parquet,438676,438705,438676,439724,2
+46:11,46,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,440722,440751,440722,441440,6
+46:13,46,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,441770,441799,441770,442160,9
+46:15,46,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,442507,442536,442507,442850,4
+46:17,46,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,443121,443150,443121,443625,14
+46:19,46,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,444121,444150,444121,444745,14
+46:21,46,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,445254,445283,445254,446141,8
+46:23,46,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,446452,446481,446452,446764,8
+46:25,46,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,447089,447118,447089,448119,15
+46:27,46,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,448416,448445,448416,449337,7
+46:29,46,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,449626,449655,449626,450105,13
+46:31,46,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,450350,450379,450350,451143,7
+46:33,46,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,451502,451531,451502,452107,11
+49:2,49,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-003.parquet,464889,464918,464889,465098,7
+49:5,49,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-003.parquet,465836,465865,465836,466479,16
+49:7,49,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-003.parquet,466674,466703,466674,467263,15
+49:9,49,Insert large gear.,gear,1,data/chunk-000/file-003.parquet,467464,467493,467464,468133,5
+49:11,49,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,468419,468448,468419,468774,8
+49:13,49,Insert medium gear.,gear,1,data/chunk-000/file-003.parquet,469030,469059,469030,469831,10
+49:15,49,Insert small gear.,gear,1,data/chunk-000/file-003.parquet,470099,470128,470099,471327,11
+49:17,49,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,471599,471628,471599,471812,1
+49:19,49,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,472037,472066,472037,472609,4
+49:23,49,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,473390,473419,473390,474453,4
+49:26,49,Insert USB.,Insert USB.,0,data/chunk-000/file-003.parquet,474881,474910,474881,475249,5
+49:29,49,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,475809,475838,475809,476381,9
+49:31,49,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,476661,476690,476661,477932,6
+49:34,49,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,478323,478352,478323,479011,1
+49:36,49,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-003.parquet,479258,479287,479258,479772,14
+49:37,49,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,479773,479802,479773,480288,9
+49:39,49,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,480695,480724,480695,480982,13
+49:41,49,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,481300,481329,481300,481631,16
+49:43,49,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,482033,482062,482033,482583,1
+49:45,49,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,482840,482869,482840,483318,13
+49:47,49,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,483602,483631,483602,484137,11
+50:13,50,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,486846,486875,486846,487092,2
+51:2,51,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,491080,491109,491080,491895,7
+51:4,51,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-003.parquet,492154,492183,492154,492732,8
+51:6,51,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,493023,493052,493023,493646,3
+51:8,51,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,493930,493959,493930,494460,3
+51:10,51,Insert medium gear.,gear,1,data/chunk-000/file-003.parquet,494726,494755,494726,495068,1
+51:12,51,Insert large gear.,gear,1,data/chunk-000/file-003.parquet,495361,495390,495361,495775,2
+51:14,51,Insert small gear.,gear,1,data/chunk-000/file-003.parquet,495984,496013,495984,496567,12
+51:16,51,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,496913,496942,496913,497656,7
+51:18,51,Insert round peg 2.,round peg,0,data/chunk-000/file-003.parquet,497948,497977,497948,498328,3
+51:22,51,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,499521,499550,499521,500250,2
+51:24,51,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,500556,500585,500556,500979,2
+51:26,51,Insert square peg 3.,square peg,0,data/chunk-000/file-003.parquet,501305,501334,501305,502339,13
+51:29,51,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,502800,502829,502800,503290,14
+51:31,51,Insert square peg 4.,square peg,0,data/chunk-000/file-003.parquet,503570,503599,503570,503931,3
+52:2,52,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,504781,504810,504781,505833,16
+52:5,52,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,506436,506465,506436,507013,15
+52:7,52,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,507234,507263,507234,508184,8
+52:9,52,Insert round peg 1.,round peg,0,data/chunk-000/file-003.parquet,508420,508449,508420,508834,1
+52:10,52,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,508835,508864,508835,509016,3
+52:12,52,Insert round peg 2.,round peg,0,data/chunk-000/file-003.parquet,509243,509272,509243,509598,16
+52:13,52,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,509599,509628,509599,509852,5
+52:15,52,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,510078,510107,510078,510355,3
+52:17,52,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,510579,510608,510579,510843,15
+52:19,52,Insert USB.,Insert USB.,0,data/chunk-000/file-003.parquet,511095,511124,511095,511641,3
+52:23,52,Insert USB.,Insert USB.,0,data/chunk-000/file-003.parquet,512419,512448,512419,512759,11
+53:2,53,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,513222,513251,513222,514050,8
+53:4,53,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,514346,514375,514346,514861,1
+53:6,53,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,515199,515228,515199,516173,5
+54:2,54,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,516616,516645,516616,516931,2
+54:4,54,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,517145,517174,517145,517589,5
+54:6,54,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,517863,517892,517863,518181,7
+54:8,54,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,518357,518386,518357,518652,13
+54:14,54,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-003.parquet,519544,519573,519544,520090,13
+54:17,54,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,520455,520484,520455,520992,12
+54:20,54,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,521358,521387,521358,521577,2
+54:22,54,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,521730,521759,521730,522032,14
+54:25,54,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,522353,522382,522353,522661,13
+54:28,54,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,522986,523015,522986,523237,19
+54:30,54,Insert large gear.,gear,1,data/chunk-000/file-003.parquet,523483,523512,523483,523878,5
+54:32,54,Insert medium gear.,gear,1,data/chunk-000/file-003.parquet,524065,524094,524065,525053,7
+54:34,54,Insert small gear.,gear,1,data/chunk-000/file-003.parquet,525285,525314,525285,526338,16
+54:36,54,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,526505,526534,526505,527389,1
+54:39,54,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,527684,527713,527684,528556,6
+54:41,54,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,528767,528796,528767,529595,8
+54:43,54,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,529812,529841,529812,530297,5
+54:45,54,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-003.parquet,530554,530583,530554,531073,14
+55:3,55,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,531710,531739,531710,532158,13
+55:5,55,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-003.parquet,532408,532437,532408,532711,3
+55:6,55,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-003.parquet,532712,532741,532712,533142,21
+55:8,55,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-003.parquet,533384,533413,533384,534208,5
+55:10,55,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,534385,534414,534385,534830,13
+55:12,55,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,535069,535098,535069,535812,3
+55:15,55,Insert large gear.,gear,1,data/chunk-000/file-003.parquet,536324,536353,536324,536749,1
+55:17,55,Insert medium gear.,gear,1,data/chunk-000/file-003.parquet,537030,537059,537030,537577,5
+55:19,55,Insert small gear.,gear,1,data/chunk-000/file-003.parquet,537813,537842,537813,538458,11
+55:21,55,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-003.parquet,538692,538721,538692,539081,7
+55:23,55,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-003.parquet,539340,539369,539340,539846,10
+55:25,55,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,540013,540042,540013,540417,3
+55:27,55,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,540659,540688,540659,541396,12
+55:29,55,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,541670,541699,541670,542008,1
+55:31,55,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,542290,542319,542290,542558,3
+55:33,55,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,542774,542803,542774,543211,3
+55:35,55,Insert round peg 1.,round peg,0,data/chunk-000/file-003.parquet,543472,543501,543472,544066,13
+55:36,55,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,544067,544096,544067,544191,3
+55:38,55,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,544370,544399,544370,544690,12
+55:40,55,Insert round peg 3.,round peg,0,data/chunk-000/file-003.parquet,544865,544894,544865,545139,3
+55:41,55,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,545140,545169,545140,545237,2
+55:43,55,Insert round peg 4.,round peg,0,data/chunk-000/file-003.parquet,545416,545445,545416,545687,14
+55:44,55,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,545688,545717,545688,545864,16
+57:2,57,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,552782,552811,552782,553361,3
+57:5,57,Insert BNC.,Insert BNC.,0,data/chunk-000/file-003.parquet,553667,553696,553667,554306,14
+58:2,58,Insert BNC.,Insert BNC.,1,data/chunk-000/file-003.parquet,554605,554634,554605,555586,3
+58:6,58,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-003.parquet,556085,556114,556085,557554,5
+58:8,58,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-003.parquet,557711,557740,557711,557916,5
+58:10,58,Insert USB.,Insert USB.,0,data/chunk-000/file-003.parquet,558082,558111,558082,558397,3
+58:13,58,Insert USB.,Insert USB.,1,data/chunk-000/file-003.parquet,558839,558868,558839,559336,14
+58:15,58,Insert square peg 2.,square peg,0,data/chunk-000/file-003.parquet,559534,559563,559534,560456,7
+58:18,58,Insert square peg 2.,square peg,1,data/chunk-000/file-003.parquet,561064,561093,561064,561336,4
+58:20,58,Insert round peg 3.,round peg,1,data/chunk-000/file-003.parquet,561611,561640,561611,561822,3
+58:22,58,Insert round peg 4.,round peg,1,data/chunk-000/file-003.parquet,562002,562031,562002,562339,13
+58:24,58,Insert round peg 2.,round peg,1,data/chunk-000/file-003.parquet,562529,562558,562529,562820,15
+58:26,58,Insert round peg 1.,round peg,1,data/chunk-000/file-003.parquet,563008,563037,563008,563248,10
+58:28,58,Insert square peg 1.,square peg,0,data/chunk-000/file-003.parquet,563474,563503,563474,563955,9
+58:29,58,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,563956,563985,563956,564284,1
+58:33,58,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-003.parquet,564993,565022,564993,565295,9
+58:36,58,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-003.parquet,565622,565651,565622,566181,12
+58:38,58,Insert large gear.,gear,1,data/chunk-000/file-003.parquet,566453,566482,566453,566868,15
+58:40,58,Insert medium gear.,gear,1,data/chunk-000/file-003.parquet,567045,567074,567045,567477,11
+58:42,58,Insert small gear.,gear,1,data/chunk-000/file-003.parquet,567665,567694,567665,568335,15
+58:44,58,Insert square peg 3.,square peg,1,data/chunk-000/file-003.parquet,568559,568588,568559,568897,3
+58:46,58,Insert square peg 4.,square peg,1,data/chunk-000/file-003.parquet,569043,569072,569043,569307,14
+58:49,58,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-003.parquet,569777,569806,569777,570257,12
+59:4,59,Insert square peg 1.,square peg,1,data/chunk-000/file-003.parquet,571197,571226,571197,571629,5
+62:2,62,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-004.parquet,599043,599072,599043,599701,18
+62:4,62,Insert small gear.,gear,1,data/chunk-000/file-004.parquet,599859,599888,599859,600235,1
+62:7,62,Insert medium gear.,gear,1,data/chunk-000/file-004.parquet,600643,600672,600643,601317,5
+62:10,62,Insert large gear.,gear,1,data/chunk-000/file-004.parquet,601794,601823,601794,602222,1
+62:12,62,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-004.parquet,602425,602454,602425,602902,8
+62:15,62,Insert round peg 4.,round peg,1,data/chunk-000/file-004.parquet,603313,603342,603313,603731,12
+62:17,62,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-004.parquet,603960,603989,603960,604527,4
+62:19,62,Insert square peg 2.,square peg,0,data/chunk-000/file-004.parquet,604837,604866,604837,605264,1
+62:20,62,Insert square peg 2.,square peg,0,data/chunk-000/file-004.parquet,605265,605294,605265,605617,14
+62:21,62,Insert square peg 2.,square peg,0,data/chunk-000/file-004.parquet,605618,605647,605618,605954,15
+62:24,62,Insert square peg 1.,square peg,1,data/chunk-000/file-004.parquet,606525,606554,606525,607121,10
+62:26,62,Insert square peg 2.,square peg,0,data/chunk-000/file-004.parquet,607442,607471,607442,607965,1
+62:29,62,Insert square peg 2.,square peg,0,data/chunk-000/file-004.parquet,608463,608492,608463,608940,10
+62:32,62,Insert square peg 2.,square peg,1,data/chunk-000/file-004.parquet,609480,609509,609480,610054,1
+62:34,62,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-004.parquet,610372,610401,610372,611024,6
+62:36,62,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-004.parquet,611247,611276,611247,611375,4
+62:38,62,Insert round peg 3.,round peg,1,data/chunk-000/file-004.parquet,611654,611683,611654,611951,10
+62:40,62,Insert round peg 2.,round peg,0,data/chunk-000/file-004.parquet,612279,612308,612279,612874,10
+62:41,62,Insert round peg 2.,round peg,1,data/chunk-000/file-004.parquet,612875,612904,612875,613085,8
+62:43,62,Insert round peg 1.,round peg,1,data/chunk-000/file-004.parquet,613445,613474,613445,613790,5
+63:2,63,Insert BNC.,Insert BNC.,1,data/chunk-000/file-004.parquet,614315,614344,614315,615236,4
+66:1,66,Insert small gear.,gear,1,data/chunk-000/file-004.parquet,627797,627826,627797,628179,5
+66:3,66,Insert medium gear.,gear,1,data/chunk-000/file-004.parquet,628421,628450,628421,628837,14
+66:5,66,Insert large gear.,gear,1,data/chunk-000/file-004.parquet,629077,629106,629077,630234,9
+66:7,66,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-004.parquet,630943,630972,630943,631559,4
+66:10,66,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-004.parquet,632086,632115,632086,632473,1
+66:12,66,Insert USB.,Insert USB.,1,data/chunk-000/file-004.parquet,632730,632759,632730,633380,14
+66:14,66,Insert BNC.,Insert BNC.,1,data/chunk-000/file-004.parquet,633771,633800,633771,634736,3
+66:16,66,Insert square peg 4.,square peg,1,data/chunk-000/file-004.parquet,635046,635075,635046,635386,15
+66:18,66,Insert square peg 3.,square peg,1,data/chunk-000/file-004.parquet,635706,635735,635706,636028,3
+66:20,66,Insert square peg 2.,square peg,1,data/chunk-000/file-004.parquet,636343,636372,636343,636789,13
+66:22,66,Insert round peg 4.,round peg,1,data/chunk-000/file-004.parquet,637067,637096,637067,637397,10
+66:24,66,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-004.parquet,637649,637678,637649,638282,16
+66:26,66,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-004.parquet,638609,638638,638609,639563,8
+66:28,66,Insert square peg 1.,square peg,1,data/chunk-000/file-004.parquet,639824,639853,639824,640126,12
+66:30,66,Insert round peg 2.,round peg,1,data/chunk-000/file-004.parquet,640504,640533,640504,640887,11
+66:32,66,Insert round peg 3.,round peg,0,data/chunk-000/file-004.parquet,641211,641240,641211,641820,4
+66:33,66,Insert round peg 3.,round peg,1,data/chunk-000/file-004.parquet,641821,641850,641821,642048,14
+66:35,66,Insert round peg 1.,round peg,1,data/chunk-000/file-004.parquet,642472,642501,642472,643026,6
+69:2,69,Insert square peg 3.,square peg,0,data/chunk-000/file-004.parquet,657631,657660,657631,658076,14
+69:5,69,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-004.parquet,658429,658458,658429,659725,1
+69:7,69,Insert USB.,Insert USB.,1,data/chunk-000/file-004.parquet,660011,660040,660011,661294,11
+69:9,69,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-004.parquet,661632,661661,661632,661942,5
+69:12,69,Insert square peg 4.,square peg,1,data/chunk-000/file-004.parquet,662354,662383,662354,662717,8
+69:14,69,Insert round peg 2.,round peg,0,data/chunk-000/file-004.parquet,663063,663092,663063,663339,7
+69:17,69,Insert round peg 3.,round peg,0,data/chunk-000/file-004.parquet,663973,664002,663973,664170,3
+69:20,69,Insert round peg 2.,round peg,1,data/chunk-000/file-004.parquet,664538,664567,664538,664848,6
+69:22,69,Insert round peg 1.,round peg,1,data/chunk-000/file-004.parquet,665098,665127,665098,665489,13
+69:24,69,Insert square peg 2.,square peg,1,data/chunk-000/file-004.parquet,665786,665815,665786,666176,6
+69:26,69,Insert BNC.,Insert BNC.,0,data/chunk-000/file-004.parquet,666424,666453,666424,666708,3
+69:27,69,Insert BNC.,Insert BNC.,0,data/chunk-000/file-004.parquet,666709,666738,666709,666950,10
+69:28,69,Insert BNC.,Insert BNC.,0,data/chunk-000/file-004.parquet,666951,666980,666951,667246,13
+69:29,69,Insert BNC.,Insert BNC.,0,data/chunk-000/file-004.parquet,667247,667276,667247,667953,7
+71:5,71,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-004.parquet,675494,675523,675494,676465,4
+71:6,71,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-004.parquet,676466,676495,676466,676983,11
+71:8,71,Insert BNC.,Insert BNC.,1,data/chunk-000/file-004.parquet,677261,677290,677261,677882,1
+71:10,71,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-004.parquet,678035,678064,678035,678235,18
+71:13,71,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-004.parquet,678606,678635,678606,679028,3
+71:15,71,Insert large gear.,gear,1,data/chunk-000/file-004.parquet,679260,679289,679260,679615,8
+71:17,71,Insert medium gear.,gear,1,data/chunk-000/file-004.parquet,679793,679822,679793,680197,17
+71:19,71,Insert small gear.,gear,1,data/chunk-000/file-004.parquet,680353,680382,680353,680995,11
+71:21,71,Insert USB.,Insert USB.,1,data/chunk-000/file-004.parquet,681200,681229,681200,681535,10
+71:23,71,Insert round peg 4.,round peg,1,data/chunk-000/file-004.parquet,681753,681782,681753,682013,5
+71:25,71,Insert round peg 3.,round peg,1,data/chunk-000/file-004.parquet,682174,682203,682174,682385,5
+71:28,71,Insert round peg 2.,round peg,1,data/chunk-000/file-004.parquet,682639,682668,682639,682827,1
+71:30,71,Insert round peg 1.,round peg,1,data/chunk-000/file-004.parquet,682991,683020,682991,683295,13
+71:32,71,Insert square peg 1.,square peg,1,data/chunk-000/file-004.parquet,683517,683546,683517,684164,7
+71:34,71,Insert square peg 2.,square peg,1,data/chunk-000/file-004.parquet,684358,684387,684358,684702,9
+71:36,71,Insert square peg 3.,square peg,0,data/chunk-000/file-004.parquet,684923,684952,684923,685541,7
+71:37,71,Insert square peg 3.,square peg,1,data/chunk-000/file-004.parquet,685542,685571,685542,686092,9
+71:41,71,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-004.parquet,686560,686589,686560,687122,5
+71:43,71,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-004.parquet,687334,687363,687334,687896,1
+71:45,71,Insert square peg 4.,square peg,0,data/chunk-000/file-004.parquet,688114,688143,688114,688343,7
+71:48,71,Insert square peg 4.,square peg,1,data/chunk-000/file-004.parquet,688641,688670,688641,688871,5
+72:3,72,Insert USB.,Insert USB.,1,data/chunk-000/file-004.parquet,689338,689367,689338,689728,1
+72:5,72,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-004.parquet,689952,689981,689952,690207,3
+72:7,72,Insert BNC.,Insert BNC.,1,data/chunk-000/file-004.parquet,690451,690480,690451,691024,12
+72:9,72,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-004.parquet,691201,691230,691201,691782,6
+72:11,72,Insert large gear.,gear,0,data/chunk-000/file-004.parquet,691980,692009,691980,692473,13
+72:13,72,Insert large gear.,gear,0,data/chunk-000/file-004.parquet,692784,692813,692784,693102,12
+72:15,72,Insert large gear.,gear,0,data/chunk-000/file-004.parquet,693378,693407,693378,693776,8
+72:19,72,Insert medium gear.,gear,1,data/chunk-000/file-004.parquet,694222,694251,694222,694482,8
+72:21,72,Insert small gear.,gear,1,data/chunk-000/file-004.parquet,694691,694720,694691,695255,4
+72:23,72,Insert round peg 4.,round peg,1,data/chunk-000/file-004.parquet,695441,695470,695441,695819,13
+72:25,72,Insert round peg 3.,round peg,1,data/chunk-000/file-004.parquet,696007,696036,696007,696392,1
+72:27,72,Insert square peg 3.,square peg,1,data/chunk-000/file-004.parquet,696638,696667,696638,696944,4
+72:29,72,Insert square peg 4.,square peg,1,data/chunk-000/file-004.parquet,697185,697214,697185,697436,5
+72:31,72,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-004.parquet,697805,697834,697805,698185,3
+72:32,72,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-004.parquet,698186,698215,698186,698557,16
+72:33,72,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-004.parquet,698558,698587,698558,698998,11
+72:36,72,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-004.parquet,699383,699412,699383,699879,9
+72:38,72,Insert square peg 2.,square peg,1,data/chunk-000/file-004.parquet,700118,700147,700118,700426,12
+72:40,72,Insert square peg 1.,square peg,1,data/chunk-000/file-004.parquet,700606,700635,700606,700929,9
+72:42,72,Insert round peg 2.,round peg,1,data/chunk-000/file-004.parquet,701127,701156,701127,701334,8
+72:44,72,Insert round peg 1.,round peg,1,data/chunk-000/file-004.parquet,701476,701505,701476,701698,11
+72:46,72,Insert large gear.,gear,1,data/chunk-000/file-004.parquet,701887,701916,701887,702998,13
+75:3,75,Insert USB.,Insert USB.,0,data/chunk-000/file-005.parquet,716020,716049,716020,716926,3
+75:4,75,Insert USB.,Insert USB.,0,data/chunk-000/file-005.parquet,716927,716956,716927,717379,1
+75:5,75,Insert USB.,Insert USB.,1,data/chunk-000/file-005.parquet,717380,717409,717380,718134,2
+75:7,75,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,718492,718521,718492,719451,5
+75:9,75,Insert square peg 4.,square peg,1,data/chunk-000/file-005.parquet,719732,719761,719732,720248,4
+75:11,75,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,720568,720597,720568,721172,14
+75:13,75,Insert BNC.,Insert BNC.,0,data/chunk-000/file-005.parquet,721453,721482,721453,721813,16
+75:14,75,Insert BNC.,Insert BNC.,0,data/chunk-000/file-005.parquet,721814,721843,721814,722813,12
+78:2,78,Insert square peg 4.,square peg,0,data/chunk-000/file-005.parquet,735159,735188,735159,736170,12
+78:5,78,Insert square peg 4.,square peg,0,data/chunk-000/file-005.parquet,736853,736882,736853,738299,4
+78:6,78,Insert square peg 4.,square peg,1,data/chunk-000/file-005.parquet,738300,738329,738300,738725,5
+78:8,78,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,739124,739153,739124,739966,12
+78:10,78,Insert BNC.,Insert BNC.,1,data/chunk-000/file-005.parquet,740247,740276,740247,741211,9
+78:12,78,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,741450,741479,741450,741955,15
+78:14,78,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-005.parquet,742287,742316,742287,742723,1
+78:16,78,Insert USB.,Insert USB.,1,data/chunk-000/file-005.parquet,743079,743108,743079,743483,1
+78:18,78,Insert large gear.,gear,1,data/chunk-000/file-005.parquet,743783,743812,743783,744304,14
+78:20,78,Insert medium gear.,gear,1,data/chunk-000/file-005.parquet,744595,744624,744595,745228,9
+78:22,78,Insert small gear.,gear,1,data/chunk-000/file-005.parquet,745513,745542,745513,746127,2
+78:26,78,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-005.parquet,746868,746897,746868,747233,10
+78:28,78,Insert square peg 1.,square peg,0,data/chunk-000/file-005.parquet,747536,747565,747536,747992,6
+78:29,78,Insert square peg 1.,square peg,0,data/chunk-000/file-005.parquet,747993,748022,747993,748340,11
+78:30,78,Insert square peg 1.,square peg,1,data/chunk-000/file-005.parquet,748341,748370,748341,748606,5
+78:32,78,Insert round peg 1.,round peg,1,data/chunk-000/file-005.parquet,748961,748990,748961,749270,11
+78:34,78,Insert round peg 3.,round peg,1,data/chunk-000/file-005.parquet,749601,749630,749601,750076,3
+78:36,78,Insert round peg 4.,round peg,1,data/chunk-000/file-005.parquet,750363,750392,750363,750664,14
+78:38,78,Insert round peg 2.,round peg,1,data/chunk-000/file-005.parquet,750893,750922,750893,751216,11
+78:40,78,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-005.parquet,751566,751595,751566,752123,7
+78:42,78,Insert square peg 2.,square peg,1,data/chunk-000/file-005.parquet,752483,752512,752483,753151,4
+82:4,82,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-005.parquet,784151,784180,784151,784630,6
+82:6,82,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,784907,784936,784907,785463,3
+82:8,82,Insert round peg 1.,round peg,1,data/chunk-000/file-005.parquet,785760,785789,785760,786204,14
+82:10,82,Insert round peg 2.,round peg,1,data/chunk-000/file-005.parquet,786417,786446,786417,786667,11
+82:12,82,Insert round peg 3.,round peg,0,data/chunk-000/file-005.parquet,786896,786925,786896,787150,7
+82:15,82,Insert square peg 4.,square peg,1,data/chunk-000/file-005.parquet,787733,787762,787733,788139,15
+82:17,82,Insert round peg 4.,round peg,0,data/chunk-000/file-005.parquet,788441,788470,788441,788822,2
+82:18,82,Insert round peg 4.,round peg,1,data/chunk-000/file-005.parquet,788823,788852,788823,788960,7
+82:20,82,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,789222,789251,789222,789826,1
+82:22,82,Insert square peg 2.,square peg,1,data/chunk-000/file-005.parquet,790098,790127,790098,790709,12
+82:24,82,Insert square peg 1.,square peg,0,data/chunk-000/file-005.parquet,790962,790991,790962,791349,16
+82:25,82,Insert square peg 1.,square peg,1,data/chunk-000/file-005.parquet,791350,791379,791350,791898,12
+84:2,84,Insert USB.,Insert USB.,1,data/chunk-000/file-005.parquet,796469,796498,796469,797063,10
+84:4,84,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-005.parquet,797396,797425,797396,797878,2
+84:6,84,Insert BNC.,Insert BNC.,1,data/chunk-000/file-005.parquet,798161,798190,798161,798915,16
+84:10,84,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-005.parquet,799634,799663,799634,800262,11
+84:12,84,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,800519,800548,800519,801435,2
+84:15,84,Insert medium gear.,gear,1,data/chunk-000/file-005.parquet,801851,801880,801851,802082,16
+84:17,84,Insert small gear.,gear,1,data/chunk-000/file-005.parquet,802263,802292,802263,802944,7
+84:19,84,Insert large gear.,gear,1,data/chunk-000/file-005.parquet,803139,803168,803139,803549,4
+84:21,84,Insert round peg 4.,round peg,1,data/chunk-000/file-005.parquet,803768,803797,803768,804088,6
+84:23,84,Insert round peg 3.,round peg,1,data/chunk-000/file-005.parquet,804355,804384,804355,804767,9
+84:25,84,Insert round peg 1.,round peg,1,data/chunk-000/file-005.parquet,805027,805056,805027,805961,8
+84:27,84,Insert round peg 2.,round peg,1,data/chunk-000/file-005.parquet,806243,806272,806243,806579,8
+84:29,84,Insert square peg 4.,square peg,0,data/chunk-000/file-005.parquet,806894,806923,806894,807331,14
+84:33,84,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,807891,807920,807891,808283,2
+84:35,84,Insert square peg 2.,square peg,1,data/chunk-000/file-005.parquet,808580,808609,808580,808899,12
+84:37,84,Insert square peg 1.,square peg,0,data/chunk-000/file-005.parquet,809126,809155,809126,809700,7
+84:38,84,Insert square peg 1.,square peg,1,data/chunk-000/file-005.parquet,809701,809730,809701,809923,1
+84:40,84,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-005.parquet,810178,810207,810178,810630,7
+87:2,87,Insert square peg 4.,square peg,0,data/chunk-000/file-005.parquet,827591,827620,827591,827987,7
+87:3,87,Insert square peg 4.,square peg,1,data/chunk-000/file-005.parquet,827988,828017,827988,828126,16
+87:5,87,Insert round peg 2.,round peg,1,data/chunk-000/file-005.parquet,828364,828393,828364,828683,19
+87:7,87,Insert round peg 1.,round peg,1,data/chunk-000/file-005.parquet,828894,828923,828894,829319,7
+87:9,87,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-005.parquet,829579,829608,829579,830131,16
+87:11,87,Insert BNC.,Insert BNC.,0,data/chunk-000/file-005.parquet,830393,830422,830393,830907,1
+87:13,87,Insert BNC.,Insert BNC.,1,data/chunk-000/file-005.parquet,831087,831116,831087,832056,2
+87:15,87,Insert medium gear.,gear,1,data/chunk-000/file-005.parquet,832255,832284,832255,832508,9
+87:17,87,Insert large gear.,gear,1,data/chunk-000/file-005.parquet,832709,832738,832709,833278,1
+87:19,87,Insert small gear.,gear,1,data/chunk-000/file-005.parquet,833512,833541,833512,834205,11
+87:21,87,Insert round peg 4.,round peg,0,data/chunk-000/file-005.parquet,834424,834453,834424,834693,14
+87:22,87,Insert round peg 4.,round peg,1,data/chunk-000/file-005.parquet,834694,834723,834694,834792,3
+87:25,87,Insert round peg 3.,round peg,1,data/chunk-000/file-005.parquet,835119,835148,835119,835386,4
+87:27,87,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,835579,835608,835579,835821,5
+87:29,87,Insert square peg 2.,square peg,1,data/chunk-000/file-005.parquet,835983,836012,835983,836354,6
+87:31,87,Insert square peg 1.,square peg,1,data/chunk-000/file-005.parquet,836545,836574,836545,836842,7
+87:33,87,Insert USB.,Insert USB.,0,data/chunk-000/file-005.parquet,837055,837084,837055,837566,14
+87:34,87,Insert USB.,Insert USB.,0,data/chunk-000/file-005.parquet,837567,837596,837567,837932,13
+87:37,87,Insert USB.,Insert USB.,1,data/chunk-000/file-005.parquet,838393,838422,838393,838872,7
+87:41,87,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-005.parquet,839412,839441,839412,839945,6
+87:43,87,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,840316,840345,840316,840889,11
+87:45,87,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-005.parquet,841107,841136,841107,841591,5
+88:3,88,Insert BNC.,Insert BNC.,1,data/chunk-000/file-005.parquet,842074,842103,842074,843044,11
+88:5,88,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-005.parquet,843250,843279,843250,844009,1
+88:7,88,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-005.parquet,844195,844224,844195,844790,6
+88:9,88,Insert USB.,Insert USB.,0,data/chunk-000/file-005.parquet,845031,845060,845031,845251,1
+88:13,88,Insert USB.,Insert USB.,1,data/chunk-000/file-005.parquet,845934,845963,845934,846855,11
+88:15,88,Insert medium gear.,gear,1,data/chunk-000/file-005.parquet,847115,847144,847115,847380,6
+88:17,88,Insert large gear.,gear,1,data/chunk-000/file-005.parquet,847723,847752,847723,848449,13
+88:19,88,Insert small gear.,gear,1,data/chunk-000/file-005.parquet,848652,848681,848652,849391,6
+88:21,88,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-005.parquet,849675,849704,849675,849972,5
+88:23,88,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-005.parquet,850203,850232,850203,850658,7
+88:25,88,Insert square peg 1.,square peg,1,data/chunk-000/file-005.parquet,850869,850898,850869,851413,7
+88:27,88,Insert square peg 2.,square peg,0,data/chunk-000/file-005.parquet,851617,851646,851617,851984,3
+88:29,88,Insert square peg 2.,square peg,1,data/chunk-000/file-005.parquet,852107,852136,852107,852522,3
+88:31,88,Insert round peg 2.,round peg,0,data/chunk-000/file-005.parquet,852741,852770,852741,853014,5
+88:32,88,Insert round peg 2.,round peg,1,data/chunk-000/file-005.parquet,853015,853044,853015,853228,7
+88:34,88,Insert round peg 1.,round peg,0,data/chunk-000/file-005.parquet,853504,853533,853504,853995,14
+88:35,88,Insert round peg 1.,round peg,1,data/chunk-000/file-005.parquet,853996,854025,853996,854171,15
+88:37,88,Insert round peg 3.,round peg,1,data/chunk-000/file-005.parquet,854427,854456,854427,854669,5
+88:39,88,Insert square peg 4.,square peg,1,data/chunk-000/file-005.parquet,854912,854941,854912,855228,1
+88:41,88,Insert square peg 3.,square peg,1,data/chunk-000/file-005.parquet,855452,855481,855452,855744,5
+88:43,88,Insert round peg 4.,round peg,1,data/chunk-000/file-005.parquet,855959,855988,855959,856260,10
+90:2,90,Insert BNC.,Insert BNC.,1,data/chunk-000/file-006.parquet,864177,864206,864177,864992,10
+90:4,90,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-006.parquet,865417,865446,865417,865895,5
+90:6,90,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,866183,866212,866183,866652,4
+90:8,90,Insert USB.,Insert USB.,0,data/chunk-000/file-006.parquet,867052,867081,867052,867307,5
+90:12,90,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-006.parquet,868378,868407,868378,869157,8
+90:14,90,Insert medium gear.,gear,1,data/chunk-000/file-006.parquet,869423,869452,869423,869942,15
+90:16,90,Insert large gear.,gear,1,data/chunk-000/file-006.parquet,870241,870270,870241,871295,14
+90:18,90,Insert small gear.,gear,1,data/chunk-000/file-006.parquet,871591,871620,871591,872544,6
+90:20,90,Insert round peg 4.,round peg,1,data/chunk-000/file-006.parquet,872900,872929,872900,873268,9
+90:22,90,Insert square peg 4.,square peg,1,data/chunk-000/file-006.parquet,873522,873551,873522,874176,15
+90:24,90,Insert square peg 3.,square peg,1,data/chunk-000/file-006.parquet,874535,874564,874535,875083,3
+90:26,90,Insert square peg 2.,square peg,1,data/chunk-000/file-006.parquet,875355,875384,875355,875896,4
+90:28,90,Insert round peg 3.,round peg,1,data/chunk-000/file-006.parquet,876263,876292,876263,876755,16
+90:30,90,Insert square peg 1.,square peg,1,data/chunk-000/file-006.parquet,877128,877157,877128,877497,7
+93:2,93,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-006.parquet,898723,898752,898723,899289,1
+94:2,94,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,899859,899888,899859,900185,12
+94:4,94,Insert square peg 3.,square peg,1,data/chunk-000/file-006.parquet,900472,900501,900472,900891,10
+94:6,94,Insert round peg 1.,round peg,0,data/chunk-000/file-006.parquet,901210,901239,901210,901759,3
+94:7,94,Insert round peg 1.,round peg,1,data/chunk-000/file-006.parquet,901760,901789,901760,901980,5
+94:9,94,Insert round peg 2.,round peg,1,data/chunk-000/file-006.parquet,902269,902298,902269,902642,6
+94:11,94,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-006.parquet,902913,902942,902913,903584,5
+94:13,94,Insert square peg 2.,square peg,1,data/chunk-000/file-006.parquet,903874,903903,903874,904278,11
+94:15,94,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-006.parquet,904585,904614,904585,905131,4
+94:17,94,Insert square peg 1.,square peg,0,data/chunk-000/file-006.parquet,905412,905441,905412,906236,4
+94:18,94,Insert square peg 1.,square peg,1,data/chunk-000/file-006.parquet,906237,906266,906237,906408,8
+94:24,94,Insert round peg 4.,round peg,1,data/chunk-000/file-006.parquet,907460,907489,907460,907810,13
+94:26,94,Insert round peg 3.,round peg,1,data/chunk-000/file-006.parquet,908047,908076,908047,908373,5
+99:2,99,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-006.parquet,940552,940581,940552,940644,10
+99:6,99,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-006.parquet,941369,941398,941369,941638,11
+99:10,99,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-006.parquet,942359,942388,942359,942839,2
+99:12,99,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,943075,943104,943075,943629,5
+99:14,99,Insert USB.,Insert USB.,0,data/chunk-000/file-006.parquet,943904,943933,943904,944467,16
+99:17,99,Insert USB.,Insert USB.,1,data/chunk-000/file-006.parquet,944920,944949,944920,945233,13
+99:19,99,Insert square peg 3.,square peg,1,data/chunk-000/file-006.parquet,945528,945557,945528,945788,7
+99:21,99,Insert BNC.,Insert BNC.,1,data/chunk-000/file-006.parquet,946080,946109,946080,946753,11
+99:23,99,Insert large gear.,gear,1,data/chunk-000/file-006.parquet,946996,947025,946996,947523,3
+99:25,99,Insert medium gear.,gear,1,data/chunk-000/file-006.parquet,947721,947750,947721,948447,13
+99:27,99,Insert small gear.,gear,0,data/chunk-000/file-006.parquet,948659,948688,948659,949214,6
+99:29,99,Insert square peg 2.,square peg,1,data/chunk-000/file-006.parquet,949445,949474,949445,949806,8
+99:31,99,Insert square peg 1.,square peg,1,data/chunk-000/file-006.parquet,950052,950081,950052,950507,12
+99:33,99,Insert round peg 4.,round peg,1,data/chunk-000/file-006.parquet,950722,950751,950722,950984,13
+99:35,99,Insert round peg 3.,round peg,1,data/chunk-000/file-006.parquet,951200,951229,951200,951455,16
+99:37,99,Insert round peg 1.,round peg,1,data/chunk-000/file-006.parquet,951644,951673,951644,951999,12
+99:40,99,Insert round peg 2.,round peg,1,data/chunk-000/file-006.parquet,952372,952401,952372,952725,17
+99:42,99,Insert square peg 4.,square peg,1,data/chunk-000/file-006.parquet,952907,952936,952907,953245,16
+99:44,99,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-006.parquet,953486,953515,953486,954021,15
+101:2,101,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-006.parquet,961144,961173,961144,961902,10
+101:3,101,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-006.parquet,961903,961932,961903,962335,14
+101:5,101,Insert small gear.,gear,1,data/chunk-000/file-006.parquet,962584,962613,962584,963011,5
+101:7,101,Insert medium gear.,gear,1,data/chunk-000/file-006.parquet,963209,963238,963209,964224,3
+101:9,101,Insert large gear.,gear,1,data/chunk-000/file-006.parquet,964423,964452,964423,966151,1
+101:11,101,Insert round peg 4.,round peg,1,data/chunk-000/file-006.parquet,966453,966482,966453,966752,17
+101:13,101,Insert round peg 3.,round peg,1,data/chunk-000/file-006.parquet,966976,967005,966976,967246,5
+101:15,101,Insert square peg 3.,square peg,1,data/chunk-000/file-006.parquet,967515,967544,967515,968432,15
+101:21,101,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-006.parquet,969267,969296,969267,969743,9
+101:23,101,Insert BNC.,Insert BNC.,1,data/chunk-000/file-006.parquet,969998,970027,969998,970989,12
+101:25,101,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,971216,971245,971216,971645,12
+101:29,101,Insert square peg 4.,square peg,1,data/chunk-000/file-006.parquet,972427,972456,972427,972734,13
+101:31,101,Insert USB.,Insert USB.,0,data/chunk-000/file-006.parquet,972996,973025,972996,973436,3
+101:38,101,Insert round peg 2.,round peg,1,data/chunk-000/file-006.parquet,974777,974806,974777,975040,2
+101:41,101,Insert round peg 1.,round peg,1,data/chunk-000/file-006.parquet,975368,975397,975368,975628,3
+101:43,101,Insert square peg 1.,square peg,1,data/chunk-000/file-006.parquet,975810,975839,975810,976331,11
+101:45,101,Insert square peg 2.,square peg,1,data/chunk-000/file-006.parquet,976594,976623,976594,976942,8
+102:2,102,Insert USB.,Insert USB.,1,data/chunk-000/file-006.parquet,977269,977298,977269,977695,9
+102:4,102,Insert large gear.,gear,1,data/chunk-000/file-006.parquet,977887,977916,977887,978287,4
+102:6,102,Insert BNC.,Insert BNC.,0,data/chunk-000/file-006.parquet,978487,978516,978487,978990,20
+102:7,102,Insert BNC.,Insert BNC.,1,data/chunk-000/file-006.parquet,978991,979020,978991,979469,12
+102:9,102,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-006.parquet,979777,979806,979777,980378,8
+102:11,102,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-006.parquet,980643,980672,980643,981070,12
+102:12,102,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,981071,981100,981071,981488,1
+102:14,102,Insert round peg 4.,round peg,1,data/chunk-000/file-006.parquet,981765,981794,981765,982042,3
+102:16,102,Insert square peg 1.,square peg,1,data/chunk-000/file-006.parquet,982327,982356,982327,982719,12
+102:18,102,Insert square peg 2.,square peg,0,data/chunk-000/file-006.parquet,982958,982987,982958,983609,3
+102:21,102,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-006.parquet,984121,984150,984121,984679,4
+102:26,102,Insert medium gear.,gear,1,data/chunk-000/file-006.parquet,985571,985600,985571,986157,6
+102:28,102,Insert small gear.,gear,1,data/chunk-000/file-006.parquet,986382,986411,986382,986922,13
+102:30,102,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-006.parquet,987234,987263,987234,987744,1
+102:32,102,Insert round peg 3.,round peg,1,data/chunk-000/file-006.parquet,988047,988076,988047,988219,7
+102:34,102,Insert square peg 3.,square peg,1,data/chunk-000/file-006.parquet,988433,988462,988433,988849,9
+102:36,102,Insert square peg 4.,square peg,0,data/chunk-000/file-006.parquet,989151,989180,989151,989563,5
+102:37,102,Insert square peg 4.,square peg,1,data/chunk-000/file-006.parquet,989564,989593,989564,990017,17
+102:40,102,Insert round peg 2.,round peg,1,data/chunk-000/file-006.parquet,990381,990410,990381,990830,3
+102:42,102,Insert round peg 1.,round peg,1,data/chunk-000/file-006.parquet,991047,991076,991047,991465,13
+104:2,104,Insert USB.,Insert USB.,1,data/chunk-000/file-006.parquet,997721,997750,997721,998216,3
+104:4,104,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-006.parquet,998437,998466,998437,999264,3
+104:6,104,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-006.parquet,999516,999545,999516,1000121,14
+104:8,104,Insert medium gear.,gear,1,data/chunk-000/file-006.parquet,1000283,1000312,1000283,1000525,13
+104:10,104,Insert small gear.,gear,1,data/chunk-000/file-006.parquet,1000670,1000699,1000670,1001298,1
+104:12,104,Insert large gear.,gear,1,data/chunk-000/file-006.parquet,1001490,1001519,1001490,1002048,5
+104:14,104,Insert BNC.,Insert BNC.,1,data/chunk-000/file-006.parquet,1002244,1002273,1002244,1002810,20
+105:3,105,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1003333,1003362,1003333,1003803,11
+105:5,105,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1004158,1004187,1004158,1004835,3
+105:7,105,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1005206,1005235,1005206,1005969,14
+107:2,107,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1018017,1018046,1018017,1018533,7
+107:8,107,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-007.parquet,1019996,1020025,1019996,1020849,3
+107:10,107,Insert square peg 4.,square peg,1,data/chunk-000/file-007.parquet,1021235,1021264,1021235,1021586,15
+107:12,107,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1021943,1021972,1021943,1022973,2
+107:14,107,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1023340,1023369,1023340,1024444,13
+107:17,107,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1024870,1024899,1024870,1025214,15
+107:19,107,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1025461,1025490,1025461,1025804,10
+107:21,107,Insert round peg 4.,round peg,1,data/chunk-000/file-007.parquet,1026121,1026150,1026121,1026571,5
+107:23,107,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1026877,1026906,1026877,1027437,8
+107:26,107,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1027989,1028018,1027989,1028338,13
+107:28,107,Insert small gear.,gear,0,data/chunk-000/file-007.parquet,1028598,1028627,1028598,1028781,4
+107:32,107,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1029514,1029543,1029514,1029873,12
+107:34,107,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1030132,1030161,1030132,1031223,11
+107:36,107,Insert round peg 3.,round peg,0,data/chunk-000/file-007.parquet,1031490,1031519,1031490,1031773,5
+107:37,107,Insert round peg 3.,round peg,1,data/chunk-000/file-007.parquet,1031774,1031803,1031774,1031924,3
+107:38,107,Insert round peg 3.,round peg,1,data/chunk-000/file-007.parquet,1031925,1031954,1031925,1032126,12
+107:40,107,Insert round peg 2.,round peg,1,data/chunk-000/file-007.parquet,1032424,1032453,1032424,1032701,5
+107:42,107,Insert square peg 3.,square peg,1,data/chunk-000/file-007.parquet,1033024,1033053,1033024,1033763,1
+107:44,107,Insert square peg 1.,square peg,0,data/chunk-000/file-007.parquet,1034034,1034063,1034034,1034357,11
+107:45,107,Insert square peg 1.,square peg,0,data/chunk-000/file-007.parquet,1034358,1034387,1034358,1034723,6
+107:46,107,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1034724,1034753,1034724,1034876,10
+107:48,107,Insert round peg 1.,round peg,1,data/chunk-000/file-007.parquet,1035196,1035225,1035196,1035507,9
+107:50,107,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1035781,1035810,1035781,1036158,3
+108:3,108,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1037250,1037279,1037250,1037708,13
+108:5,108,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1038086,1038115,1038086,1038547,7
+108:8,108,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1038961,1038990,1038961,1039600,6
+108:10,108,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1039844,1039873,1039844,1040331,10
+108:12,108,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1040680,1040709,1040680,1041272,1
+108:14,108,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1041618,1041647,1041618,1041945,1
+108:16,108,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1042251,1042280,1042251,1042826,1
+108:17,108,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1042827,1042856,1042827,1042926,4
+108:19,108,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1043167,1043196,1043167,1043633,5
+108:21,108,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1043893,1043922,1043893,1044906,1
+108:23,108,Insert USB.,Insert USB.,1,data/chunk-000/file-007.parquet,1045175,1045204,1045175,1045800,1
+108:25,108,Insert square peg 3.,square peg,0,data/chunk-000/file-007.parquet,1046081,1046110,1046081,1047404,11
+108:26,108,Insert square peg 3.,square peg,0,data/chunk-000/file-007.parquet,1047405,1047434,1047405,1048878,8
+108:27,108,Insert square peg 3.,square peg,1,data/chunk-000/file-007.parquet,1048879,1048908,1048879,1049156,18
+108:29,108,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1049468,1049497,1049468,1050260,1
+108:31,108,Insert square peg 4.,square peg,1,data/chunk-000/file-007.parquet,1050536,1050565,1050536,1050874,13
+108:33,108,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-007.parquet,1051178,1051207,1051178,1052087,10
+108:34,108,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-007.parquet,1052088,1052117,1052088,1052413,16
+108:35,108,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-007.parquet,1052414,1052443,1052414,1052704,9
+109:2,109,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1053825,1053854,1053825,1054443,3
+109:4,109,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1054721,1054750,1054721,1055578,6
+109:6,109,Insert square peg 1.,square peg,0,data/chunk-000/file-007.parquet,1055847,1055876,1055847,1056389,10
+109:7,109,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1056390,1056419,1056390,1056534,12
+109:9,109,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1056830,1056859,1056830,1057138,5
+109:11,109,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1057388,1057417,1057388,1058204,11
+109:13,109,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-007.parquet,1058476,1058505,1058476,1059009,7
+109:15,109,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1059269,1059298,1059269,1059654,4
+109:18,109,Insert USB.,Insert USB.,1,data/chunk-000/file-007.parquet,1060092,1060121,1060092,1060764,1
+109:20,109,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1061071,1061100,1061071,1061449,6
+109:24,109,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1062150,1062179,1062150,1062700,3
+109:26,109,Insert small gear.,gear,0,data/chunk-000/file-007.parquet,1063001,1063030,1063001,1063490,6
+109:27,109,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1063491,1063520,1063491,1063746,4
+112:2,112,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1079118,1079147,1079118,1080063,11
+112:4,112,Insert square peg 4.,square peg,1,data/chunk-000/file-007.parquet,1080290,1080319,1080290,1080616,16
+112:6,112,Insert USB.,Insert USB.,1,data/chunk-000/file-007.parquet,1080832,1080861,1080832,1081501,3
+112:8,112,Insert D-SUB.,Insert D-SUB.,0,data/chunk-000/file-007.parquet,1081756,1081785,1081756,1082998,7
+112:13,112,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1083976,1084005,1083976,1084438,14
+112:15,112,Insert round peg 4.,round peg,1,data/chunk-000/file-007.parquet,1084703,1084732,1084703,1085024,2
+112:17,112,Insert square peg 3.,square peg,0,data/chunk-000/file-007.parquet,1085328,1085357,1085328,1086007,19
+112:18,112,Insert square peg 3.,square peg,1,data/chunk-000/file-007.parquet,1086008,1086037,1086008,1086416,15
+112:20,112,Insert round peg 3.,round peg,1,data/chunk-000/file-007.parquet,1086689,1086718,1086689,1087010,12
+112:22,112,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1087343,1087372,1087343,1087867,5
+112:24,112,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1088118,1088147,1088118,1088529,2
+112:26,112,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1088810,1088839,1088810,1089224,5
+112:28,112,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1089451,1089480,1089451,1090059,2
+112:30,112,Insert BNC.,Insert BNC.,0,data/chunk-000/file-007.parquet,1090329,1090358,1090329,1091038,5
+112:31,112,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1091039,1091068,1091039,1092389,8
+112:34,112,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1092858,1092887,1092858,1093187,10
+112:37,112,Insert square peg 1.,square peg,0,data/chunk-000/file-007.parquet,1093571,1093600,1093571,1094189,3
+112:38,112,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1094190,1094219,1094190,1094464,17
+112:41,112,Insert round peg 1.,round peg,0,data/chunk-000/file-007.parquet,1095036,1095065,1095036,1095333,17
+112:42,112,Insert round peg 1.,round peg,1,data/chunk-000/file-007.parquet,1095334,1095363,1095334,1095569,11
+112:45,112,Insert round peg 2.,round peg,1,data/chunk-000/file-007.parquet,1095953,1095982,1095953,1096247,13
+113:2,113,Insert USB.,Insert USB.,0,data/chunk-000/file-007.parquet,1096631,1096660,1096631,1097409,11
+113:6,113,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1098193,1098222,1098193,1099284,15
+113:8,113,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1099526,1099555,1099526,1099995,3
+113:10,113,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1100317,1100346,1100317,1100770,9
+113:12,113,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1100985,1101014,1100985,1102294,5
+113:14,113,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1102569,1102598,1102569,1103114,7
+113:16,113,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-007.parquet,1103407,1103436,1103407,1103786,7
+117:2,117,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1124463,1124492,1124463,1124987,8
+117:4,117,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1125145,1125174,1125145,1125435,20
+117:6,117,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1125593,1125622,1125593,1126093,1
+117:8,117,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1126278,1126307,1126278,1126961,1
+117:10,117,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1127137,1127166,1127137,1127763,15
+117:12,117,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-007.parquet,1128047,1128076,1128047,1128420,10
+117:15,117,Insert square peg 1.,square peg,0,data/chunk-000/file-007.parquet,1128761,1128790,1128761,1129419,13
+117:16,117,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1129420,1129449,1129420,1129633,1
+117:18,117,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1129956,1129985,1129956,1130508,9
+117:20,117,Insert square peg 3.,square peg,1,data/chunk-000/file-007.parquet,1130727,1130756,1130727,1131012,2
+117:22,117,Insert square peg 4.,square peg,1,data/chunk-000/file-007.parquet,1131223,1131252,1131223,1131691,11
+117:24,117,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1131867,1131896,1131867,1132327,11
+117:26,117,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-007.parquet,1132508,1132537,1132508,1132851,1
+117:29,117,Insert USB.,Insert USB.,1,data/chunk-000/file-007.parquet,1133342,1133371,1133342,1133723,1
+117:32,117,Insert round peg 1.,round peg,1,data/chunk-000/file-007.parquet,1134074,1134103,1134074,1134250,6
+117:34,117,Insert round peg 2.,round peg,1,data/chunk-000/file-007.parquet,1134383,1134412,1134383,1134557,12
+117:36,117,Insert round peg 3.,round peg,1,data/chunk-000/file-007.parquet,1134718,1134747,1134718,1134959,1
+117:38,117,Insert round peg 4.,round peg,1,data/chunk-000/file-007.parquet,1135129,1135158,1135129,1135563,14
+118:2,118,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-007.parquet,1136116,1136145,1136116,1137065,8
+118:4,118,Insert USB.,Insert USB.,1,data/chunk-000/file-007.parquet,1137310,1137339,1137310,1137733,10
+118:8,118,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-007.parquet,1138454,1138483,1138454,1139126,1
+118:10,118,Insert large gear.,gear,1,data/chunk-000/file-007.parquet,1139356,1139385,1139356,1139740,10
+118:12,118,Insert medium gear.,gear,1,data/chunk-000/file-007.parquet,1139984,1140013,1139984,1140403,8
+118:14,118,Insert small gear.,gear,1,data/chunk-000/file-007.parquet,1140684,1140713,1140684,1141308,12
+118:16,118,Insert BNC.,Insert BNC.,1,data/chunk-000/file-007.parquet,1141571,1141600,1141571,1142385,14
+118:22,118,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-007.parquet,1143458,1143487,1143458,1143831,11
+118:24,118,Insert square peg 4.,square peg,1,data/chunk-000/file-007.parquet,1144089,1144118,1144089,1145275,1
+118:26,118,Insert square peg 3.,square peg,1,data/chunk-000/file-007.parquet,1145600,1145629,1145600,1146249,9
+118:28,118,Insert round peg 2.,round peg,1,data/chunk-000/file-007.parquet,1146534,1146563,1146534,1146783,1
+118:30,118,Insert round peg 1.,round peg,1,data/chunk-000/file-007.parquet,1146944,1146973,1146944,1147171,13
+118:32,118,Insert round peg 3.,round peg,1,data/chunk-000/file-007.parquet,1147340,1147369,1147340,1147572,11
+118:35,118,Insert square peg 1.,square peg,1,data/chunk-000/file-007.parquet,1147966,1147995,1147966,1148355,6
+118:37,118,Insert square peg 2.,square peg,1,data/chunk-000/file-007.parquet,1148664,1148693,1148664,1149022,5
+118:39,118,Insert round peg 4.,round peg,1,data/chunk-000/file-007.parquet,1149266,1149295,1149266,1149655,8
+118:41,118,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-007.parquet,1149905,1149934,1149905,1150317,5
+119:2,119,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-008.parquet,1151090,1151119,1151090,1151811,5
+119:3,119,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-008.parquet,1151812,1151841,1151812,1152360,7
+121:2,121,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1163783,1163812,1163783,1164734,4
+121:4,121,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1165016,1165045,1165016,1165722,15
+121:6,121,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-008.parquet,1166129,1166158,1166129,1166281,5
+121:9,121,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-008.parquet,1166889,1166918,1166889,1167800,2
+121:11,121,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-008.parquet,1168106,1168135,1168106,1168628,17
+121:13,121,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1169107,1169136,1169107,1169851,4
+121:15,121,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1170162,1170191,1170162,1170566,2
+121:17,121,Insert medium gear.,gear,1,data/chunk-000/file-008.parquet,1170821,1170850,1170821,1171313,6
+121:19,121,Insert small gear.,gear,0,data/chunk-000/file-008.parquet,1171594,1171623,1171594,1172023,10
+121:20,121,Insert small gear.,gear,1,data/chunk-000/file-008.parquet,1172024,1172053,1172024,1172743,5
+121:22,121,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1173061,1173090,1173061,1173470,19
+121:24,121,Insert square peg 4.,square peg,0,data/chunk-000/file-008.parquet,1173760,1173789,1173760,1174277,17
+121:25,121,Insert square peg 4.,square peg,1,data/chunk-000/file-008.parquet,1174278,1174307,1174278,1174543,14
+121:27,121,Insert square peg 2.,square peg,1,data/chunk-000/file-008.parquet,1174789,1174818,1174789,1175392,8
+121:29,121,Insert square peg 1.,square peg,1,data/chunk-000/file-008.parquet,1175760,1175789,1175760,1176494,5
+121:31,121,Insert round peg 1.,round peg,1,data/chunk-000/file-008.parquet,1176784,1176813,1176784,1177311,6
+121:33,121,Insert round peg 2.,round peg,0,data/chunk-000/file-008.parquet,1177578,1177607,1177578,1178032,17
+121:34,121,Insert round peg 2.,round peg,1,data/chunk-000/file-008.parquet,1178033,1178062,1178033,1178220,2
+121:36,121,Insert round peg 3.,round peg,1,data/chunk-000/file-008.parquet,1178516,1178545,1178516,1178742,4
+121:38,121,Insert round peg 4.,round peg,1,data/chunk-000/file-008.parquet,1178938,1178967,1178938,1179326,14
+121:40,121,Insert square peg 3.,square peg,1,data/chunk-000/file-008.parquet,1179650,1179679,1179650,1180149,5
+122:2,122,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-008.parquet,1180620,1180649,1180620,1181010,5
+122:4,122,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1181232,1181261,1181232,1182076,7
+122:6,122,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-008.parquet,1182445,1182474,1182445,1182987,3
+122:8,122,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1183271,1183300,1183271,1183900,1
+122:10,122,Insert square peg 4.,square peg,1,data/chunk-000/file-008.parquet,1184190,1184219,1184190,1184899,19
+122:12,122,Insert square peg 3.,square peg,1,data/chunk-000/file-008.parquet,1185392,1185421,1185392,1186271,8
+122:14,122,Insert square peg 2.,square peg,1,data/chunk-000/file-008.parquet,1186629,1186658,1186629,1187142,7
+122:16,122,Insert square peg 1.,square peg,0,data/chunk-000/file-008.parquet,1187426,1187455,1187426,1187929,14
+122:17,122,Insert square peg 1.,square peg,1,data/chunk-000/file-008.parquet,1187930,1187959,1187930,1188212,3
+122:19,122,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1188542,1188571,1188542,1189197,4
+122:21,122,Insert medium gear.,gear,1,data/chunk-000/file-008.parquet,1189421,1189450,1189421,1190368,11
+122:23,122,Insert small gear.,gear,1,data/chunk-000/file-008.parquet,1190583,1190612,1190583,1191666,7
+122:25,122,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1191867,1191896,1191867,1192628,15
+122:27,122,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1192900,1192929,1192900,1193662,11
+122:29,122,Insert round peg 4.,round peg,1,data/chunk-000/file-008.parquet,1193954,1193983,1193954,1194249,15
+122:31,122,Insert round peg 3.,round peg,1,data/chunk-000/file-008.parquet,1194535,1194564,1194535,1195084,2
+122:33,122,Insert round peg 2.,round peg,1,data/chunk-000/file-008.parquet,1195366,1195395,1195366,1195696,5
+122:35,122,Insert round peg 1.,round peg,1,data/chunk-000/file-008.parquet,1195891,1195920,1195891,1196213,12
+126:14,126,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1216830,1216859,1216830,1217202,8
+127:2,127,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1222394,1222423,1222394,1222928,4
+127:4,127,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1223174,1223203,1223174,1223895,10
+127:6,127,Insert medium gear.,gear,1,data/chunk-000/file-008.parquet,1224097,1224126,1224097,1224322,9
+127:8,127,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-008.parquet,1224500,1224529,1224500,1225227,3
+127:11,127,Insert square peg 4.,square peg,1,data/chunk-000/file-008.parquet,1225563,1225592,1225563,1225856,3
+127:13,127,Insert square peg 3.,square peg,1,data/chunk-000/file-008.parquet,1226072,1226101,1226072,1226241,10
+127:15,127,Insert round peg 2.,round peg,1,data/chunk-000/file-008.parquet,1226458,1226487,1226458,1226759,12
+127:17,127,Insert round peg 1.,round peg,1,data/chunk-000/file-008.parquet,1226912,1226941,1226912,1227139,9
+127:19,127,Insert square peg 2.,square peg,1,data/chunk-000/file-008.parquet,1227371,1227400,1227371,1227598,7
+127:21,127,Insert square peg 1.,square peg,0,data/chunk-000/file-008.parquet,1227816,1227845,1227816,1228273,5
+127:22,127,Insert square peg 1.,square peg,1,data/chunk-000/file-008.parquet,1228274,1228303,1228274,1228416,16
+127:24,127,Insert round peg 3.,round peg,1,data/chunk-000/file-008.parquet,1228643,1228672,1228643,1228885,7
+127:26,127,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1229102,1229131,1229102,1229758,4
+127:29,127,Insert small gear.,gear,1,data/chunk-000/file-008.parquet,1230244,1230273,1230244,1230709,20
+127:31,127,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-008.parquet,1230899,1230928,1230899,1231277,7
+127:33,127,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1231535,1231564,1231535,1232124,12
+127:36,127,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1232540,1232569,1232540,1233577,15
+127:38,127,Insert round peg 4.,round peg,1,data/chunk-000/file-008.parquet,1233802,1233831,1233802,1234038,12
+129:2,129,Insert BNC.,Insert BNC.,0,data/chunk-000/file-008.parquet,1240853,1240882,1240853,1241115,3
+129:3,129,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1241116,1241145,1241116,1241532,1
+129:5,129,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1241726,1241755,1241726,1242757,1
+129:7,129,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1242995,1243024,1242995,1243361,5
+129:9,129,Insert waterproof.,Insert waterproof.,0,data/chunk-000/file-008.parquet,1243566,1243595,1243566,1243757,12
+129:14,129,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1244430,1244459,1244430,1244999,14
+129:16,129,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1245201,1245230,1245201,1245464,6
+129:18,129,Insert medium gear.,gear,0,data/chunk-000/file-008.parquet,1245630,1245659,1245630,1245940,5
+131:2,131,Insert round peg 4.,round peg,1,data/chunk-000/file-008.parquet,1253289,1253318,1253289,1253680,1
+131:4,131,Insert square peg 4.,square peg,1,data/chunk-000/file-008.parquet,1253895,1253924,1253895,1254199,11
+131:7,131,Insert square peg 2.,square peg,1,data/chunk-000/file-008.parquet,1254647,1254676,1254647,1255055,4
+131:9,131,Insert round peg 2.,round peg,0,data/chunk-000/file-008.parquet,1255298,1255327,1255298,1255695,13
+131:10,131,Insert round peg 2.,round peg,1,data/chunk-000/file-008.parquet,1255696,1255725,1255696,1255800,5
+131:12,131,Insert round peg 3.,round peg,1,data/chunk-000/file-008.parquet,1256014,1256043,1256014,1256307,7
+131:14,131,Insert square peg 3.,square peg,0,data/chunk-000/file-008.parquet,1256563,1256592,1256563,1257260,12
+131:15,131,Insert square peg 3.,square peg,1,data/chunk-000/file-008.parquet,1257261,1257290,1257261,1257433,10
+131:17,131,Insert round peg 1.,round peg,1,data/chunk-000/file-008.parquet,1257682,1257711,1257682,1258129,6
+131:19,131,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1258378,1258407,1258378,1258758,3
+131:21,131,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-008.parquet,1258956,1258985,1258956,1259349,13
+131:23,131,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1259640,1259669,1259640,1260334,9
+131:25,131,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1260581,1260610,1260581,1261010,13
+131:27,131,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1261255,1261284,1261255,1261920,17
+131:29,131,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-008.parquet,1262154,1262183,1262154,1262780,9
+131:31,131,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1263056,1263085,1263056,1263506,13
+131:33,131,Insert medium gear.,gear,1,data/chunk-000/file-008.parquet,1263774,1263803,1263774,1264891,14
+131:35,131,Insert small gear.,gear,1,data/chunk-000/file-008.parquet,1265194,1265223,1265194,1266149,7
+132:2,132,Insert BNC.,Insert BNC.,1,data/chunk-000/file-008.parquet,1266516,1266545,1266516,1267322,13
+132:6,132,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-008.parquet,1268015,1268044,1268015,1269034,10
+132:8,132,Insert USB.,Insert USB.,1,data/chunk-000/file-008.parquet,1269270,1269299,1269270,1269859,14
+132:10,132,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1270100,1270129,1270100,1271118,14
+132:12,132,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-008.parquet,1271450,1271479,1271450,1272131,11
+132:13,132,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-008.parquet,1272132,1272161,1272132,1272639,3
+132:16,132,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-008.parquet,1273115,1273144,1273115,1273642,13
+132:17,132,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-008.parquet,1273643,1273672,1273643,1274107,1
+132:20,132,Insert large gear.,gear,1,data/chunk-000/file-008.parquet,1274655,1274684,1274655,1275315,12
+132:22,132,Insert medium gear.,gear,1,data/chunk-000/file-008.parquet,1275583,1275612,1275583,1276143,3
+132:24,132,Insert square peg 4.,square peg,0,data/chunk-000/file-008.parquet,1276454,1276483,1276454,1276742,12
+132:25,132,Insert square peg 4.,square peg,1,data/chunk-000/file-008.parquet,1276743,1276772,1276743,1276888,12
+132:27,132,Insert square peg 3.,square peg,1,data/chunk-000/file-008.parquet,1277122,1277151,1277122,1277618,1
+132:29,132,Insert square peg 2.,square peg,1,data/chunk-000/file-008.parquet,1277871,1277900,1277871,1278389,19
+132:31,132,Insert square peg 1.,square peg,1,data/chunk-000/file-008.parquet,1278636,1278665,1278636,1279793,11
+132:33,132,Insert round peg 4.,round peg,1,data/chunk-000/file-008.parquet,1280023,1280052,1280023,1280429,3
+132:35,132,Insert round peg 2.,round peg,1,data/chunk-000/file-008.parquet,1280720,1280749,1280720,1281029,15
+132:37,132,Insert round peg 3.,round peg,1,data/chunk-000/file-008.parquet,1281305,1281334,1281305,1281688,9
+132:39,132,Insert round peg 1.,round peg,1,data/chunk-000/file-008.parquet,1281965,1281994,1281965,1282330,13
+133:2,133,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-008.parquet,1282706,1282735,1282706,1283468,3
+134:2,134,Insert USB.,Insert USB.,1,data/chunk-000/file-009.parquet,1290096,1290125,1290096,1291166,2
+134:5,134,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-009.parquet,1291932,1291961,1291932,1293155,16
+134:6,134,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-009.parquet,1293156,1293185,1293156,1293746,7
+134:8,134,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-009.parquet,1294108,1294137,1294108,1294920,2
+134:11,134,Insert BNC.,Insert BNC.,1,data/chunk-000/file-009.parquet,1295621,1295650,1295621,1296992,18
+134:13,134,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1297344,1297373,1297344,1297848,7
+134:15,134,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1298157,1298186,1298157,1298608,3
+134:17,134,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1298874,1298903,1298874,1299316,3
+134:19,134,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1299590,1299619,1299590,1300145,11
+134:21,134,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1300446,1300475,1300446,1300721,2
+134:23,134,Insert square peg 3.,square peg,0,data/chunk-000/file-009.parquet,1301058,1301087,1301058,1302018,12
+134:24,134,Insert square peg 3.,square peg,1,data/chunk-000/file-009.parquet,1302019,1302048,1302019,1302271,9
+134:26,134,Insert square peg 2.,square peg,0,data/chunk-000/file-009.parquet,1302689,1302718,1302689,1303195,4
+134:29,134,Insert square peg 2.,square peg,1,data/chunk-000/file-009.parquet,1303785,1303814,1303785,1304124,10
+134:31,134,Insert square peg 4.,square peg,1,data/chunk-000/file-009.parquet,1304368,1304397,1304368,1304723,3
+134:33,134,Insert square peg 1.,square peg,0,data/chunk-000/file-009.parquet,1304993,1305022,1304993,1305426,14
+134:35,134,Insert round peg 2.,round peg,0,data/chunk-000/file-009.parquet,1305714,1305743,1305714,1306059,11
+134:36,134,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1306060,1306089,1306060,1306189,7
+134:38,134,Insert round peg 1.,round peg,1,data/chunk-000/file-009.parquet,1306458,1306487,1306458,1306970,14
+134:40,134,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1307190,1307219,1307190,1307916,3
+134:42,134,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-009.parquet,1308242,1308271,1308242,1308962,14
+134:43,134,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1308963,1308992,1308963,1309435,16
+135:3,135,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1310191,1310220,1310191,1310584,9
+135:5,135,Insert round peg 3.,round peg,0,data/chunk-000/file-009.parquet,1310834,1310863,1310834,1311209,1
+135:6,135,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1311210,1311239,1311210,1311480,5
+135:8,135,Insert round peg 2.,round peg,0,data/chunk-000/file-009.parquet,1311682,1311711,1311682,1311795,1
+135:10,135,Insert round peg 1.,round peg,1,data/chunk-000/file-009.parquet,1312166,1312195,1312166,1312535,10
+135:12,135,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1312759,1312788,1312759,1313102,15
+138:4,138,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-009.parquet,1335741,1335770,1335741,1336638,5
+138:6,138,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-009.parquet,1336856,1336885,1336856,1337165,15
+138:8,138,Insert USB.,Insert USB.,0,data/chunk-000/file-009.parquet,1337402,1337431,1337402,1337633,8
+138:11,138,Insert USB.,Insert USB.,1,data/chunk-000/file-009.parquet,1338113,1338142,1338113,1338617,14
+138:13,138,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1338831,1338860,1338831,1339291,7
+138:15,138,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1339513,1339542,1339513,1339996,5
+138:17,138,Insert BNC.,Insert BNC.,0,data/chunk-000/file-009.parquet,1340284,1340313,1340284,1341158,10
+140:2,140,Insert square peg 4.,square peg,1,data/chunk-000/file-009.parquet,1343954,1343983,1343954,1344408,4
+140:4,140,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1344694,1344723,1344694,1345036,15
+140:6,140,Insert round peg 1.,round peg,0,data/chunk-000/file-009.parquet,1345252,1345281,1345252,1345622,8
+140:9,140,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-009.parquet,1346045,1346074,1346045,1346424,2
+140:11,140,Insert BNC.,Insert BNC.,0,data/chunk-000/file-009.parquet,1346650,1346679,1346650,1347252,16
+140:12,140,Insert BNC.,Insert BNC.,1,data/chunk-000/file-009.parquet,1347253,1347282,1347253,1347870,7
+140:14,140,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1348109,1348138,1348109,1348538,6
+140:16,140,Insert square peg 2.,square peg,1,data/chunk-000/file-009.parquet,1348750,1348779,1348750,1349031,14
+140:18,140,Insert USB.,Insert USB.,1,data/chunk-000/file-009.parquet,1349313,1349342,1349313,1349861,11
+140:20,140,Insert square peg 3.,square peg,1,data/chunk-000/file-009.parquet,1350116,1350145,1350116,1350480,7
+140:22,140,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-009.parquet,1350753,1350782,1350753,1352162,15
+140:24,140,Insert square peg 1.,square peg,1,data/chunk-000/file-009.parquet,1352390,1352419,1352390,1352965,12
+140:26,140,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1353226,1353255,1353226,1353436,11
+140:28,140,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1353615,1353644,1353615,1353874,9
+140:30,140,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1354071,1354100,1354071,1354532,10
+140:32,140,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1354729,1354758,1354729,1355212,1
+140:34,140,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1355434,1355463,1355434,1356379,7
+140:38,140,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1357028,1357057,1357028,1357421,17
+142:2,142,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1363149,1363178,1363149,1363575,3
+142:4,142,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-009.parquet,1363803,1363832,1363803,1364240,14
+142:5,142,Insert bolt 4.,Insert bolt 4.,0,data/chunk-000/file-009.parquet,1364241,1364270,1364241,1364909,1
+142:7,142,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1365092,1365121,1365092,1365715,1
+142:9,142,Insert medium gear.,gear,0,data/chunk-000/file-009.parquet,1365920,1365949,1365920,1366212,13
+142:10,142,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1366213,1366242,1366213,1366615,1
+142:12,142,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1366956,1366985,1366956,1367701,10
+142:15,142,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1368068,1368097,1368068,1368856,9
+142:17,142,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1369078,1369107,1369078,1369475,7
+142:19,142,Insert square peg 1.,square peg,1,data/chunk-000/file-009.parquet,1369737,1369766,1369737,1370370,6
+142:21,142,Insert round peg 3.,round peg,0,data/chunk-000/file-009.parquet,1370617,1370646,1370617,1371063,4
+142:22,142,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1371064,1371093,1371064,1371308,1
+142:24,142,Insert square peg 3.,square peg,1,data/chunk-000/file-009.parquet,1371618,1371647,1371618,1372639,11
+144:2,144,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-009.parquet,1380560,1380589,1380560,1381232,13
+144:4,144,Insert BNC.,Insert BNC.,0,data/chunk-000/file-009.parquet,1381518,1381547,1381518,1382375,14
+144:5,144,Insert BNC.,Insert BNC.,1,data/chunk-000/file-009.parquet,1382376,1382405,1382376,1382682,3
+144:7,144,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-009.parquet,1382977,1383006,1382977,1383392,9
+144:9,144,Insert square peg 4.,square peg,1,data/chunk-000/file-009.parquet,1383646,1383675,1383646,1383991,6
+144:11,144,Insert square peg 3.,square peg,0,data/chunk-000/file-009.parquet,1384238,1384267,1384238,1384868,19
+144:15,144,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1385367,1385396,1385367,1385612,15
+144:17,144,Insert round peg 3.,round peg,0,data/chunk-000/file-009.parquet,1385812,1385841,1385812,1386047,15
+144:18,144,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1386048,1386077,1386048,1386137,3
+144:20,144,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1386391,1386420,1386391,1386668,15
+144:22,144,Insert USB.,Insert USB.,0,data/chunk-000/file-009.parquet,1386954,1386983,1386954,1387478,5
+144:27,144,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1388526,1388555,1388526,1389076,3
+144:29,144,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1389365,1389394,1389365,1389647,8
+144:31,144,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1389854,1389883,1389854,1390221,3
+144:33,144,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1390377,1390406,1390377,1390815,5
+144:35,144,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1391042,1391071,1391042,1391609,10
+144:37,144,Insert square peg 2.,square peg,1,data/chunk-000/file-009.parquet,1391783,1391812,1391783,1392078,11
+144:39,144,Insert square peg 1.,square peg,1,data/chunk-000/file-009.parquet,1392331,1392360,1392331,1392664,8
+144:41,144,Insert round peg 1.,round peg,1,data/chunk-000/file-009.parquet,1392881,1392910,1392881,1393279,9
+146:2,146,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1401373,1401402,1401373,1401718,6
+146:4,146,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1401937,1401966,1401937,1402368,12
+146:6,146,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1402559,1402588,1402559,1403014,10
+146:8,146,Insert Ethernet.,Insert Ethernet.,1,data/chunk-000/file-009.parquet,1403289,1403318,1403289,1403687,16
+146:10,146,Insert USB.,Insert USB.,0,data/chunk-000/file-009.parquet,1403966,1403995,1403966,1404739,8
+146:15,146,Insert USB.,Insert USB.,1,data/chunk-000/file-009.parquet,1405567,1405596,1405567,1406267,12
+146:17,146,Insert waterproof.,Insert waterproof.,1,data/chunk-000/file-009.parquet,1406505,1406534,1406505,1407159,12
+146:19,146,Insert BNC.,Insert BNC.,1,data/chunk-000/file-009.parquet,1407414,1407443,1407414,1408296,11
+146:21,146,Insert square peg 4.,square peg,0,data/chunk-000/file-009.parquet,1408540,1408569,1408540,1408982,6
+146:25,146,Insert square peg 2.,square peg,1,data/chunk-000/file-009.parquet,1409532,1409561,1409532,1409933,1
+146:27,146,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1410172,1410201,1410172,1410442,17
+146:29,146,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1410700,1410729,1410700,1411023,2
+146:32,146,Insert round peg 1.,round peg,1,data/chunk-000/file-009.parquet,1411367,1411396,1411367,1411833,11
+146:34,146,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1412103,1412132,1412103,1412468,11
+146:37,146,Insert square peg 1.,square peg,1,data/chunk-000/file-009.parquet,1412995,1413024,1412995,1413883,1
+146:41,146,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1414549,1414578,1414549,1415096,4
+146:43,146,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1415356,1415385,1415356,1415788,16
+146:45,146,Insert square peg 3.,square peg,1,data/chunk-000/file-009.parquet,1416064,1416093,1416064,1416644,11
+147:2,147,Insert large gear.,gear,1,data/chunk-000/file-009.parquet,1416993,1417022,1416993,1417284,14
+147:4,147,Insert medium gear.,gear,1,data/chunk-000/file-009.parquet,1417453,1417482,1417453,1417666,5
+147:6,147,Insert small gear.,gear,1,data/chunk-000/file-009.parquet,1417851,1417880,1417851,1418341,11
+147:8,147,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-009.parquet,1418608,1418637,1418608,1418863,11
+147:11,147,Insert bolt 4.,Insert bolt 4.,1,data/chunk-000/file-009.parquet,1419279,1419308,1419279,1419710,16
+147:14,147,Insert BNC.,Insert BNC.,1,data/chunk-000/file-009.parquet,1420101,1420130,1420101,1420825,2
+147:16,147,Insert USB.,Insert USB.,1,data/chunk-000/file-009.parquet,1421062,1421091,1421062,1421486,1
+147:20,147,Insert D-SUB.,Insert D-SUB.,1,data/chunk-000/file-009.parquet,1422080,1422109,1422080,1422977,9
+147:23,147,Insert square peg 4.,square peg,1,data/chunk-000/file-009.parquet,1423385,1423414,1423385,1423694,11
+147:25,147,Insert square peg 2.,square peg,1,data/chunk-000/file-009.parquet,1424015,1424044,1424015,1424427,13
+147:27,147,Insert square peg 1.,square peg,0,data/chunk-000/file-009.parquet,1424684,1424713,1424684,1425336,9
+147:28,147,Insert square peg 1.,square peg,1,data/chunk-000/file-009.parquet,1425337,1425366,1425337,1425445,7
+147:30,147,Insert square peg 3.,square peg,0,data/chunk-000/file-009.parquet,1425744,1425773,1425744,1426140,13
+147:34,147,Insert round peg 3.,round peg,0,data/chunk-000/file-009.parquet,1426644,1426673,1426644,1427051,7
+147:35,147,Insert round peg 3.,round peg,1,data/chunk-000/file-009.parquet,1427052,1427081,1427052,1427193,9
+147:37,147,Insert round peg 2.,round peg,1,data/chunk-000/file-009.parquet,1427457,1427486,1427457,1427798,15
+147:39,147,Insert round peg 1.,round peg,1,data/chunk-000/file-009.parquet,1428045,1428074,1428045,1428359,15
+147:41,147,Insert round peg 4.,round peg,1,data/chunk-000/file-009.parquet,1428626,1428655,1428626,1428933,12
+147:43,147,Insert Ethernet.,Insert Ethernet.,0,data/chunk-000/file-009.parquet,1429168,1429197,1429168,1429360,8

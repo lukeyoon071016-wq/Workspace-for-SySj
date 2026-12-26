@@ -1,0 +1,136 @@
+{
+  "attribution": "Sliwowski et al., REASSEMBLE, DOI 10.48436/0ewrv-8cb44; robot-lev/reassemble derivative revision 37d242d3532fb17b6f749a26dad6d7aaacf810cd. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Brown selected prefix & derived state-transition candidate.",
+  "schema": "brown-project.contact-experience.v0.3",
+  "source": {
+    "id": "1:2",
+    "recording": 1,
+    "recording_name": "2025-01-09-15-27-49",
+    "task": "Insert round peg 2.",
+    "family": "round peg",
+    "label": 1,
+    "source_path": "data/chunk-000/file-000.parquet",
+    "source_sha256": "310dddd1802a032374ae16e6f7adbaefc7b7f82d05212a475e2fba6b20b3fceb",
+    "source_global_rows": [
+      12141,
+      12170
+    ],
+    "source_segment_rows": [
+      12141,
+      12516
+    ],
+    "recorded_time_s": 0.9666671752929688,
+    "candidate_count": 2
+  },
+  "channels": {
+    "observation.state.ee_pose": {
+      "role": "observed_pose",
+      "unit": "source_native_unknown",
+      "width": 7,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.force": {
+      "role": "measured_resampled",
+      "unit": "source_native_unknown",
+      "width": 3,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.torque": {
+      "role": "measured_resampled",
+      "unit": "source_native_unknown",
+      "width": 3,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.force.base": {
+      "role": "compensated_resampled",
+      "unit": "source_native_unknown",
+      "width": 3,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.torque.base": {
+      "role": "compensated_resampled",
+      "unit": "source_native_unknown",
+      "width": 3,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.state.joint_position": {
+      "role": "observed",
+      "unit": "source_native_unknown",
+      "width": 7,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.state.gripper_position": {
+      "role": "observed",
+      "unit": "source_native_unknown",
+      "width": 2,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "observation.state": {
+      "role": "source_native",
+      "unit": "source_native_unknown",
+      "width": 36,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    },
+    "action": {
+      "role": "source_derived_next_target",
+      "unit": "source_native_unknown",
+      "width": 9,
+      "frame": "source_native_unregistered",
+      "resampled": true
+    }
+  },
+  "candidate": {
+    "start_sample": 0,
+    "end_sample": 15,
+    "state": 1,
+    "duration_s": 0.5,
+    "status": "sensor_change_candidate",
+    "contact_truth": "unknown",
+    "object_effect": "unknown",
+    "pre_observation": {
+      "force_norm_native": 0.259887897163818,
+      "torque_norm_native": 0.10226932554600578,
+      "pose_xyz_native": [
+        0.4143788516521454,
+        0.09712608903646469,
+        0.08625196665525436
+      ]
+    },
+    "post_observation": {
+      "force_norm_native": 0.28229705197389254,
+      "torque_norm_native": 0.10594767257971098,
+      "pose_xyz_native": [
+        0.4144419729709625,
+        0.09652324765920639,
+        0.09393071383237839
+      ]
+    },
+    "delta": {
+      "net_displacement_native": 0.007702633331349355,
+      "path_length_native": 0.007893864228862273,
+      "orientation_change_rad": 0.009341681816747055,
+      "force_norm_change_native": 0.02240915481007455,
+      "torque_norm_change_native": 0.0036783470337052038
+    },
+    "validity": {
+      "source_frame": "native_unregistered",
+      "linear_and_wrench_units": "source_native_unknown",
+      "contact_state": "unknown",
+      "executable": false
+    },
+    "source_global_rows": [
+      12141,
+      12156
+    ]
+  },
+  "object_pose": "unknown",
+  "contact_truth": "unknown",
+  "skill_transfer": "unverified"
+}
