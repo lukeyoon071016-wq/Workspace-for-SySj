@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-26",
+  "files_selected": 130,
+  "files_acquired": 130,
+  "bytes_acquired": 42812362,
+  "episodes": 178,
+  "frames": 130839,
+  "failures": [],
+  "platforms": {
+    "omx": {
+      "episodes": 63,
+      "frames": 52397,
+      "duration_s": 894.898414,
+      "candidates": {
+        "motion": 4068,
+        "dwell": 4025
+      },
+      "valid_by_role": {
+        "measured": 1311551,
+        "command": 314382,
+        "derived": 52397,
+        "source_native": 261985,
+        "reserved": 0,
+        "annotation": 37220,
+        "unavailable": 0
+      },
+      "missing_by_role": {
+        "measured": 0,
+        "command": 0,
+        "derived": 0,
+        "source_native": 0,
+        "reserved": 157191,
+        "annotation": 111955,
+        "unavailable": 6390
+      }
+    },
+    "so101": {
+      "episodes": 60,
+      "frames": 38776,
+      "duration_s": 621.862584,
+      "candidates": {
+        "dwell": 1100,
+        "motion": 1041
+      },
+      "valid_by_role": {
+        "measured": 930624,
+        "command": 232656,
+        "source_native": 465312,
+        "annotation": 29357
+      },
+      "missing_by_role": {
+        "measured": 0,
+        "command": 0,
+        "source_native": 0,
+        "annotation": 86971
+      }
+    },
+    "franka": {
+      "episodes": 5,
+      "frames": 4666,
+      "duration_s": 74.486737,
+      "candidates": {
+        "dwell": 629,
+        "motion": 624
+      },
+      "valid_by_role": {
+        "measured": 167976,
+        "command": 97986,
+        "estimated": 46660,
+        "annotation": 9332
+      },
+      "missing_by_role": {
+        "measured": 0,
+        "command": 0,
+        "estimated": 0,
+        "annotation": 9332
+      }
+    },
+    "aloha": {
+      "episodes": 50,
+      "frames": 35000,
+      "duration_s": 698.999977,
+      "candidates": {},
+      "valid_by_role": {
+        "source_native": 560000,
+        "command": 490000,
+        "annotation": 70000
+      },
+      "missing_by_role": {
+        "source_native": 0,
+        "command": 0,
+        "annotation": 0
+      }
+    }
+  },
+  "force_channels": {
+    "tool_force": {
+      "episodes": 1,
+      "valid": 1626,
+      "masked": 0
+    },
+    "unavailable_force": {
+      "episodes": 2,
+      "valid": 0,
+      "masked": 6390
+    },
+    "payload_weight_label": {
+      "episodes": 125,
+      "valid": 71243,
+      "masked": 208258
+    },
+    "reserved_gripper_force": {
+      "episodes": 63,
+      "valid": 0,
+      "masked": 157191
+    }
+  },
+  "H1": "PASS_CORE_CONTRACT",
+  "tests": {
+    "python_pass": 17,
+    "node_pass": 12,
+    "ui": "NOT_RUN_BROWSER_EXECUTABLE_MISSING"
+  },
+  "H2": {
+    "status": "NOT_SUPPORTED",
+    "full_predeclared_corpus": true,
+    "episode_count": 120,
+    "groups": [
+      {
+        "robot": "omx",
+        "task": "lift_hold",
+        "mass": 200,
+        "n": 10
+      },
+      {
+        "robot": "omx",
+        "task": "lift_hold",
+        "mass": 300,
+        "n": 10
+      },
+      {
+        "robot": "omx",
+        "task": "lift_hold",
+        "mass": 400,
+        "n": 10
+      },
+      {
+        "robot": "omx",
+        "task": "pick_place",
+        "mass": 200,
+        "n": 10
+      },
+      {
+        "robot": "omx",
+        "task": "pick_place",
+        "mass": 300,
+        "n": 10
+      },
+      {
+        "robot": "omx",
+        "task": "pick_place",
+        "mass": 400,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "lift_hold",
+        "mass": 200,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "lift_hold",
+        "mass": 300,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "lift_hold",
+        "mass": 400,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "pick_place",
+        "mass": 200,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "pick_place",
+        "mass": 300,
+        "n": 10
+      },
+      {
+        "robot": "so101",
+        "task": "pick_place",
+        "mass": 400,
+        "n": 10
+      }
+    ],
+    "by_k": {
+      "1": {
+        "A": 0.7499999999999999,
+        "B": 0.9566666666666668,
+        "C": 0.9516666666666665,
+        "D": 0.6816666666666665
+      },
+      "2": {
+        "A": 0.945,
+        "B": 0.9716666666666668,
+        "C": 0.975,
+        "D": 0.9516666666666664
+      },
+      "4": {
+        "A": 0.9783333333333333,
+        "B": 0.9700000000000001,
+        "C": 0.9749999999999999,
+        "D": 0.9833333333333332
+      },
+      "8": {
+        "A": 0.9949999999999999,
+        "B": 0.9766666666666668,
+        "C": 0.9783333333333334,
+        "D": 0.9966666666666666
+      }
+    },
+    "by_direction": {
+      "omx": {
+        "1": {
+          "A": 0.8466666666666666,
+          "B": 0.9866666666666666,
+          "C": 0.9633333333333332,
+          "D": 0.7333333333333332
+        },
+        "2": {
+          "A": 0.9399999999999997,
+          "B": 1.0,
+          "C": 1.0,
+          "D": 0.9366666666666663
+        },
+        "4": {
+          "A": 0.9899999999999999,
+          "B": 0.9966666666666666,
+          "C": 0.9933333333333334,
+          "D": 0.9866666666666666
+        },
+        "8": {
+          "A": 1.0,
+          "B": 1.0,
+          "C": 1.0,
+          "D": 0.9966666666666666
+        }
+      },
+      "so101": {
+        "1": {
+          "A": 0.6533333333333334,
+          "B": 0.9266666666666669,
+          "C": 0.9400000000000001,
+          "D": 0.63
+        },
+        "2": {
+          "A": 0.9499999999999997,
+          "B": 0.9433333333333335,
+          "C": 0.9500000000000001,
+          "D": 0.9666666666666666
+        },
+        "4": {
+          "A": 0.9666666666666666,
+          "B": 0.9433333333333335,
+          "C": 0.9566666666666668,
+          "D": 0.98
+        },
+        "8": {
+          "A": 0.9899999999999999,
+          "B": 0.9533333333333333,
+          "C": 0.9566666666666667,
+          "D": 0.9966666666666666
+        }
+      }
+    },
+    "primary": {
+      "A": 0.945,
+      "B": 0.9716666666666668,
+      "C": 0.975,
+      "D": 0.9516666666666664
+    },
+    "skipped": [],
+    "limitation": "Recognition of two recorded tasks; no control, object-state or new skill proof. Repeated seeds share test episodes."
+  },
+  "evaluations": 480
+}
