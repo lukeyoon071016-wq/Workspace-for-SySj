@@ -1,11 +1,11 @@
-/* Physical Bridge v0.1 — local, deterministic, read-only data conversion.
+/* Brown Project v0.1 — local, deterministic, read-only data conversion.
  * Illustrative schemas, NOT vendor integrations. Positions are translation-only.
  * No control connection, inference of unobserved quantities, or executable actions.
  */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
-  else root.PhysicalBridge = api;
+  else root.BrownProject = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const VERSION = "0.1.0";

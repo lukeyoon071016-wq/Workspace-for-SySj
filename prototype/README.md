@@ -1,6 +1,6 @@
-# Physical Bridge v0.1 — Experience Translator
+# Brown Project v0.1 — Experience Translator
 
-목적: 제조사별 로그를 공통 물리 경험 형식으로 변환하고, 관측된 상태 변화에서 재사용 가능한 행동 단위 후보를 찾을 수 있다는 기술 가설의 최소 구현. 기존 `../PHYSICAL_BRIDGE_CORE.txt`의 Translator + 제한된 Abstraction에 집중한다.
+목적: 제조사별 로그를 공통 물리 경험 형식으로 변환하고, 관측된 상태 변화에서 재사용 가능한 행동 단위 후보를 찾을 수 있다는 기술 가설의 최소 구현. 기존 `../BROWN_PROJECT_CORE.txt`의 Translator + 제한된 Abstraction에 집중한다.
 
 ## 실행
 
@@ -11,6 +11,8 @@
 - Node 활용: `const b = require('./prototype/bridge.js'); const data=b.convert(b.example('csv'),'csv',{synthetic:true});`
 
 ## 데이터 계약
+
+공개 프로젝트명은 Brown Project. 기존 v0.1 데이터의 호환성을 위해 JSON 스키마 ID `physical-bridge.experience.v0.1`, `physical-bridge.candidates.v0.1`는 변경하지 않는다.
 
 한 파일 = 같은 객체·같은 작업 세션·같은 기준 좌표계의 엄격히 증가하는 시계열. 두 어댑터는 가상 규격이지 ABB/KUKA/FANUC/UR 등 실제 제조사 어댑터가 아니다. 단위·축·offset은 예제의 명시적 규약이며 실제 센서의 물리적 의미와 보정은 별도 검증 필요.
 

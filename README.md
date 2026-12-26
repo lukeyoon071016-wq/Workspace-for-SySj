@@ -1,2 +1,10 @@
 good
 # Workspace-for-SySj
+
+## 브라운 프로젝트 (Brown Project)
+
+기존 산업 현장의 물리적 경험을 AI 학습용 데이터로 변환하는 프로젝트.
+
+- [핵심 미션](BROWN_PROJECT_CORE.txt)
+- [제품 정의 및 실증 명세](BROWN_PROJECT_PRODUCT_SPEC.md)
+- [v0.1 프로토타입 및 실행 방법](prototype/README.md)

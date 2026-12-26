@@ -2,13 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Physical Bridge · Experience Translator</title>
+<title>Brown Project · Experience Translator</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#e9edf1;background:#10151b;color-scheme:dark;--panel:#192129;--line:#34414b;--muted:#a2b0bb;--accent:#7ce4cf;--warn:#f0c26d}*{box-sizing:border-box}body{margin:0}main,header{max-width:1220px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;align-items:center;gap:12px}.mark{background:var(--accent);color:#143934;font:bold 20px ui-monospace;padding:8px 11px;border-radius:5px}h1,h2,h3,p{margin:0}h1{font-size:20px;letter-spacing:.02em}h2{font-size:17px}h3{font-size:15px}p{line-height:1.6}.muted,small{color:var(--muted)}small{font-size:12px}.intro{margin:8px 0 25px}.intro h2{font-size:28px;margin-bottom:6px}.intro p{font-size:14px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}.panel h2{margin-bottom:16px}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}select,button,textarea{font:inherit;border:1px solid var(--line);border-radius:6px;background:#10171e;color:inherit}button,select{padding:10px 12px;font-size:13px}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#112923;font-weight:700;border-color:var(--accent)}.primary:hover{background:#a3f3e5}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}textarea{display:block;width:100%;height:220px;margin:10px 0 14px;padding:12px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6;white-space:pre;overflow:auto}.file{margin:12px 0;max-width:100%;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:7px;padding:12px}.metric strong{font-size:27px;color:var(--accent);display:block;font-variant-numeric:tabular-nums}.metric small{line-height:1.25;display:block}.pill{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:5px 10px;display:inline-block}.panel .pill{margin:12px 0}.warn{color:var(--warn)}.status{margin:12px 0 0;font-size:13px;min-height:22px;overflow-wrap:anywhere}.wide{grid-column:1/-1}.table-scroll{overflow:auto;max-width:100%;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td{font-variant-numeric:tabular-nums}.candidate{border-left:3px solid var(--accent);padding:10px 12px;background:#131c23;border-radius:5px;margin:8px 0}.candidate h3{color:var(--accent);text-transform:uppercase;letter-spacing:.03em}.candidate p{font-size:12px;margin-top:4px;overflow-wrap:anywhere}details{margin-top:12px}summary{cursor:pointer;color:var(--muted);font-size:13px}pre{overflow:auto;background:#131c23;padding:12px;max-height:300px;font-size:12px}.notes{font-size:12px;line-height:1.7;color:var(--muted);padding-left:20px}.notes li{margin:6px 0}.end{margin-top:18px;font-size:12px}.sub{margin:10px 0;font-size:13px}.compare{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}.ok{color:var(--accent)}.bad{color:#ff9595}.schema{margin:10px 0;color:var(--muted);font-size:12px}input[type=file]::file-selector-button{background:#23303a;border:1px solid var(--line);color:inherit;padding:7px;border-radius:5px;margin-right:8px}@media(max-width:760px){header,main{padding:16px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}.intro h2{font-size:24px}.metric strong{font-size:22px}header small{display:none}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark" aria-hidden="true">PB</div><div><h1>Physical Bridge</h1><small>Experience Translator · v0.1</small></div></div><span class="pill">로컬 처리 · 읽기 전용</span></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">BP</div><div><h1>Brown Project</h1><small>Experience Translator · v0.1</small></div></div><span class="pill">로컬 처리 · 읽기 전용</span></header>
 <main>
 <section class="intro"><h2>산업 로그를 재사용 가능한 경험으로</h2><p class="muted">다른 형식과 단위로 기록된 물리적 관측을 표준화하고, 근거가 있는 상태 변화만 행동 후보로 추출합니다.</p></section>
 <div class="grid">
@@ -43,7 +43,7 @@
 <script src="bridge.js"></script>
 <script>
 "use strict";
-const b=PhysicalBridge,$=id=>document.getElementById(id);
+const b=BrownProject,$=id=>document.getElementById(id);
 let result=null,loadedName="synthetic-a.csv",synthetic=true,runVersion=0;
 const nameFor=f=>f==="csv"?"synthetic-a.csv":"synthetic-b.jsonl";
 const txt=(id,v)=>{$(id).textContent=v};
@@ -93,7 +93,7 @@ $("compare").addEventListener("click",()=>{
   txt("comparison",equal?"통과 · 8개 샘플의 공통 관측 및 3개 행동 후보 일치":"불일치 · 변환 규칙 확인 필요");
   $("comparison").className=equal?"status ok":"status bad";
 });
-$("export").addEventListener("click",()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="physical-bridge-experience.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$("export").addEventListener("click",()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="brown-project-experience.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 loadSample();run();
 </script>
 </body></html>
