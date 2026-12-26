@@ -12,3 +12,5 @@ good
 - [v0.2 실험 결과](real_data/RESULTS.md)
 - [v0.3 정밀 조립·접촉 상태 전이 실험](contact_v03/README.md)
 - [v0.3 실험 결과 및 한계](contact_v03/RESULTS.md)
+- [v0.4 관측 가능성·좌표계·원본 센서 검증](observability_v04/README.md)
+- [v0.4 실험 결과 및 기술적 한계](observability_v04/RESULTS.md)

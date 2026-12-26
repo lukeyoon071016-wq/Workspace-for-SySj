@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-26",
+  "H1": "PASS_SOURCE_JOIN_AND_GUARD",
+  "geometry": {
+    "coverage": {
+      "archive_sha256": "609c665fe707787e3dc34c3a5b2941178c028502107c03a520390560bb6cd1cb",
+      "archive_md5": "2f3f86b65dc6312b504072a2460314c2",
+      "zip_json_count": 153,
+      "valid_pose_count": 153,
+      "invalid": [],
+      "derivative_recordings": 149,
+      "matched_valid": 149,
+      "missing_or_invalid_recordings": [],
+      "unmatched_pose_names": [
+        "2025-01-10-16-13-38",
+        "2025-01-11-15-39-48",
+        "2025-01-13-18-12-39",
+        "2025-01-14-10-18-58"
+      ]
+    },
+    "facts": {
+      "static_board_snapshot_matches_recording": true,
+      "base_to_board_verified": false,
+      "tool_to_object_verified": false,
+      "target_pose_geometry_verified": false,
+      "wrench_unit_frame_origin_verified": false,
+      "clock_alignment_verified": false,
+      "independent_contact_effect_label": false,
+      "calibration_uncertainty_verified": false
+    },
+    "capability": {
+      "status": "BLOCKED",
+      "missing": [
+        "base_to_board_verified",
+        "tool_to_object_verified",
+        "target_pose_geometry_verified",
+        "wrench_unit_frame_origin_verified",
+        "clock_alignment_verified",
+        "independent_contact_effect_label",
+        "calibration_uncertainty_verified"
+      ],
+      "executable": false
+    },
+    "frame_queries": {
+      "2025-01-09-13-57-17": "UNKNOWN",
+      "2025-01-09-13-59-54": "UNKNOWN",
+      "2025-01-09-14-11-58": "UNKNOWN",
+      "2025-01-09-14-28-47": "UNKNOWN",
+      "2025-01-09-14-40-21": "UNKNOWN",
+      "2025-01-09-14-47-32": "UNKNOWN",
+      "2025-01-09-14-57-02": "UNKNOWN",
+      "2025-01-09-15-02-21": "UNKNOWN",
+      "2025-01-09-15-08-11": "UNKNOWN",
+      "2025-01-09-15-18-29": "UNKNOWN",
+      "2025-01-09-15-27-49": "UNKNOWN",
+      "2025-01-09-15-30-21": "UNKNOWN",
+      "2025-01-09-15-37-27": "UNKNOWN",
+      "2025-01-09-15-46-39": "UNKNOWN",
+      "2025-01-09-15-49-10": "UNKNOWN",
+      "2025-01-09-16-44-57": "UNKNOWN",
+      "2025-01-09-16-55-42": "UNKNOWN",
+      "2025-01-09-17-03-05": "UNKNOWN",
+      "2025-01-09-17-14-59": "UNKNOWN",
+      "2025-01-09-17-23-07": "UNKNOWN",
+      "2025-01-09-17-34-18": "UNKNOWN",
+      "2025-01-09-17-40-57": "UNKNOWN",
+      "2025-01-09-17-51-35": "UNKNOWN",
+      "2025-01-09-18-00-33": "UNKNOWN",
+      "2025-01-09-18-08-36": "UNKNOWN",
+      "2025-01-09-18-18-47": "UNKNOWN",
+      "2025-01-09-18-21-40": "UNKNOWN",
+      "2025-01-09-18-34-34": "UNKNOWN",
+      "2025-01-09-18-41-38": "UNKNOWN",
+      "2025-01-09-18-44-37": "UNKNOWN",
+      "2025-01-09-18-52-39": "UNKNOWN",
+      "2025-01-09-19-06-44": "UNKNOWN",
+      "2025-01-09-19-14-15": "UNKNOWN",
+      "2025-01-09-19-15-33": "UNKNOWN",
+      "2025-01-09-19-24-18": "UNKNOWN",
+      "2025-01-09-19-28-18": "UNKNOWN",
+      "2025-01-10-15-28-50": "UNKNOWN",
+      "2025-01-10-15-34-33": "UNKNOWN",
+      "2025-01-10-15-39-56": "UNKNOWN",
+      "2025-01-10-15-40-55": "UNKNOWN",
+      "2025-01-10-15-49-06": "UNKNOWN",
+      "2025-01-10-15-59-54": "UNKNOWN",
+      "2025-01-10-16-17-40": "UNKNOWN",
+      "2025-01-10-16-19-15": "UNKNOWN",
+      "2025-01-10-16-29-00": "UNKNOWN",
+      "2025-01-10-16-30-49": "UNKNOWN",
+      "2025-01-10-16-37-45": "UNKNOWN",
+      "2025-01-10-16-47-15": "UNKNOWN",
+      "2025-01-10-17-10-38": "UNKNOWN",
+      "2025-01-10-17-19-03": "UNKNOWN",
+      "2025-01-10-17-25-29": "UNKNOWN",
+      "2025-01-10-17-36-05": "UNKNOWN",
+      "2025-01-10-17-54-09": "UNKNOWN",
+      "2025-01-10-18-03-36": "UNKNOWN",
+      "2025-01-10-18-12-06": "UNKNOWN",
+      "2025-01-10-18-23-40": "UNKNOWN",
+      "2025-01-10-18-31-44": "UNKNOWN",
+      "2025-01-10-18-41-18": "UNKNOWN",
+      "2025-01-11-11-12-32": "UNKNOWN",
+      "2025-01-11-11-21-44": "UNKNOWN",
+      "2025-01-11-11-29-58": "UNKNOWN",
+      "2025-01-11-11-35-53": "UNKNOWN",
+      "2025-01-11-11-51-20": "UNKNOWN",
+      "2025-01-11-11-55-48": "UNKNOWN",
+      "2025-01-11-11-59-40": "UNKNOWN",
+      "2025-01-11-12-22-42": "UNKNOWN",
+      "2025-01-11-13-42-45": "UNKNOWN",
+      "2025-01-11-13-46-54": "UNKNOWN",
+      "2025-01-11-13-55-45": "UNKNOWN",
+      "2025-01-11-13-59-43": "UNKNOWN",
+      "2025-01-11-14-04-40": "UNKNOWN",
+      "2025-01-11-14-09-00": "UNKNOWN",
+      "2025-01-11-14-14-43": "UNKNOWN",
+      "2025-01-11-14-22-09": "UNKNOWN",
+      "2025-01-11-14-35-33": "UNKNOWN",
+      "2025-01-11-14-40-46": "UNKNOWN",
+      "2025-01-11-14-43-37": "UNKNOWN",
+      "2025-01-11-14-45-48": "UNKNOWN",
+      "2025-01-11-14-54-27": "UNKNOWN",
+      "2025-01-11-14-59-16": "UNKNOWN",
+      "2025-01-11-15-02-03": "UNKNOWN",
+      "2025-01-11-15-10-57": "UNKNOWN",
+      "2025-01-11-15-18-22": "UNKNOWN",
+      "2025-01-11-15-27-19": "UNKNOWN",
+      "2025-01-11-15-32-26": "UNKNOWN",
+      "2025-01-11-15-35-08": "UNKNOWN",
+      "2025-01-13-09-43-29": "UNKNOWN",
+      "2025-01-13-09-51-50": "UNKNOWN",
+      "2025-01-13-10-05-22": "UNKNOWN",
+      "2025-01-13-10-14-56": "UNKNOWN",
+      "2025-01-13-10-51-29": "UNKNOWN",
+      "2025-01-13-11-01-25": "UNKNOWN",
+      "2025-01-13-11-07-43": "UNKNOWN",
+      "2025-01-13-11-16-17": "UNKNOWN",
+      "2025-01-13-11-18-57": "UNKNOWN",
+      "2025-01-13-11-23-17": "UNKNOWN",
+      "2025-01-13-11-31-57": "UNKNOWN",
+      "2025-01-13-11-37-50": "UNKNOWN",
+      "2025-01-13-11-44-13": "UNKNOWN",
+      "2025-01-13-11-52-19": "UNKNOWN",
+      "2025-01-13-14-57-37": "UNKNOWN",
+      "2025-01-13-15-06-09": "UNKNOWN",
+      "2025-01-13-15-11-07": "UNKNOWN",
+      "2025-01-13-15-18-12": "UNKNOWN",
+      "2025-01-13-15-50-28": "UNKNOWN",
+      "2025-01-13-15-58-56": "UNKNOWN",
+      "2025-01-13-16-06-01": "UNKNOWN",
+      "2025-01-13-16-14-09": "UNKNOWN",
+      "2025-01-13-16-19-55": "UNKNOWN",
+      "2025-01-13-16-27-57": "UNKNOWN",
+      "2025-01-13-16-45-31": "UNKNOWN",
+      "2025-01-13-16-52-33": "UNKNOWN",
+      "2025-01-13-16-57-41": "UNKNOWN",
+      "2025-01-13-17-02-10": "UNKNOWN",
+      "2025-01-13-17-34-32": "UNKNOWN",
+      "2025-01-13-17-40-45": "UNKNOWN",
+      "2025-01-13-17-46-07": "UNKNOWN",
+      "2025-01-13-17-51-11": "UNKNOWN",
+      "2025-01-13-17-52-32": "UNKNOWN",
+      "2025-01-13-17-57-45": "UNKNOWN",
+      "2025-01-13-18-06-08": "UNKNOWN",
+      "2025-01-13-18-16-38": "UNKNOWN",
+      "2025-01-13-18-25-52": "UNKNOWN",
+      "2025-01-13-18-32-31": "UNKNOWN",
+      "2025-01-13-18-40-21": "UNKNOWN",
+      "2025-01-13-18-45-09": "UNKNOWN",
+      "2025-01-13-18-53-43": "UNKNOWN",
+      "2025-01-13-18-59-44": "UNKNOWN",
+      "2025-01-13-19-04-46": "UNKNOWN",
+      "2025-01-13-19-08-03": "UNKNOWN",
+      "2025-01-13-19-14-28": "UNKNOWN",
+      "2025-01-13-19-19-46": "UNKNOWN",
+      "2025-01-13-19-29-01": "UNKNOWN",
+      "2025-01-14-09-57-36": "UNKNOWN",
+      "2025-01-14-10-05-38": "UNKNOWN",
+      "2025-01-14-10-28-24": "UNKNOWN",
+      "2025-01-14-10-34-43": "UNKNOWN",
+      "2025-01-14-10-49-57": "UNKNOWN",
+      "2025-01-14-10-54-26": "UNKNOWN",
+      "2025-01-14-10-57-14": "UNKNOWN",
+      "2025-01-14-11-06-43": "UNKNOWN",
+      "2025-01-14-11-19-51": "UNKNOWN",
+      "2025-01-14-11-28-33": "UNKNOWN",
+      "2025-01-14-11-30-33": "UNKNOWN",
+      "2025-01-14-11-36-55": "UNKNOWN",
+      "2025-01-14-11-45-36": "UNKNOWN",
+      "2025-01-14-11-50-46": "UNKNOWN",
+      "2025-01-14-11-53-50": "UNKNOWN",
+      "2025-01-14-12-05-01": "UNKNOWN"
+    },
+    "diagnostic": {
+      "status": "NOT_SUPPORTED",
+      "units": "source_native_unknown; common-frame/unit identity assumed only for diagnostic",
+      "success_records_available": 897,
+      "valid_endpoint_rows": 897,
+      "skipped": {},
+      "no_reference": 0,
+      "evaluated": 897,
+      "groups": [
+        {
+          "task": "Insert BNC.",
+          "n": 56,
+          "recordings": 56,
+          "median": {
+            "A": 0.20674005591014233,
+            "B": 0.2206396909190153,
+            "C": 0.02571453665995381,
+            "D": 0.02380724968007201
+          }
+        },
+        {
+          "task": "Insert D-SUB.",
+          "n": 51,
+          "recordings": 51,
+          "median": {
+            "A": 0.21540668401962704,
+            "B": 0.3688454067823847,
+            "C": 0.020207580439873973,
+            "D": 0.02266452775587995
+          }
+        },
+        {
+          "task": "Insert Ethernet.",
+          "n": 50,
+          "recordings": 50,
+          "median": {
+            "A": 0.30206766727780365,
+            "B": 0.3380306825627286,
+            "C": 0.021834309719404987,
+            "D": 0.024142004904215236
+          }
+        },
+        {
+          "task": "Insert USB.",
+          "n": 48,
+          "recordings": 48,
+          "median": {
+            "A": 0.28516743260592115,
+            "B": 0.12245949911870807,
+            "C": 0.02439888084328694,
+            "D": 0.02454750410009545
+          }
+        },
+        {
+          "task": "Insert bolt 4.",
+          "n": 51,
+          "recordings": 51,
+          "median": {
+            "A": 0.26840099515732563,
+            "B": 0.5076861240266212,
+            "C": 0.027649341033875213,
+            "D": 0.02843153978621409
+          }
+        },
+        {
+          "task": "Insert large gear.",
+          "n": 56,
+          "recordings": 56,
+          "median": {
+            "A": 0.23495793607114063,
+            "B": 0.38011691687845683,
+            "C": 0.03552337074394011,
+            "D": 0.03567718340623657
+          }
+        },
+        {
+          "task": "Insert medium gear.",
+          "n": 53,
+          "recordings": 53,
+          "median": {
+            "A": 0.2365648086420085,
+            "B": 0.4128011713549788,
+            "C": 0.03258794111225261,
+            "D": 0.032152280212515705
+          }
+        },
+        {
+          "task": "Insert round peg 1.",
+          "n": 53,
+          "recordings": 53,
+          "median": {
+            "A": 0.2562288453287467,
+            "B": 0.21349151581673118,
+            "C": 0.02618380812206134,
+            "D": 0.0259493315778734
+          }
+        },
+        {
+          "task": "Insert round peg 2.",
+          "n": 54,
+          "recordings": 54,
+          "median": {
+            "A": 0.2570384490751099,
+            "B": 0.12930906501280034,
+            "C": 0.020189886291097754,
+            "D": 0.020731054811501518
+          }
+        },
+        {
+          "task": "Insert round peg 3.",
+          "n": 56,
+          "recordings": 54,
+          "median": {
+            "A": 0.2332425400042873,
+            "B": 0.2715459337150704,
+            "C": 0.03438007628829361,
+            "D": 0.03691580827191242
+          }
+        },
+        {
+          "task": "Insert round peg 4.",
+          "n": 55,
+          "recordings": 55,
+          "median": {
+            "A": 0.2101844932237341,
+            "B": 0.3880783346760168,
+            "C": 0.025685302609342334,
+            "D": 0.02621298470227622
+          }
+        },
+        {
+          "task": "Insert small gear.",
+          "n": 49,
+          "recordings": 49,
+          "median": {
+            "A": 0.2558865906245124,
+            "B": 0.4094706600802603,
+            "C": 0.0397768710674718,
+            "D": 0.041881017257859
+          }
+        },
+        {
+          "task": "Insert square peg 1.",
+          "n": 52,
+          "recordings": 52,
+          "median": {
+            "A": 0.20611395879892222,
+            "B": 0.2912351333481457,
+            "C": 0.030063135087958638,
+            "D": 0.033133226203838545
+          }
+        },
+        {
+          "task": "Insert square peg 2.",
+          "n": 53,
+          "recordings": 53,
+          "median": {
+            "A": 0.24433072743542938,
+            "B": 0.29860106629580013,
+            "C": 0.021543190344448213,
+            "D": 0.022442570898859794
+          }
+        },
+        {
+          "task": "Insert square peg 3.",
+          "n": 52,
+          "recordings": 51,
+          "median": {
+            "A": 0.227459342705289,
+            "B": 0.20753649268878588,
+            "C": 0.01958344383003869,
+            "D": 0.020478162238387054
+          }
+        },
+        {
+          "task": "Insert square peg 4.",
+          "n": 52,
+          "recordings": 52,
+          "median": {
+            "A": 0.2587716520412911,
+            "B": 0.05297309513032389,
+            "C": 0.026019626132170723,
+            "D": 0.022913203128589292
+          }
+        },
+        {
+          "task": "Insert waterproof.",
+          "n": 56,
+          "recordings": 56,
+          "median": {
+            "A": 0.2061145533680527,
+            "B": 0.2343005010000816,
+            "C": 0.04616451359037615,
+            "D": 0.04317950074859105
+          }
+        }
+      ],
+      "macro_mean_of_task_medians": {
+        "A": 0.24145157248760848,
+        "B": 0.2851247817298182,
+        "C": 0.02808857728916746,
+        "D": 0.028544655863818668
+      },
+      "pooled_quantiles": {
+        "A": {
+          "0.1": 0.08765593886462983,
+          "0.5": 0.2369162768732824,
+          "0.9": 0.4411200173593268
+        },
+        "B": {
+          "0.1": 0.11859606346627728,
+          "0.5": 0.27532516381040634,
+          "0.9": 0.4484389318105405
+        },
+        "C": {
+          "0.1": 0.012325340299275202,
+          "0.5": 0.0265087610824491,
+          "0.9": 0.06379985791059199
+        },
+        "D": {
+          "0.1": 0.012619878894032337,
+          "0.5": 0.026946585787016645,
+          "0.9": 0.06714254757380142
+        }
+      }
+    }
+  },
+  "posthoc_shuffle": {
+    "status": "POST_HOC_DESCRIPTIVE_ONLY",
+    "control_adjacent": {
+      "macro_residual": 0.028544655863818668,
+      "median_board_translation_difference_native": 0.013880276225164457
+    },
+    "correct": {
+      "macro_residual": 0.028088577289167464,
+      "median_board_translation_difference_native": 0.0
+    },
+    "random_derangements": [
+      {
+        "seed": 0,
+        "macro_residual": 0.290423732287029,
+        "median_board_translation_difference_native": 0.47193871713376695
+      },
+      {
+        "seed": 1,
+        "macro_residual": 0.2534950991558813,
+        "median_board_translation_difference_native": 0.4020170062293078
+      },
+      {
+        "seed": 2,
+        "macro_residual": 0.28575969680196883,
+        "median_board_translation_difference_native": 0.4436979923617461
+      },
+      {
+        "seed": 3,
+        "macro_residual": 0.3005719861549562,
+        "median_board_translation_difference_native": 0.43067890561445676
+      },
+      {
+        "seed": 4,
+        "macro_residual": 0.2832337544907886,
+        "median_board_translation_difference_native": 0.44077121854465806
+      },
+      {
+        "seed": 5,
+        "macro_residual": 0.2623697438329829,
+        "median_board_translation_difference_native": 0.4320561924849221
+      },
+      {
+        "seed": 6,
+        "macro_residual": 0.28644410185992064,
+        "median_board_translation_difference_native": 0.4299457223140687
+      },
+      {
+        "seed": 7,
+        "macro_residual": 0.27843514854645246,
+        "median_board_translation_difference_native": 0.4180151233447749
+      },
+      {
+        "seed": 8,
+        "macro_residual": 0.27166469380248354,
+        "median_board_translation_difference_native": 0.4323062547321823
+      },
+      {
+        "seed": 9,
+        "macro_residual": 0.27263327687285543,
+        "median_board_translation_difference_native": 0.4887221452075427
+      },
+      {
+        "seed": 10,
+        "macro_residual": 0.30659202399115726,
+        "median_board_translation_difference_native": 0.44415220482375845
+      },
+      {
+        "seed": 11,
+        "macro_residual": 0.2573710371894477,
+        "median_board_translation_difference_native": 0.45861216615548667
+      },
+      {
+        "seed": 12,
+        "macro_residual": 0.32018549544287156,
+        "median_board_translation_difference_native": 0.39280319478871845
+      },
+      {
+        "seed": 13,
+        "macro_residual": 0.2773076969870219,
+        "median_board_translation_difference_native": 0.41501580761924706
+      },
+      {
+        "seed": 14,
+        "macro_residual": 0.3364279832723911,
+        "median_board_translation_difference_native": 0.4309876430545863
+      },
+      {
+        "seed": 15,
+        "macro_residual": 0.25557125143688597,
+        "median_board_translation_difference_native": 0.4178005316734445
+      },
+      {
+        "seed": 16,
+        "macro_residual": 0.31493701028606225,
+        "median_board_translation_difference_native": 0.41721012840034666
+      },
+      {
+        "seed": 17,
+        "macro_residual": 0.2578699184985002,
+        "median_board_translation_difference_native": 0.4471728850637646
+      },
+      {
+        "seed": 18,
+        "macro_residual": 0.28747854965672226,
+        "median_board_translation_difference_native": 0.4314838522653045
+      },
+      {
+        "seed": 19,
+        "macro_residual": 0.2921848509349745,
+        "median_board_translation_difference_native": 0.4350434627430264
+      }
+    ],
+    "median_random_macro_residual": 0.28449672564637873,
+    "median_random_board_translation_difference_native": 0.4317700223751133,
+    "limitation": "Uses known successful endpoints and same data, not calibration or held external proof."
+  },
+  "H3": {
+    "status": "BOUNDED_NATIVE_AUDIT",
+    "recordings": 2,
+    "stats": {
+      "measured_force": {
+        "windows": 3,
+        "median_loss": 0.0022111350415838253,
+        "p90_loss": 0.021337566579680754,
+        "max_loss": 0.026119174464204985,
+        "loss_gt_10pct": 0,
+        "loss_gt_25pct": 0,
+        "worst_sampling_offset_s": 0.0018448829650878906
+      },
+      "compensated_base_force": {
+        "windows": 3,
+        "median_loss": 0.0043422806298824,
+        "p90_loss": 0.026578683148329892,
+        "max_loss": 0.03213778377794176,
+        "loss_gt_10pct": 0,
+        "loss_gt_25pct": 0,
+        "worst_sampling_offset_s": 0.004248619079589844
+      },
+      "measured_torque": {
+        "windows": 3,
+        "median_loss": 0.015685918170609624,
+        "p90_loss": 0.044045197153901386,
+        "max_loss": 0.05113501689972433,
+        "loss_gt_10pct": 0,
+        "loss_gt_25pct": 0,
+        "worst_sampling_offset_s": 0.0018448829650878906
+      },
+      "compensated_base_torque": {
+        "windows": 3,
+        "median_loss": 0.002425040693355025,
+        "p90_loss": 0.017137558637261234,
+        "max_loss": 0.020815688123237783,
+        "loss_gt_10pct": 0,
+        "loss_gt_25pct": 0,
+        "worst_sampling_offset_s": 0.004248619079589844
+      }
+    },
+    "range_bytes": 105605998,
+    "range_requests": 55,
+    "failures": []
+  },
+  "tests": {
+    "v04_pass": 18,
+    "v03_pass": 15,
+    "v02_pass": 17,
+    "v01_node_pass": 12,
+    "ui": "not rerun"
+  }
+}

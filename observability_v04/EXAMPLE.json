@@ -1,0 +1,40 @@
+{
+  "source_attribution": "REASSEMBLE DOI 10.48436/0ewrv-8cb44, CC BY 4.0; selected static snapshot with evidence gate.",
+  "recording": "2025-01-09-13-57-17",
+  "board_snapshot": {
+    "source_member": "poses/2025-01-09-13-57-17_poses.json",
+    "source_member_sha256": "dfe04b22e97af306fc1bf86290236306caa9a84e9e8fab68ce6c62b3b39e91b3",
+    "xyz": [
+      0.3787264068196994,
+      0.2012105745797298,
+      0.006444060932952518
+    ],
+    "quat_xyzw": [
+      -0.0036309952983285478,
+      -0.010421092885422357,
+      0.0025310533704489173,
+      0.9999358969163283
+    ],
+    "quat_norm": 0.9999999937384045,
+    "role": "source_measured_static_snapshot",
+    "frame": "source_world_or_Robot_base_unresolved",
+    "unit": "source_native_unknown"
+  },
+  "controller_base_to_board": {
+    "status": "UNKNOWN",
+    "reason": "No verified metric same-scope/time frame path."
+  },
+  "capability": {
+    "status": "BLOCKED",
+    "missing": [
+      "base_to_board_verified",
+      "tool_to_object_verified",
+      "target_pose_geometry_verified",
+      "wrench_unit_frame_origin_verified",
+      "clock_alignment_verified",
+      "independent_contact_effect_label",
+      "calibration_uncertainty_verified"
+    ],
+    "executable": false
+  }
+}

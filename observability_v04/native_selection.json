@@ -1,0 +1,16 @@
+[
+  {
+    "name": "data/2025-01-09-19-14-15.h5",
+    "compressed": 42582966,
+    "uncompressed": 182430491,
+    "crc32": "ebbacb32",
+    "header_offset": 11081113129
+  },
+  {
+    "name": "data/2025-01-13-19-04-46.h5",
+    "compressed": 63005412,
+    "uncompressed": 261423980,
+    "crc32": "c17b0bd6",
+    "header_offset": 43969595450
+  }
+]

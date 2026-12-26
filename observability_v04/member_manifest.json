@@ -1,0 +1,28 @@
+{
+  "source_url": "https://researchdata.tuwien.ac.at/records/0ewrv-8cb44/files/data.zip?download=1",
+  "archive_size": 58881334586,
+  "received_bytes": 105605998,
+  "range_requests": 55,
+  "entries": [
+    {
+      "name": "data/2025-01-09-19-14-15.h5",
+      "compressed": 42582966,
+      "uncompressed": 182430491,
+      "crc32": "ebbacb32",
+      "header_offset": 11081113129,
+      "local_file": "2025-01-09-19-14-15.h5",
+      "sha256": "47edc4387d6ea9fbf79f12d0c6abc43a94e89b923312638ce01120227edae8e7",
+      "status": "acquired"
+    },
+    {
+      "name": "data/2025-01-13-19-04-46.h5",
+      "compressed": 63005412,
+      "uncompressed": 261423980,
+      "crc32": "c17b0bd6",
+      "header_offset": 43969595450,
+      "local_file": "2025-01-13-19-04-46.h5",
+      "sha256": "761da327b7b03091f8a8b5b471207cedff04d359d58340d586bab2202822ca7a",
+      "status": "acquired"
+    }
+  ]
+}

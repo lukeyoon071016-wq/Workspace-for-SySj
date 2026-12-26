@@ -1,0 +1,156 @@
+{
+  "source": "REASSEMBLE original, TU Wien DOI 10.48436/0ewrv-8cb44; CC BY 4.0 data; MIT upstream code",
+  "official_record_url": "https://researchdata.tuwien.ac.at/api/records/0ewrv-8cb44",
+  "record_metadata_sha256": "93cf7f673f4fffb45f0c9a653a374da4182f0e8e32f56ac096ec3a73e5b6447d",
+  "data_archive_published_md5": "md5:812103a652ca9201e87a3bcecfee4ef3",
+  "data_archive_size_bytes": 58881334586,
+  "whole_archive_verified": false,
+  "poses_archive": {
+    "url": "https://researchdata.tuwien.ac.at/records/0ewrv-8cb44/files/poses.zip?download=1",
+    "archive_sha256": "609c665fe707787e3dc34c3a5b2941178c028502107c03a520390560bb6cd1cb",
+    "archive_md5": "2f3f86b65dc6312b504072a2460314c2",
+    "zip_json_count": 153,
+    "valid_pose_count": 153,
+    "invalid": [],
+    "derivative_recordings": 149,
+    "matched_valid": 149,
+    "missing_or_invalid_recordings": [],
+    "unmatched_pose_names": [
+      "2025-01-10-16-13-38",
+      "2025-01-11-15-39-48",
+      "2025-01-13-18-12-39",
+      "2025-01-14-10-18-58"
+    ]
+  },
+  "upstream_code_tree_sha": "432cc15ce3e028edc2f98a786f28bf6baf31ac6f",
+  "upstream_code_blobs": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "3c9ef2886f8381bfe8abb4fd09274714b61b37e9",
+      "sha256": "56501b6e0bb4306682d6f6646de855883b0fcfd4400ffa9b2df69f18bb4e6ef5",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/3c9ef2886f8381bfe8abb4fd09274714b61b37e9",
+      "size": 14596
+    },
+    {
+      "path": "REASSEMBLE/io.py",
+      "git_blob_sha": "2d4f94b834c880ae857fad2257b1789d5c517a3d",
+      "sha256": "5acaf80acc33d050fbd8f714432bd2f9f29f784b9bd40ea812bf10cea7a32b2d",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/2d4f94b834c880ae857fad2257b1789d5c517a3d",
+      "size": 12048
+    },
+    {
+      "path": "catkin_reas/src/aidin_ros/launch/ft_calibrated.launch",
+      "git_blob_sha": "0d1656a1a814f96ae6e62c426297b4f5ebf81e70",
+      "sha256": "5ba3a82e9f654d0636f23bad271b884ce5583aecbe174bd7ce896b8062716d6b",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/0d1656a1a814f96ae6e62c426297b4f5ebf81e70",
+      "size": 3348
+    },
+    {
+      "path": "catkin_reas/src/aidin_ros/scripts/force_2_base.py",
+      "git_blob_sha": "c28b24d23344f45a2595d752645ee251d1e62413",
+      "sha256": "a5f4975adbacde391240bbe28323d64a9d8040ffccb184ece9abaf34d0af6f16",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/c28b24d23344f45a2595d752645ee251d1e62413",
+      "size": 5690
+    },
+    {
+      "path": "catkin_reas/src/aidin_ros/src/aidin_ec_ros_node.cpp",
+      "git_blob_sha": "b09d86cdbdbf6b1893219433aa1d9de15f769e03",
+      "sha256": "7c694a39e6280d302987b324aab6645800c6e7e9388787cc94dac5cfdd3517c6",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/b09d86cdbdbf6b1893219433aa1d9de15f769e03",
+      "size": 4465
+    },
+    {
+      "path": "catkin_reas/src/aidin_ros/src/aidin_ec_wrapper.cpp",
+      "git_blob_sha": "1a66b9c15177174c026157fd67feb44b09505526",
+      "sha256": "f0caddf4e4bcf26ee1b27142744337e2e8eb4a49b6b80d89d994296bc3d9164e",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/1a66b9c15177174c026157fd67feb44b09505526",
+      "size": 7686
+    },
+    {
+      "path": "catkin_reas/src/franka_reassemble/reassemble_control/src/reassemble_state_controller.cpp",
+      "git_blob_sha": "75beb4b8cade0da3fd5d57755e7299ef92ce4451",
+      "sha256": "8c8b3087ade5f5ed12231b62838907ad9ef6b90afb125288a46373fa6c656e23",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/75beb4b8cade0da3fd5d57755e7299ef92ce4451",
+      "size": 29271
+    },
+    {
+      "path": "catkin_reas/src/franka_reassemble/reassemble_ft_calib/config/franka_ft_calib_params.yaml",
+      "git_blob_sha": "b2d9f727e0de56517f6f5a429f7da2d4e7e2253d",
+      "sha256": "648446c4e2f50f7fc7ddb4a84a7b65c5f8a88688ae9f0dd11590d40a3d2d60ab",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/b2d9f727e0de56517f6f5a429f7da2d4e7e2253d",
+      "size": 4002
+    },
+    {
+      "path": "catkin_reas/src/record_teleop/launch/record.launch",
+      "git_blob_sha": "48858679c59d471b1aeb21cc2c3a176add7a889d",
+      "sha256": "36cc0fb434a319424913e4b73f954e703230f541d7487401d537c5abe1ec770f",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/48858679c59d471b1aeb21cc2c3a176add7a889d",
+      "size": 3809
+    },
+    {
+      "path": "catkin_reas/src/record_teleop/scripts/franka_to_geometry_messages.py",
+      "git_blob_sha": "d6c4b51b828adc66484fdd36444442d45facf70c",
+      "sha256": "13530fd5b8a886ff25e977623779b199b17fa156bd3095d2cb2b0157235f589b",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/d6c4b51b828adc66484fdd36444442d45facf70c",
+      "size": 3196
+    },
+    {
+      "path": "catkin_reas/src/record_teleop/scripts/get_ee_pose_vel.py",
+      "git_blob_sha": "8dedf8073f891d9b4783355e1c7c1717f0d68fba",
+      "sha256": "e24b2200a24a9acbd22f6416937b28b0c412a742b2395111cb0e653972a1c9b1",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/8dedf8073f891d9b4783355e1c7c1717f0d68fba",
+      "size": 4031
+    },
+    {
+      "path": "catkin_reas/src/record_teleop/scripts/record_manager.py",
+      "git_blob_sha": "2fa73b9ab06ce00e5866f9944fffa0d5a8a21c78",
+      "sha256": "1ce6002ce2ce0f41d164cb43da2b1a0db620f71dc2789ce2ac34fb3d2b121699",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/2fa73b9ab06ce00e5866f9944fffa0d5a8a21c78",
+      "size": 9949
+    },
+    {
+      "path": "scripts/conversions/h5_to_rlds.py",
+      "git_blob_sha": "b62f8bbf7e42e385c276e168c3fae931961e6202",
+      "sha256": "f0dff05d6fda8346310d24083eba6aa191144e58d9cb43612b271b3eaf5b598d",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/b62f8bbf7e42e385c276e168c3fae931961e6202",
+      "size": 42959
+    },
+    {
+      "path": "scripts/visualization/vizualize_data.py",
+      "git_blob_sha": "7ef66e6a9630bb39b6eec82e393da2b1e1874c6e",
+      "sha256": "773cfb40cee63db92d7fc668da061345122bdd00d0daf609794b001ab8d7300e",
+      "blob_api": "https://api.github.com/repos/TUWIEN-ASL/REASSEMBLE/git/blobs/7ef66e6a9630bb39b6eec82e393da2b1e1874c6e",
+      "size": 16949
+    }
+  ],
+  "semantic_findings": [
+    {
+      "source": "README.md and record_manager.py",
+      "finding": "README describes world-frame board poses; lookup function uses /Robot_base, but actual pose capture and writing are commented out in inspected version. Per-recording common transform to controller base not proven."
+    },
+    {
+      "source": "franka_to_geometry_messages.py",
+      "finding": "Source O_T_EE publication labels panda_link0; distinct naming from mocap Robot_base."
+    },
+    {
+      "source": "force_2_base.py",
+      "finding": "Code rotates force and includes lever arm cross product in translated torque, using declared tool-mount defaults. Actual physical origin/offset and units not independently established for each run."
+    },
+    {
+      "source": "native HDF5 selected members",
+      "finding": "No root or stream metadata attributes establishing recorded units/frame/uncertainty; distinct timestamp arrays."
+    }
+  ],
+  "access_attempts": [
+    {
+      "source": "NIST DOI 10.18434/T4/1500929",
+      "url": "https://www.nist.gov/document/exp-1runs1-7xlsx",
+      "status": "HTTP 403, not acquired or used"
+    },
+    {
+      "source": "Copper Rings DOI 10.5281/zenodo.6364950",
+      "url": "https://zenodo.org/records/6364950/files/insertion-dataset.zip?download=1",
+      "status": "HTTP 403, not acquired or used"
+    }
+  ]
+}
