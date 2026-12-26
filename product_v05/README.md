@@ -1,0 +1,79 @@
+# Brown Workbench v0.5 — 로컬 피지컬 AI 데이터 변환 작업대
+
+Brown Project의 초기 제품은 **서로 다른 로봇 시스템의 실제 운용 기록을 물리적 의미와 출처를 잃지 않고 AI 학습에 사용할 수 있는 표현으로 만드는 오프라인 소프트웨어**다. 장기 연구 목표인 재사용 가능한 상태 변화/기술 단위 추출은 그대로 유지한다. 지금 제품은 그 기술을 이미 달성했다고 주장하지 않는다.
+
+## 1. 실행 (Windows / Linux / macOS)
+
+Python 3.11+ (검증 환경 3.12). 저장소 루트에서:
+
+```sh
+python -m pip install -r product_v05/requirements.txt
+python product_v05/cli.py --store .brown-workbench serve --demo
+```
+
+브라우저에서 http://127.0.0.1:8765 를 연다. Windows는 `python` 대신 `py`를 사용할 수 있다. 실행을 중단하려면 터미널에서 Ctrl+C. GPU, API 키, 외부 AI 모델은 필요 없다. 설치/원본 취득 이후 오프라인 작동. 브라우저 화면은 현재 코드 및 API 검사 완료, 실제 Chromium 렌더링은 아직 검증되지 않았다.
+
+첫 실행은 공개 연구 데이터 5기종에서 고른 **30행씩의 실제 수치 발췌(총 150행)**를 로컬에 등록한다. 예시이며 원본 바이트 검증을 하지 않으므로 정식 학습용 관측→명령 파일 내보내기는 막혀 있다. `--demo` 없이 실행하면 기존 로컬 스토어 또는 빈 작업 공간을 열 수 있다. 원본/런타임 파일은 커밋하지 않는다.
+
+## 2. 제품 워크플로
+
+1. **가져오기:** NAD 사양 CSV(OMX, SO-101, Franka), v0.2/v0.3 JSON+NPZ, v0.1 예시 JSON. 전체 v0.2/v0.3 및 원본 HDF5는 CLI에서 일괄 등록한다. 사용자 업로드는 규격과 힘의 의미를 사용자가 선언하는 방식이며, 원본 공식 인증을 자동 부여하지 않는다.
+2. **번역·검증:** 원본 시계열, 실제 센서 측정, 기록된 명령, 추정/주석, 예약 필드를 구분한다. 단위·프레임·채널 폭·값 마스크·원본 바이트 SHA-256·원본 행을 기록한다. 알려지지 않은 단위/좌표계는 보존하고 결손은 null, 물리적 의미가 없는 예약값은 마스크한다.
+3. **경험 탐색:** 로봇, 기록 종류, 작업 검색, 동일 규격 선택, 센서 그래프(표시용 300점 이하 및 최대 6축), QA·출처, 상태 변화 후보 최대 30개 미리보기. 전체 후보는 export 메타데이터에 저장한다. 후보는 기술/성공/실제 접촉으로 인증하지 않는다.
+4. **내보내기:** Arrow/Parquet ZIP. `data.parquet`, `records.jsonl`, `manifest.json`, `observability.json`. 일반 경험 모드는 마스크·role·unit·frame·원본 행을 보존한다. 지도학습 준비 모드는 같은 규격의 원본 해시 확인된 전체 기록만, 실제 관측과 기록 명령의 유효한 행 쌍만 추출한다. 로봇 실행·인과적 행동 타이밍·LeRobot/RLDS 직접 호환은 인증하지 않았다.
+5. **학습 분할:** 원본 기록 그룹 기준 해시 분할; 같은 원본의 파생 prefix/native 기록은 그룹 단위로 묶인다. 다른 파일에 걸친 동일 배치/동일 물체/운영 조건까지 완전 독립임을 보장하지 않는다.
+
+CLI는 대용량, UI는 작은 묶음에 적합하다. UI의 요청 38 MiB, 단일 업로드 25 MiB, 최대 500 기록/20만 source rows, 128 MiB ZIP 제한을 넘어가면 CLI를 이용한다. SQLite+NPZ 로컬 카탈로그이며 멀티유저 서버 또는 현장 실시간 로봇 제어용이 아니다.
+
+## 3. 전체 데이터 재현
+
+먼저 [v0.2](../real_data/README.md), [v0.3](../contact_v03/README.md), [v0.4](../observability_v04/README.md)의 공개 원본 취득과 변환을 수행한다. 각 단계의 원본 출처 및 SHA-256 기록을 보존한다.
+
+```sh
+python product_v05/cli.py --store .brown-actual ingest .brown-output --raw .brown-input
+python product_v05/cli.py --store .brown-actual ingest .brown-contact-output/segments --raw .brown-contact-input/reassemble
+python product_v05/cli.py --store .brown-actual ingest .brown-contact-output/piper --raw .brown-contact-input/piper
+python product_v05/cli.py --store .brown-actual native .brown-observability-input/native/member_manifest.json
+python product_v05/cli.py --store .brown-actual audit observability_v04/results.json
+python product_v05/cli.py --store .brown-actual stats
+python product_v05/cli.py --store .brown-actual serve
+```
+
+v0.4는 독립된 native 스트림의 시간을 별도로 보존한다. v0.3 30 Hz 파생본과 중복되는 기록이며 원본 시간을 임의로 맞추거나 샘플 수를 독립적인 시연 횟수로 세지 않는다.
+
+CLI export 예시 (실제 원본 수집 후):
+
+```sh
+python product_v05/cli.py --store .brown-actual list --robot omx
+python product_v05/cli.py --store .brown-actual export command_data.zip --signature d28794adb021b5f10f00 --mode command_supervision --feature arm_joint_position --target command_joint_position
+```
+
+정확한 재현은 기존 manifests와 같은 원본 취득 집합이 필요하다. 해시 일치는 원본의 바이트 동일성을 점검하는 것이며 원본의 모든 물리 모델 또는 사용자 데이터의 진실성을 인증하는 것은 아니다.
+
+## 4. 검증
+
+```sh
+python -m unittest discover -s product_v05 -p "test_product.py" -v
+python -m unittest discover -s product_v05 -p "test_http.py" -v
+node --check product_v05/static/app.js
+```
+
+실제 수집 데이터를 포함한 검사: 환경변수 `BROWN_ACTUAL=.brown-actual`, `BROWN_RAW=.brown-input`을 지정 후 위 두 명령을 실행한다. 미설정 시 전체 데이터 의존 검사는 skip된다. Playwright가 설치된 환경에서는 다음을 실행해 브라우저 E2E 및 스크린샷을 검증한다.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python product_v05/test_ui.py --actual .brown-actual --raw .brown-input
+python product_v05/benchmark.py .brown-actual .brown-input benchmark_local.json
+```
+
+[결과 보고서](RESULTS.md) · [수치 근거 및 다운로드 검증](acceptance_results.json) · [벤치마크 원시 결과](benchmark_results.json) · [검증 계약](CONTRACT.md).
+
+## 5. 제품 정책
+
+- 원본 데이터의 확인되지 않은 물리적 값을 합성하거나 보간하지 않는다. 잘못된 시간/스키마/마스크는 거부한다. 사용자 선언, 해시 주장, 실제 바이트 확인을 구분한다.
+- 원본 없이 업로드한 정규화 파일은 출처 주장일 뿐이다. `--raw` 원본 해시 매칭은 대조 확인이지 배포 인증이 아니다.
+- 물리적 기술 재사용은 **BLOCKED**. 실제 물체의 변위, 구속, 접촉, 좌표 계측, 시간 정합, 역학 및 독립 성공의 측정값이 없는 환경에서 실행을 허용하지 않는다.
+- v0.1~0.4 기존 연구는 그대로 유지한다. Brown Workbench는 공장 PLC 전부를 지원하는 범용 어댑터가 아니며, 산업 데이터 파일럿 1곳과 신규 규격 1개로 온보딩 시간·QC 오류·같은 성공률의 실제 새 시연 시간 절감을 실측하는 것이 다음 단계다.
+
+데모 발췌의 출처와 라이선스: [demo/ATTRIBUTION.md](demo/ATTRIBUTION.md).

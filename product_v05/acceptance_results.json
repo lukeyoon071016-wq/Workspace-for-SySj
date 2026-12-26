@@ -1,0 +1,105 @@
+{
+  "catalog": {
+    "records": 1441,
+    "robots": {
+      "aloha": 50,
+      "franka": 1168,
+      "omx": 63,
+      "piper": 100,
+      "so101": 60
+    },
+    "scopes": {
+      "episode": 278,
+      "insertion_prefix": 1139,
+      "native_stream": 24
+    },
+    "synchronous_rows": 215009,
+    "native_rows": 1072686,
+    "preview_rows": 0,
+    "source_checked": 1441,
+    "masked_cells": 371839,
+    "valid_cells": 14303348,
+    "candidates": 20917,
+    "physical_reuse": "BLOCKED"
+  },
+  "idempotent_reingest": {
+    "v02": {
+      "added": 0,
+      "existing": 178,
+      "failed": []
+    },
+    "reassemble_prefix": {
+      "added": 0,
+      "existing": 1139,
+      "failed": []
+    },
+    "piper": {
+      "added": 0,
+      "existing": 100,
+      "failed": []
+    },
+    "native": {
+      "added": 0,
+      "existing": 24,
+      "failed": []
+    }
+  },
+  "experience_export": {
+    "data_sha256": "0d0ec7fc76ac12bcda980b63c1b74cbb5b6385a82003db797e104177a103bf95",
+    "excluded_rows": 0,
+    "feature": null,
+    "format": "Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified",
+    "masked_scalar_cells": 5468,
+    "metadata_sha256": "85619a3431d603929570413631ab154b6b36510deb8ae5256fb19c0a2543d5cf",
+    "mode": "experience",
+    "physical_reuse": "BLOCKED",
+    "record_count": 6,
+    "records_with_rows": 6,
+    "rows": 61259,
+    "rows_per_split": {
+      "train": 61259
+    },
+    "scalar_cells": 181660,
+    "schema": "brown.export.v0.5",
+    "scope_note": "Native streams retain separate clocks; source units, frames and roles explicit. Preview/legacy not training eligible.",
+    "target": null,
+    "target_semantics": "source labels in records.jsonl only; no implied command policy"
+  },
+  "command_supervision_export": {
+    "data_sha256": "f3fd68b195cfc181f8e4369b5d651f064b6fa0370fdc5343fb25472487cfcaec",
+    "excluded_rows": 0,
+    "feature": "arm_joint_position",
+    "format": "Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified",
+    "masked_scalar_cells": null,
+    "metadata_sha256": "4bd068458b48fb89db3cbdb0c894d16c310354bdf8d02ff8c81fa5db69eb55cd",
+    "mode": "command_supervision",
+    "physical_reuse": "BLOCKED",
+    "record_count": 60,
+    "records_with_rows": 60,
+    "rows": 49725,
+    "rows_per_split": {
+      "test": 5681,
+      "train": 41445,
+      "validation": 2599
+    },
+    "scalar_cells": null,
+    "schema": "brown.export.v0.5",
+    "scope_note": "Native streams retain separate clocks; source units, frames and roles explicit. Preview/legacy not training eligible.",
+    "target": "command_joint_position",
+    "target_semantics": "recorded simultaneous command, not verified action timing or executable policy"
+  },
+  "tests": {
+    "core_and_full_corpus": 20,
+    "http_integration": 7,
+    "http_single_command_rows": 751,
+    "javascript_syntax": "PASS",
+    "browser_rendering": "NOT_RUN: chromium binary absent; test_ui.py retained",
+    "regression": {
+      "v01": 12,
+      "v02": 17,
+      "v03": 15,
+      "v04": 18,
+      "passed": 62
+    }
+  }
+}

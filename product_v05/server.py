@@ -1,0 +1,89 @@
+"""Local-only browser workbench. No remote requests or filesystem browsing."""
+import argparse,base64,json,os,pathlib,tempfile,urllib.parse
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from core import Catalog,chart,checked_npz,normalize_pair,legacy,raw_csv,export,short,ROOT,load_preview
+
+STATIC=pathlib.Path(__file__).parent/"static"
+REQUEST_CAP=38*1024*1024
+FILE_CAP=25*1024*1024
+def decode(x):
+ if not isinstance(x,str) or len(x)>FILE_CAP*4//3+8:raise ValueError("uploaded file too large")
+ b=base64.b64decode(x,validate=True)
+ if len(b)>FILE_CAP:raise ValueError("uploaded file too large")
+ return b
+def handler(catalog):
+ class Handler(BaseHTTPRequestHandler):
+  protocol_version="HTTP/1.1"
+  def allowed_host(self):
+   return self.headers.get("Host","") in (f"127.0.0.1:{self.server.server_port}",f"localhost:{self.server.server_port}")
+  def send_bytes(self,status,b,typ,headers=None):
+   self.send_response(status);self.send_header("Content-Type",typ);self.send_header("Content-Length",str(len(b)));self.send_header("Cache-Control","no-store");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
+   for k,v in (headers or {}).items():self.send_header(k,v)
+   self.end_headers();self.wfile.write(b)
+  def js(self,d,status=200):self.send_bytes(status,json.dumps(d,ensure_ascii=False,allow_nan=False).encode(),"application/json; charset=utf-8")
+  def fail(self,e):
+   status=404 if isinstance(e,KeyError) else 400 if isinstance(e,(ValueError,TypeError,UnicodeError,FileNotFoundError)) else 500
+   self.js({"error":str(e) if status!=500 else "Internal processing error; see local console"},status)
+   if status==500:print(type(e).__name__,str(e),flush=True)
+  def do_GET(self):
+   if not self.allowed_host():self.js({"error":"Local host required"},403);return
+   u=urllib.parse.urlparse(self.path);q=urllib.parse.parse_qs(u.query);path=u.path
+   def value(k,default=""):return q.get(k,[default])[0]
+   try:
+    if path=="/favicon.ico":self.send_bytes(204,b"","image/x-icon");return
+    if path in ("/","/app.js","/style.css"):
+     name={"/":"index.html","/app.js":"app.js","/style.css":"style.css"}[path];typ={"index.html":"text/html","app.js":"text/javascript","style.css":"text/css"}[name]
+     self.send_bytes(200,(STATIC/name).read_bytes(),typ+"; charset=utf-8");return
+    # Existing standalone v0.1 is served only by explicit files, not arbitrary filesystem paths.
+    if path in ("/legacy/","/legacy/bridge.js","/legacy/index.html"):
+     name="bridge.js" if path.endswith("bridge.js") else "index.html"
+     # Legacy inline scripting is intentionally NOT served under the v0.5 CSP. Provide separate launch instructions.
+     self.js({"error":"Open prototype/index.html directly as documented; v0.5 imports its JSON output."},400);return
+    if path=="/api/stats":self.js({"stats":catalog.stats(),"audit":catalog.audit()});return
+    if path=="/api/catalog":
+     rows=catalog.list();allrows=rows;search=value("q").strip().lower()
+     for k in ("dataset","robot","scope","signature"):
+      if value(k):rows=[m for m in rows if m[k]==value(k)]
+     if search:rows=[m for m in rows if search in (m["source_episode"]+" "+str(m.get("task"))+" "+m["dataset"]+" "+m["robot"]).lower()]
+     page=max(0,int(value("page","0")));limit=min(100,max(1,int(value("limit","40"))))
+     self.js({"total":len(rows),"page":page,"limit":limit,"items":[short(m) for m in rows[page*limit:(page+1)*limit]],"filters":{k:sorted({m[k] for m in allrows}) for k in ("dataset","robot","scope")}});return
+    if path=="/api/episode":
+     m,_=catalog.get(value("id"));m=dict(m);m["candidates"]=m["candidates"][:30];self.js(m);return
+    if path=="/api/chart":self.js(chart(catalog,value("id"),value("channel") or None));return
+    self.js({"error":"Not found"},404)
+   except Exception as e:self.fail(e)
+  def do_POST(self):
+   if not self.allowed_host() or self.headers.get("Origin") not in (None,f"http://{self.headers.get('Host')}"):
+    self.close_connection=True;self.js({"error":"Local same-origin required"},403);return
+   try:
+    if self.headers.get("Content-Type","").split(";")[0]!="application/json":self.close_connection=True;raise ValueError("JSON required")
+    n=int(self.headers.get("Content-Length","0"))
+    if not 0<n<=REQUEST_CAP:self.close_connection=True;raise ValueError("request size limit")
+    d=json.loads(self.rfile.read(n));path=urllib.parse.urlparse(self.path).path
+    if path=="/api/import":
+     kind=d["kind"];b=decode(d["data"])
+     if kind=="nad_csv":i,added=raw_csv(catalog,b,d["robot"],d["force_kind"],d.get("filename","data.csv"))
+     elif kind=="normalized_pair":
+      j=json.loads(b);a=checked_npz(decode(d["arrays"]));m,a=normalize_pair(j,a);i,added=catalog.register(m,a)
+     elif kind=="legacy_json":
+      m,a=legacy(json.loads(b));i,added=catalog.register(m,a)
+     else:raise ValueError("unsupported import adapter")
+     self.js({"id":i,"added":added});return
+    if path=="/api/export":
+     ids=d.get("ids",[])
+     if not isinstance(ids,list) or not ids or len(ids)>500:raise ValueError("select 1–500 records, or use CLI")
+     metas=[catalog.get(i)[0] for i in ids]
+     if sum(m["quality"]["samples"] for m in metas)>200000:raise ValueError("browser export limit 200,000 source rows; use CLI")
+     with tempfile.TemporaryDirectory() as td:
+      p=pathlib.Path(td)/"brown-export.zip";r=export(catalog,ids,p,d.get("mode","experience"),d.get("feature"),d.get("target"))
+      if p.stat().st_size>128*1024*1024:raise ValueError("browser bundle too large; use CLI")
+      self.send_bytes(200,p.read_bytes(),"application/zip",{"Content-Disposition":'attachment; filename="brown-export.zip"',"X-Brown-Rows":str(r["rows"])})
+     return
+    self.js({"error":"Not found"},404)
+   except Exception as e:self.fail(e)
+ return Handler
+def run(catalog,port=8765):
+ server=ThreadingHTTPServer(("127.0.0.1",port),handler(catalog));print(f"Brown Workbench: http://127.0.0.1:{server.server_port} • local-only",flush=True)
+ try:server.serve_forever()
+ except KeyboardInterrupt:pass
+ finally:server.server_close()

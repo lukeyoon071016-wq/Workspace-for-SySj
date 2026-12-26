@@ -1,0 +1,9 @@
+.brown-workbench/
+.brown-actual/
+.brown-input/
+.brown-output/
+.brown-contact-input/
+.brown-contact-output/
+.brown-observability-input/
+__pycache__/
+*.pyc
