@@ -1,0 +1,361 @@
+{
+  "base_commit": "bc66ce2ba2c16132694b28fe09e05e0e4e61705c",
+  "counterexamples": [
+    {
+      "id": "C01",
+      "description": "Replay evidence does not bind extra caller-declared source metadata to upstream truth",
+      "observed": {
+        "source": "omx_pick_place_300_train_003",
+        "added_source_metadata": {
+          "certified_success": true
+        },
+        "qualification": "verified_replay",
+        "physical_truth": {
+          "contact_truth": "unknown",
+          "object_state": "unknown",
+          "physical_reuse": "blocked"
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "description": "Missing record bytes still advertised eligible by preview and stats, final export blocked",
+      "observed": {
+        "preview_eligible": true,
+        "replay_verified_stats": 1,
+        "export_error": {
+          "type": "FileNotFoundError",
+          "message": "[Errno 2] No such file or directory: '<temporary>/nad/records/004f6a792a1919cdbfb7d03b4f45c112.npz'"
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "description": "Export can overwrite its immutable catalog record",
+      "observed": {
+        "path_class": "store/records/id.npz",
+        "changed": true,
+        "subsequent_get_error": {
+          "type": "KeyError",
+          "message": "'time_s'"
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "description": "Strict integer input clock passes registration but cannot be represented exactly in float64 export",
+      "observed": {
+        "input": [
+          9007199254740992,
+          9007199254740993
+        ],
+        "error": {
+          "type": "ArrowInvalid",
+          "message": "Integer value 9007199254740993 is outside of the range exactly representable by a IEEE 754 double precision value"
+        },
+        "scope": "direct Catalog API"
+      }
+    },
+    {
+      "id": "C05",
+      "description": "Catalog accepts source row values that cannot be represented by export schema",
+      "observed": {
+        "source_rows": [
+          9223372036854775808,
+          9223372036854775809
+        ],
+        "error": {
+          "type": "OverflowError",
+          "message": "Python int too large to convert to C long"
+        }
+      }
+    },
+    {
+      "id": "C06",
+      "description": "Fractional candidate boundary and truthy non-boolean executable flag survive export",
+      "observed": {
+        "candidate": {
+          "end_sample": 1,
+          "start_sample": 0.5,
+          "validity": {
+            "executable": 1
+          }
+        },
+        "manifest_physical_reuse": "BLOCKED"
+      }
+    },
+    {
+      "id": "C07",
+      "description": "Direct register API can claim source_bytes_checked without source bytes",
+      "observed": {
+        "integrity": "source_bytes_checked",
+        "qualification": "inspection_only",
+        "scope": "trusted local API, no supervision escalation"
+      }
+    },
+    {
+      "id": "C08",
+      "description": "v0.2 strict_time loses strict order when subtracting a remote time origin",
+      "observed": {
+        "input": [
+          -1e+16,
+          0.0,
+          1.0
+        ],
+        "output": [
+          0.0,
+          1e+16,
+          1e+16
+        ],
+        "v05_gate": "rejects this normalized clock"
+      }
+    },
+    {
+      "id": "C09",
+      "description": "Normalized pair with non-string frame registers but cannot export",
+      "observed": {
+        "channel": "arm_joint_position",
+        "frame": {
+          "not": "a frame string"
+        },
+        "error": {
+          "type": "ArrowTypeError",
+          "message": "Expected bytes, got a 'dict' object"
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "description": "Actual REASSEMBLE original hash does not verify normalized values, contact truth or candidate lineage",
+      "observed": {
+        "segment": "101:11",
+        "source_sha256": "806623b28038b64d6d0bd138a0248463611b63018e7377b2e29c8b2cd8d27e10",
+        "actual_original_value": 0.08921162784099579,
+        "changed_value": 1.0892116278409958,
+        "exported_contact_truth": "verified_contact",
+        "exported_candidate_source_rows": [
+          -1,
+          -1
+        ],
+        "integrity": "source_bytes_checked",
+        "qualification": "inspection_only",
+        "physical_reuse": "BLOCKED"
+      }
+    },
+    {
+      "id": "C11",
+      "description": "Equivalent quaternion signs yield different v0.3 features when first component is zero",
+      "observed": {
+        "max_abs_A_difference": 0.5413498238117173,
+        "max_abs_B_difference": 0.5413498238117173,
+        "orientations": "q and -q"
+      }
+    },
+    {
+      "id": "C12",
+      "description": "Fixed-prefix duration check alone cannot establish temporally dense observation",
+      "observed": {
+        "max_gap_s": 0.8999999999999999,
+        "duration_s": 1.0,
+        "candidate_count": 3,
+        "classification": "assumption, no declared max-gap guarantee"
+      }
+    },
+    {
+      "id": "C13",
+      "description": "Default relative tolerance in SE(3) validator accepts a non-rotation",
+      "observed": {
+        "R00": 1.000004,
+        "roundtrip_abs_error": 8.000015999876098e-06,
+        "declared_atol": 1e-08
+      }
+    },
+    {
+      "id": "C14",
+      "description": "Finite transform inputs do not guarantee finite transformed outputs",
+      "observed": {
+        "input_translation": 1e+308,
+        "input_x": 1e+308,
+        "output_x": "inf"
+      }
+    },
+    {
+      "id": "C15",
+      "description": "Frame path reports observability without composed uncertainty",
+      "observed": {
+        "per_edge_translation_bound_m": 1.0,
+        "per_edge_rotation_bound_rad": 1.0,
+        "hops": 2,
+        "status": "OBSERVABLE",
+        "result_fields": [
+          "evidence",
+          "matrix",
+          "status"
+        ],
+        "classification": "missing precision contract; not action authorization"
+      }
+    },
+    {
+      "id": "C16",
+      "description": "Range transfer budget is successful-byte accounting, not a hard received-byte budget on rejected responses",
+      "observed": {
+        "configured_cap_bytes": 4,
+        "mock_response_bytes": 15,
+        "accounted_bytes": 0,
+        "requests_accounted": 0
+      }
+    },
+    {
+      "id": "C17",
+      "description": "v0.1 duplicate JSON property is silently resolved last-wins",
+      "observed": {
+        "input": "held=false, held=true",
+        "observed_held": true
+      }
+    },
+    {
+      "id": "C18",
+      "description": "SQLite transaction rollback does not roll back prior filesystem publication",
+      "observed": {
+        "injected_error": {
+          "type": "IntegrityError",
+          "message": "injected_failure"
+        },
+        "orphan_npz_count": 1,
+        "catalog_rows": 0
+      }
+    },
+    {
+      "id": "C19",
+      "description": "Actual v0.3 feature rows may be permuted independently of IDs/labels and still evaluated as full input",
+      "observed": {
+        "records": 1139,
+        "permutation": "one-row cyclic shift of A and B, IDs unchanged",
+        "results": {
+          "original": {
+            "primary": {
+              "status": "NOT_SUPPORTED",
+              "macro_balanced_accuracy": {
+                "A": 0.4993999182671025,
+                "B": 0.467799986911742
+              },
+              "delta": -0.03159993135536049,
+              "fitted_models": 118
+            },
+            "strict_family": {
+              "status": "NOT_SUPPORTED",
+              "macro_balanced_accuracy": {
+                "A": 0.4954953748494694,
+                "B": 0.486960982704512
+              },
+              "delta": -0.008534392144957437,
+              "fitted_models": 76
+            }
+          },
+          "permuted": {
+            "primary": {
+              "status": "NOT_SUPPORTED",
+              "macro_balanced_accuracy": {
+                "A": 0.5325062191599056,
+                "B": 0.5101326805371259
+              },
+              "delta": -0.022373538622779687,
+              "fitted_models": 118
+            },
+            "strict_family": {
+              "status": "NOT_SUPPORTED",
+              "macro_balanced_accuracy": {
+                "A": 0.5327024639653426,
+                "B": 0.5235882397817994
+              },
+              "delta": -0.00911422418354324,
+              "fitted_models": 76
+            }
+          }
+        }
+      }
+    }
+  ],
+  "bounded_checks": {
+    "finite_gate_model": {
+      "replay_combinations": 16384,
+      "replay_approved": 1,
+      "capability_combinations": 128,
+      "capability_ready_offline_only": 1,
+      "predicates": [
+        "proof_version",
+        "artifact_binding",
+        "registry_binding",
+        "converter_binding",
+        "qualification",
+        "integrity",
+        "scope",
+        "dataset",
+        "source_hash",
+        "source_id",
+        "proof_split",
+        "origin_split",
+        "rows",
+        "role"
+      ],
+      "capability_facts": [
+        "base_to_board_verified",
+        "tool_to_object_verified",
+        "target_pose_geometry_verified",
+        "wrench_unit_frame_origin_verified",
+        "clock_alignment_verified",
+        "independent_contact_effect_label",
+        "calibration_uncertainty_verified"
+      ]
+    },
+    "chart_exhaustive_small": {
+      "mask_patterns": 64,
+      "rows": 6,
+      "axes": 1
+    },
+    "actual_corpus": {
+      "records": 1441,
+      "qualified": 128,
+      "source_checked": 1441,
+      "time_rows": 1287695,
+      "valid_cells": 14303348,
+      "masked_cells": 371839,
+      "scope": {
+        "episode": 278,
+        "insertion_prefix": 1139,
+        "native_stream": 24
+      },
+      "qualified_source_hashes": 128,
+      "groups_with_multiple_splits": 0
+    }
+  },
+  "counterexample_count": 19,
+  "physical_transfer": "NOT_PROVEN",
+  "regression": {
+    "v01": {
+      "passed": 13,
+      "skipped": 0
+    },
+    "v02": {
+      "passed": 20,
+      "skipped": 0
+    },
+    "v03": {
+      "passed": 16,
+      "skipped": 0,
+      "initial_error": "stale evaluation.json generated before retrospective_failure_review; regenerated original input evaluation with current code before rerun"
+    },
+    "v04": {
+      "passed": 25,
+      "skipped": 0
+    },
+    "v05": {
+      "passed": 45,
+      "skipped": 0
+    },
+    "total_passed": 119,
+    "total_skipped": 0,
+    "browser_e2e": "not run",
+    "windows_native": "not run"
+  }
+}
