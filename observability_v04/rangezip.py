@@ -1,6 +1,7 @@
 """Bounded public HTTP Range reader; only verified partial responses accepted."""
 import argparse,hashlib,io,json,pathlib,re,urllib.request,zipfile
 URL="https://researchdata.tuwien.ac.at/records/0ewrv-8cb44/files/data.zip?download=1"
+from brown_download import check_native, open_verified
 SIZE=58881334586
 class RangeFile(io.RawIOBase):
  def __init__(self,url=URL,size=SIZE,cap=650*1024*1024):
@@ -20,7 +21,7 @@ class RangeFile(io.RawIOBase):
   if self.received+n>self.cap:raise ValueError("range byte budget")
   end=self.pos+n-1
   req=urllib.request.Request(self.url,headers={"Range":f"bytes={self.pos}-{end}"})
-  with urllib.request.urlopen(req,timeout=45) as r:
+  with open_verified(req,timeout=45) as r:
    if r.status!=206 or r.headers.get("Content-Range")!=f"bytes {self.pos}-{end}/{self.size}":raise ValueError("unexpected range response; do not read full archive")
    b=r.read(n+1)
    if len(b)!=n:raise ValueError("incomplete range")
@@ -49,17 +50,30 @@ def extract(out,entries):
       f.write(b);h.update(b)
     if size!=e["uncompressed"]:raise ValueError("truncated member")
     # Python ZipExtFile checks ZIP CRC upon complete read.
+    check_native(tmp,e,h.hexdigest())
     tmp.replace(p);results.append({**e,"local_file":name,"sha256":h.hexdigest(),"status":"acquired"})
    except Exception as exc:
     if tmp.exists():tmp.unlink()
     results.append({**e,"status":"unavailable","error":str(exc)})
    print(results[-1],flush=True)
  return results,remote.received,remote.requests
+def offline_members(out,entries):
+ if not entries:raise ValueError("empty offline selection")
+ rows=[]
+ for e in entries:
+  name=pathlib.PurePosixPath(e["name"]).name
+  digest=check_native(out/name,e)
+  rows.append({**e,"local_file":name,"sha256":digest,"status":"acquired"})
+ return rows,0,0
+
 if __name__=="__main__":
- p=argparse.ArgumentParser();p.add_argument("out",type=pathlib.Path);p.add_argument("--select",type=pathlib.Path);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument("out",type=pathlib.Path);p.add_argument("--select",type=pathlib.Path);p.add_argument("--offline",action="store_true");a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+ if a.offline and not a.select:p.error("--offline requires --select")
  if a.select:
-  rows,b,n=extract(a.out,json.loads(a.select.read_text()));name="member_manifest.json"
+  rows,b,n=(offline_members if a.offline else extract)(a.out,json.loads(a.select.read_text()));name="member_manifest.json"
  else:
   rows,b,n=index();name="archive_index.json"
+ if a.select and (not rows or any(row["status"]!="acquired" for row in rows)):
+  raise SystemExit("Incomplete acquisition; manifest not updated. See errors above.")
  (a.out/name).write_text(json.dumps({"source_url":URL,"archive_size":SIZE,"received_bytes":b,"range_requests":n,"entries":rows},indent=2))
  print(name,len(rows),b,n)
