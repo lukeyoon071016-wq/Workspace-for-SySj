@@ -1,0 +1,197 @@
+{
+  "version": "v0.5.1",
+  "date": "2026-12-27",
+  "baseline_commit": "28bc3c0b93d3063dd9fb10d6f4eb4918bddbfead",
+  "peer_review_commit": "52e13d5fe28c5733596f8bfd907ac778c71820b6",
+  "original_acquisition": {
+    "v02_files": 130,
+    "v02_bytes": 42812362,
+    "contact_files": 117,
+    "contact_bytes": 463277237,
+    "native_members": 2,
+    "native_uncompressed_bytes": 443854471,
+    "official_pose_zip_bytes": 89431,
+    "verification": "pinned SHA-256 and source archive CRC; pose published MD5; no raw data included"
+  },
+  "qualification": {
+    "policy": "brown.nad.replay.v1",
+    "registry_sha256": "e80f489bdf187734a97c64423ceafc42227b749ddedc6e52dd78b157009a8903",
+    "converter_sha256": "b70f4d1fe4f3919ac4940886ed08975dd4be0cc2de5dd010f0f5268eb6a64429",
+    "limitation": "pinned NAD mapping only, not calibration or deployment proof"
+  },
+  "catalog": {
+    "records": 1441,
+    "robots": {
+      "aloha": 50,
+      "franka": 1168,
+      "omx": 63,
+      "piper": 100,
+      "so101": 60
+    },
+    "scopes": {
+      "episode": 278,
+      "insertion_prefix": 1139,
+      "native_stream": 24
+    },
+    "synchronous_rows": 215009,
+    "native_rows": 1072686,
+    "preview_rows": 0,
+    "source_checked": 1441,
+    "replay_verified": 128,
+    "masked_cells": 371839,
+    "valid_cells": 14303348,
+    "candidates": 20917,
+    "physical_reuse": "BLOCKED"
+  },
+  "baseline_reproduced": {
+    "normal": {
+      "approved": true,
+      "rows": 751,
+      "first_command": -0.5169537311773033,
+      "first_source_row": 2
+    },
+    "command_offset": {
+      "approved": true,
+      "rows": 751,
+      "first_command": -0.26695373117730326,
+      "first_source_row": 2
+    },
+    "row_offset": {
+      "approved": true,
+      "rows": 751,
+      "first_command": -0.5169537311773033,
+      "first_source_row": 1002
+    },
+    "unit_typo": {
+      "approved": true,
+      "rows": 751,
+      "first_command": -0.5169537311773033,
+      "first_source_row": 2
+    },
+    "unit_blank": {
+      "approved": true,
+      "rows": 751,
+      "first_command": -0.5169537311773033,
+      "first_source_row": 2
+    },
+    "truncate": {
+      "approved": true,
+      "rows": 2,
+      "first_command": -0.5169537311773033,
+      "first_source_row": 2
+    }
+  },
+  "blocked_counterexamples": {
+    "candidate_change": "replay candidate annotations mismatch",
+    "command_offset": "replay mismatch: command_joint_position__value",
+    "field_order": "replay channel semantics/unit/fields mismatch",
+    "role_change": "replay channel semantics/unit/fields mismatch",
+    "row_offset": "replay mismatch: source_row",
+    "source_split": "pinned source identity/semantics/split mismatch",
+    "time_offset": "replay mismatch: time_s",
+    "truncate": "replay mismatch: time_s",
+    "unit_blank": "replay channel semantics/unit/fields mismatch",
+    "unit_typo": "replay channel semantics/unit/fields mismatch",
+    "valid_mask": "replay mismatch: command_joint_position__value"
+  },
+  "source_split_old_to_new": {
+    "test|test|test": 2,
+    "test|train|test": 17,
+    "test|validation|test": 1,
+    "train|test|train": 9,
+    "train|train|train": 134,
+    "train|validation|train": 3,
+    "validation|train|validation": 9,
+    "validation|validation|validation": 3
+  },
+  "independent_force_validity": {
+    "force_cells": 444708,
+    "invalid": 371839
+  },
+  "omx_export": {
+    "data_sha256": "dd81b4bb73de3c2369f40e481a791590bb4f9e351f743f6f5313ce9e6df7e3a0",
+    "excluded_rows": 0,
+    "feature": "arm_joint_position",
+    "format": "Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified",
+    "masked_scalar_cells": null,
+    "metadata_sha256": "b4323664a94496ee126fde81f5188edd5c831eea84b0e38684a70cf6ffd31a8f",
+    "mode": "command_supervision",
+    "physical_reuse": "BLOCKED",
+    "record_count": 60,
+    "records_with_rows": 60,
+    "replay_verified_records": 60,
+    "rows": 49725,
+    "rows_per_split": {
+      "test": 4904,
+      "train": 39487,
+      "validation": 5334
+    },
+    "scalar_cells": null,
+    "schema": "brown.export.v0.5.1",
+    "scope_note": "Native clocks separate; declared roles/units are not verified measurements. Only current NAD replay verification + original split qualifies for command supervision.",
+    "split_policy": "pinned_source_preserved_v1; unknown partitions unassigned",
+    "target": "command_joint_position",
+    "target_semantics": "recorded simultaneous command, not verified action timing or executable policy"
+  },
+  "experience_export": {
+    "data_sha256": "6b184ffcfa776988bab83f45c01035c470853905da72e6ce5791c8579baa4bf3",
+    "excluded_rows": 0,
+    "feature": null,
+    "format": "Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified",
+    "masked_scalar_cells": 5468,
+    "metadata_sha256": "84473e9a1299f4fd4060cc66f7c30b1927b2c24cbae59bd42970591b90e2135a",
+    "mode": "experience",
+    "physical_reuse": "BLOCKED",
+    "record_count": 6,
+    "records_with_rows": 6,
+    "replay_verified_records": 2,
+    "rows": 61259,
+    "rows_per_split": {
+      "test": 5290,
+      "train": 13963,
+      "unassigned": 42006
+    },
+    "scalar_cells": 181660,
+    "schema": "brown.export.v0.5.1",
+    "scope_note": "Native clocks separate; declared roles/units are not verified measurements. Only current NAD replay verification + original split qualifies for command supervision.",
+    "split_policy": "pinned_source_preserved_v1; unknown partitions unassigned",
+    "target": null,
+    "target_semantics": "source labels in records.jsonl only; no implied command policy"
+  },
+  "tests": {
+    "product": 42,
+    "v01": 12,
+    "v02": 17,
+    "v03": 15,
+    "v04": 18,
+    "passed": 104,
+    "failed": 0,
+    "skipped": 0,
+    "javascript_syntax": "PASS",
+    "browser": "NOT_RUN: chromium executable absent, Playwright headless-shell download failed ECONNRESET",
+    "Windows": "NOT_RUN: CP949 and Unicode path exercised in Linux"
+  },
+  "reingestion": {
+    "v02": {
+      "added": 0,
+      "existing": 178,
+      "failed": []
+    },
+    "reassemble": {
+      "added": 0,
+      "existing": 1139,
+      "failed": []
+    },
+    "piper": {
+      "added": 0,
+      "existing": 100,
+      "failed": []
+    },
+    "native": {
+      "added": 0,
+      "existing": 24,
+      "failed": []
+    }
+  },
+  "physical_transfer": "BLOCKED; v0.6 not tested"
+}

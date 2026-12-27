@@ -15,3 +15,5 @@ dialog{border:1px solid var(--line);border-radius:15px;max-width:475px;width:cal
 .series-0{color:#76563e}.series-1{color:#437c7c}.series-2{color:#6983a2}.series-3{color:#b88a45}.series-4{color:#9b6b9c}.series-5{color:#7c8a50}
 
 .candidate-section{margin:0 23px 20px}.candidate-note{color:var(--muted);font-size:12px;margin:0 0 8px}.candidate-section td:last-child{white-space:normal;min-width:180px;overflow-wrap:anywhere}@media(max-width:900px){.candidate-section{margin-left:17px;margin-right:17px}}
+
+.chart-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:8px 0}.chart-range label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}.chart-range input{max-width:105px}#export-record-list{max-height:125px;overflow:auto;margin:6px 0;padding-left:20px;font-size:12px;overflow-wrap:anywhere}#export-record-details summary{cursor:pointer;font-size:12px;color:var(--muted)}

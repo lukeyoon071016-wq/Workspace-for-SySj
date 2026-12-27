@@ -23,7 +23,7 @@ def download(page):
 def check_page(page,url,errors):
  page.on("pageerror",lambda e:errors.append(str(e)))
  page.on("console",lambda m:errors.append(m.text) if m.type=="error" else None)
- page.goto(url);expect(page.locator("#detail-content")).to_be_visible(timeout=20000);page.wait_for_function("window.lastChart?.values?.length > 0")
+ page.goto(url);expect(page.locator("#detail-content")).to_be_visible(timeout=20000);expect(page.locator("#chart-caption")).to_have_attribute("data-channel",__import__("re").compile(".+"))
 def main(args):
  errors=[]
  with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
@@ -31,19 +31,22 @@ def main(args):
   with serve(pathlib.Path(tmp)/"demo",True) as url:
    p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text("5")
    p.locator("#robot-filter").select_option("omx");expect(p.locator("#record-count")).to_have_text("1개 기록");p.locator(".record-main").click();expect(p.locator("#detail-device")).to_contain_text("OpenManipulator-X")
-   p.locator("#channel").select_option("reserved_gripper_force");p.wait_for_function("window.lastChart.channel === 'reserved_gripper_force'");assert all(x is None for v in p.evaluate("window.lastChart.values") for x in v)
-   p.locator("#channel").select_option("arm_joint_position");p.wait_for_function("window.lastChart.channel === 'arm_joint_position'")
+   p.locator("#channel").select_option("reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-masked","90")
+   p.locator("#channel").select_option("arm_joint_position");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","arm_joint_position")
    p.screenshot(path=str(args.out/"ui-desktop.png"),full_page=True)
    p.locator("#export-single").click();expect(p.locator("#export-dialog")).to_be_visible();assert p.locator("#export-mode option").nth(1).is_disabled();m=download(p);assert m["mode"]=="experience" and m["masked_scalar_cells"]>0
-   p.locator("#import-button").click();p.locator("#import-file").set_input_files(str(args.raw/"omx_pick_place_300_train_003.csv"));p.locator("#do-import").click();expect(p.locator("#metric-records")).to_have_text("6",timeout=20000);expect(p.locator("#detail-integrity")).to_have_text("사용자 선언");p.locator("#export-single").click();assert p.locator("#export-mode option").nth(1).is_disabled();p.locator("#export-dialog button[value=cancel]").click()
+   p.locator("#import-button").click();p.locator("#import-file").set_input_files(str(args.raw/"omx_pick_place_300_train_003.csv"));p.locator("#do-import").click();expect(p.locator("#metric-records")).to_have_text("6",timeout=20000);expect(p.locator("#detail-integrity")).to_contain_text("사용자 선언 / 열람 전용");p.locator("#export-single").click();assert p.locator("#export-mode option").nth(1).is_disabled();p.locator("#export-dialog button[value=cancel]").click()
    mob=b.new_page(viewport={"width":390,"height":844},is_mobile=True,device_scale_factor=1);check_page(mob,url,errors);assert mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth");mob.screenshot(path=str(args.out/"ui-mobile.png"),full_page=True);mob.close();p.close()
   with serve(args.actual) as url:
-   p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text("1,441");expect(p.locator("#metric-verified")).to_have_text("1,441")
-   p.locator("#robot-filter").select_option("omx");expect(p.locator("#record-count")).to_have_text("63개 기록");p.locator("#search").fill("omx_pick_place_300_train_003");expect(p.locator("#record-count")).to_have_text("1개 기록");p.locator(".record-main").click();expect(p.locator("#detail-name")).to_have_text("omx_pick_place_300_train_003");expect(p.locator("#detail-integrity")).to_have_text("원본 해시 확인");p.wait_for_function("window.lastChart.channel === 'arm_joint_position'");p.screenshot(path=str(args.out/"ui-actual.png"),full_page=True)
+   p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text(args.count);expect(p.locator("#metric-verified")).to_have_text(args.count)
+   p.locator("#robot-filter").select_option("omx");expect(p.locator("#record-count")).to_have_text("63개 기록");p.locator("#search").fill("omx_pick_place_300_train_003");expect(p.locator("#record-count")).to_have_text("1개 기록");p.locator(".record-main").click();expect(p.locator("#detail-name")).to_have_text("omx_pick_place_300_train_003");expect(p.locator("#detail-integrity")).to_contain_text("재변환 검증");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","arm_joint_position");p.screenshot(path=str(args.out/"ui-actual.png"),full_page=True)
+   p.locator("#select-group").click();expect(p.locator("#selected-count")).to_have_text("1개 선택")
+   p.locator("#search").fill("__not_an_episode__");expect(p.locator("#record-count")).to_have_text("0개 기록");expect(p.locator("#detail-content")).to_be_hidden();expect(p.locator("#export-selected")).to_be_disabled()
+   p.locator("#search").fill("omx_pick_place_300_train_003");expect(p.locator("#record-count")).to_have_text("1개 기록");expect(p.locator("#detail-name")).to_have_text("omx_pick_place_300_train_003")
    p.locator("#export-single").click();expect(p.locator("#export-dialog")).to_be_visible();p.locator("#export-mode").select_option("command_supervision");p.locator("#export-feature").select_option("arm_joint_position");p.locator("#export-target").select_option("command_joint_position");m=download(p);assert m["mode"]=="command_supervision" and m["rows"]>0
    print("UI download rows",m["rows"]);p.close()
   b.close()
  assert not errors,errors
  print("PASS: demo, filters, masked chart, download, real CSV import, actual supervision, mobile, JS/console errors=0")
 if __name__=="__main__":
- a=argparse.ArgumentParser();a.add_argument("--actual",type=pathlib.Path,required=True);a.add_argument("--raw",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,default=pathlib.Path("."));a.add_argument("--chromium");main(a.parse_args())
+ a=argparse.ArgumentParser();a.add_argument("--actual",type=pathlib.Path,required=True);a.add_argument("--raw",type=pathlib.Path,required=True);a.add_argument("--out",type=pathlib.Path,default=pathlib.Path("."));a.add_argument("--chromium");a.add_argument("--count",default="1,441");main(a.parse_args())

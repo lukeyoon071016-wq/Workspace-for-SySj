@@ -15,5 +15,8 @@ good
 - [v0.4 관측 가능성·좌표계·원본 센서 검증](observability_v04/README.md)
 - [v0.4 실험 결과 및 기술적 한계](observability_v04/RESULTS.md)
 
-- **[v0.5 Brown Workbench — 로컬 통합 제품 및 실행 방법](product_v05/README.md)**
+- **[v0.5.1 Brown Workbench — 로컬 통합 제품 및 실행 방법](product_v05/README.md)**
 - [v0.5 실제 데이터 검증·성능 반례·제품 한계](product_v05/RESULTS.md)
+
+- [공동 기술 검토 및 v0.6 이후 연구 계획](BROWN_PROJECT_TECHNICAL_REVISION.txt)
+- [v0.5.1 원본 재변환 적격성·분할·운영 결함 수정 및 실증](product_v05/INTEGRITY_RESULTS.md)

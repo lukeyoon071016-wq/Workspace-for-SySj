@@ -68,7 +68,7 @@ class ActualTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.c=Catalog(ACTUAL);cls.ms=cls.c.list()
  def test_17_actual_counts(self):
-  s=self.c.stats();self.assertEqual((s["records"],s["source_checked"],s["synchronous_rows"],s["native_rows"],s["masked_cells"],s["candidates"]),(1441,1441,215009,1072686,371839,20917));self.assertEqual(len(s["robots"]),5)
+  s=self.c.stats();self.assertEqual((s["records"],s["source_checked"],s["synchronous_rows"],s["native_rows"],s["masked_cells"],s["candidates"]),(1441,1441,215009,1072686,371839,20917));self.assertEqual(len(s["robots"]),5);self.assertEqual(s["replay_verified"],128)
  def test_18_all_artifact_and_group_checks(self):
   groups={}
   for m in self.ms:

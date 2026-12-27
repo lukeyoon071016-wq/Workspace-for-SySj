@@ -1,6 +1,8 @@
 """Brown Workbench: immutable episode catalog, mask-preserving exports, no robot actuation."""
 from __future__ import annotations
 import argparse,base64,collections,hashlib,io,json,os,pathlib,re,sqlite3,tempfile,zipfile
+from contextlib import contextmanager
+from qualification import PHYSICAL_UNITS, origin_split, proof_current, verify_nad, registry, converter
 import numpy as np
 import pandas as pd
 import pyarrow as pa
@@ -108,7 +110,7 @@ def validate(m,a):
   if not np.array_equal(np.isfinite(v),mask) or np.isinf(v).any():raise ValueError("invalid value/mask semantics: "+k)
   if c["role"] in ("reserved","unavailable") and mask.any():raise ValueError("reserved data marked valid")
   if c.get("fields") is not None and len(c["fields"])!=c["width"]:raise ValueError("field width mismatch")
-  quality[k]={"valid":int(mask.sum()),"masked":int(mask.size-mask.sum()),"width":c["width"],"role":c["role"],"unit":c["unit"],"frame":c.get("frame"),"unknown_unit":c["unit"] in UNKNOWN_UNITS}
+  quality[k]={"valid":int(mask.sum()),"masked":int(mask.size-mask.sum()),"width":c["width"],"role":c["role"],"unit":c["unit"],"frame":c.get("frame"),"unknown_unit":c["unit"] not in PHYSICAL_UNITS}
  if set(a)!=allowed:raise ValueError("undeclared arrays")
  for c in m.get("candidates",[]):
   if not 0<=c.get("start_sample",-1)<=c.get("end_sample",-1)<n:raise ValueError("candidate outside samples")
@@ -118,10 +120,21 @@ def sig(m):
  d={"dataset":m["dataset"],"robot":m["robot"],"scope":m["scope"],"source_schema":m["source_schema"],"channels":{k:{f:v.get(f) for f in ("role","unit","frame","width","fields")} for k,v in m["channels"].items()}}
  return sha(canonical(d).encode())[:20]
 def partition(m):
- h=int(sha(m["recording_group"].encode())[:8],16)%10
- return "test" if h==0 else "validation" if h==1 else "train"
+ # Only a known upstream partition is meaningful by default; never manufacture train.
+ return origin_split(m)
+DISPLAY_FIELDS={"qualification","source_split","split_policy"}
+def effective(m,digest,proof=None):
+ m=dict(m)
+ m["source_split"]=m["split"]=partition(m)
+ m["split_policy"]="pinned_source_preserved_v1" if m["split"]!="unassigned" else "unassigned_inspection_only"
+ m["signature"]=sig(m)
+ ok=(proof_current(proof,digest) and m["scope"]=="episode" and m["dataset"]=="NAD" and m["split"]!="unassigned"
+     and proof.get("source_sha256")==m.get("source_sha256") and proof.get("source_id")==m.get("source_episode")
+     and proof.get("source_split")==m["split"] and proof.get("rows")==m["quality"]["samples"] and proof.get("role_status")=="verified_mapping")
+ m["qualification"]=proof if ok else {"qualification":"inspection_only","role_status":"unverified_declaration","limit":"no current pinned-source replay evidence"}
+ return m
 def artifact_digest(m,a):
- basis={k:v for k,v in m.items() if k not in ("source_integrity","id","quality","artifact_sha256","signature","split")}
+ basis={k:v for k,v in m.items() if k not in ({"source_integrity","id","quality","artifact_sha256","signature","split"}|DISPLAY_FIELDS)}
  h=hashlib.sha256(canonical(basis).encode())
  for k in sorted(a):
   v=np.ascontiguousarray(a[k]);h.update(canonical([k,str(v.dtype),list(v.shape)]).encode());h.update(v.tobytes())
@@ -129,13 +142,23 @@ def artifact_digest(m,a):
 class Catalog:
  def __init__(self,root):
   self.root=pathlib.Path(root);self.root.mkdir(parents=True,exist_ok=True);(self.root/"records").mkdir(exist_ok=True)
-  with self.db() as db:db.execute("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, digest TEXT NOT NULL, metadata TEXT NOT NULL)")
- def db(self):return sqlite3.connect(self.root/"catalog.sqlite",timeout=30)
- def register(self,m,a):
-  m=dict(m);q=validate(m,a)
+  with self.db() as db:
+   db.execute("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, digest TEXT NOT NULL, metadata TEXT NOT NULL)")
+   db.execute("CREATE TABLE IF NOT EXISTS replay_evidence (id TEXT PRIMARY KEY, digest TEXT NOT NULL, evidence TEXT NOT NULL, FOREIGN KEY(id) REFERENCES records(id))")
+ @contextmanager
+ def db(self):
+  conn=sqlite3.connect(self.root/"catalog.sqlite",timeout=30)
+  try:
+   with conn:yield conn
+  finally:conn.close()
+ def register(self,m,a,*,source_root=None):
+  # Never trust a caller-supplied qualification; evidence is generated here.
+  m={k:v for k,v in m.items() if k not in DISPLAY_FIELDS};q=validate(m,a)
   identity={k:m.get(k) for k in ("dataset","robot","source_schema","source_episode","scope","source_sha256","recording_group")}
   identity["row_bounds"]=[int(a["source_row"][0]),int(a["source_row"][-1])]
   i=sha(canonical(identity).encode())[:32];d=artifact_digest(m,a)
+  proof=verify_nad(m,a,source_root,d)
+  if proof:m["source_integrity"]="source_bytes_checked"
   m.update(id=i,artifact_sha256=d,signature=sig(m),split=partition(m),quality=q)
   p=self.root/"records"/(i+".npz")
   with self.db() as db:
@@ -145,48 +168,77 @@ class Catalog:
     if not p.is_file():raise ValueError("catalog record bytes missing")
     stored=checked_npz(p.read_bytes());old_meta=json.loads(old[1]);validate(old_meta,stored)
     if artifact_digest(old_meta,stored)!=d:raise ValueError("existing record digest mismatch")
-    if m["source_integrity"]=="source_bytes_checked" and json.loads(old[1])["source_integrity"]!="source_bytes_checked":db.execute("UPDATE records SET metadata=? WHERE id=?",(canonical(m),i))
+    if proof or (m["source_integrity"]=="source_bytes_checked" and old_meta["source_integrity"]!="source_bytes_checked"):
+     db.execute("UPDATE records SET metadata=? WHERE id=?",(canonical(m),i))
+    if proof:db.execute("INSERT OR REPLACE INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
     return i,False
    with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:tmp=pathlib.Path(f.name);f.write(encode_npz(a))
    try:
     os.replace(tmp,p);db.execute("INSERT INTO records VALUES(?,?,?)",(i,d,canonical(m)))
+    if proof:db.execute("INSERT INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
    finally:
     if tmp.exists():tmp.unlink()
   return i,True
  def list(self):
-  with self.db() as db:return [json.loads(r[0]) for r in db.execute("SELECT metadata FROM records ORDER BY id")]
+  with self.db() as db:
+   rows=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest ORDER BY r.id").fetchall()
+  return [effective(json.loads(m),d,json.loads(p) if p else None) for m,d,p in rows]
  def get(self,i,arrays=False):
   if not re.fullmatch("[0-9a-f]{32}",i):raise ValueError("bad record id")
-  with self.db() as db:row=db.execute("SELECT metadata,digest FROM records WHERE id=?",(i,)).fetchone()
+  with self.db() as db:row=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest WHERE r.id=?",(i,)).fetchone()
   if row is None:raise KeyError(i)
   m=json.loads(row[0]);a=None
   if arrays:
-   a=checked_npz((self.root/"records"/(i+".npz")).read_bytes());validate(m,a)
+   a=checked_npz((self.root/"records"/(i+".npz")).read_bytes());m["quality"]=validate(m,a)
    if artifact_digest(m,a)!=row[1]:raise ValueError("canonical record hash mismatch")
-  return m,a
+  return effective(m,row[1],json.loads(row[2]) if row[2] else None),a
  def ingest_dir(self,path,source_root=None):
   path=pathlib.Path(path);new=0;old=0;failed=[];cache={}
-  for p in sorted(path.glob("*.json")):
-   if not p.with_suffix(".npz").is_file():continue
+  if not path.is_dir():return {"added":0,"existing":0,"failed":[{"file":str(path),"error":"normalized input directory missing"}]}
+  auxiliary={"summary.json","records.json","reassemble_summary.json","piper_summary.json","source_manifest.json","manifest.json"}
+  json_paths={p.stem:p for p in path.glob("*.json") if p.name not in auxiliary}
+  npz_paths={p.stem:p for p in path.glob("*.npz") if p.name!="features.npz"}
+  for name in sorted(set(json_paths)^set(npz_paths)):
+   failed.append({"file":name,"error":"unpaired JSON/NPZ record"})
+  if not json_paths and not npz_paths:failed.append({"file":str(path),"error":"no normalized record pairs"})
+  # Full converter manifests make missing *both* files detectable. A manually
+  # selected subset without manifest is still allowed and is not called complete.
+  try:
+   summary=path/"summary.json"
+   if summary.is_file():
+    d=json.loads(summary.read_text(encoding="utf-8"))
+    required={str(e["episode_id"]) for e in d["episodes"]}
+    for name in sorted(required-(set(json_paths)&set(npz_paths))):failed.append({"file":name,"error":"required by converter summary but missing pair"})
+    for x in d.get("failures",[]):failed.append({"file":str(x.get("id","upstream")),"error":"upstream conversion failure: "+str(x.get("error"))})
+   elif path.name=="segments" and (path.parent/"records.json").is_file():
+    required={str(e["id"]).replace(":","_") for e in json.loads((path.parent/"records.json").read_text(encoding="utf-8"))}
+    for name in sorted(required-(set(json_paths)&set(npz_paths))):failed.append({"file":name,"error":"required by segment manifest but missing pair"})
+   elif path.name=="piper" and (path.parent/"piper_summary.json").is_file():
+    d=json.loads((path.parent/"piper_summary.json").read_text(encoding="utf-8"))
+    if len(set(json_paths)&set(npz_paths))!=d["expected_episodes"]:failed.append({"file":str(path),"error":"Piper episode count differs from converter summary"})
+    for x in d.get("failures",[]):failed.append({"file":str(x.get("path","upstream")),"error":"upstream conversion failure: "+str(x.get("error"))})
+  except (ValueError,KeyError,TypeError,OSError) as e:failed.append({"file":str(path),"error":"invalid converter inventory: "+str(e)})
+  for name in sorted(set(json_paths)&set(npz_paths)):
+   p=json_paths[name]
    try:
-    j=json.loads(p.read_text());a=checked_npz(p.with_suffix(".npz").read_bytes());m,a=normalize_pair(j,a,source_root=source_root,hash_cache=cache)
-    _,added=self.register(m,a);new+=int(added);old+=int(not added)
+    j=json.loads(p.read_text(encoding="utf-8"));a=checked_npz(p.with_suffix(".npz").read_bytes());m,a=normalize_pair(j,a,source_root=source_root,hash_cache=cache)
+    _,added=self.register(m,a,source_root=source_root);new+=int(added);old+=int(not added)
    except Exception as e:failed.append({"file":p.name,"error":str(e)})
   return {"added":new,"existing":old,"failed":failed}
  def stats(self,rows=None):
   rows=self.list() if rows is None else rows
   scope=collections.Counter(m["scope"] for m in rows);robots=collections.Counter(m["robot"] for m in rows)
-  return {"records":len(rows),"robots":dict(robots),"scopes":dict(scope),"synchronous_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("episode","insertion_prefix")),"native_rows":sum(m["quality"]["samples"] for m in rows if m["scope"]=="native_stream"),"preview_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("preview","legacy")),"source_checked":sum(m["source_integrity"]=="source_bytes_checked" for m in rows),"masked_cells":sum(m["quality"]["masked_cells"] for m in rows),"valid_cells":sum(m["quality"]["valid_cells"] for m in rows),"candidates":sum(m["quality"]["candidates"] for m in rows),"physical_reuse":"BLOCKED"}
+  return {"records":len(rows),"robots":dict(robots),"scopes":dict(scope),"synchronous_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("episode","insertion_prefix")),"native_rows":sum(m["quality"]["samples"] for m in rows if m["scope"]=="native_stream"),"preview_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("preview","legacy")),"source_checked":sum(m["source_integrity"]=="source_bytes_checked" for m in rows),"replay_verified":sum(m["qualification"]["qualification"]=="verified_replay" for m in rows),"masked_cells":sum(m["quality"]["masked_cells"] for m in rows),"valid_cells":sum(m["quality"]["valid_cells"] for m in rows),"candidates":sum(m["quality"]["candidates"] for m in rows),"physical_reuse":"BLOCKED"}
  def audit(self):
-  p=self.root/"observability.json";return json.loads(p.read_text()) if p.exists() else {"status":"UNKNOWN","reason":"No v0.4 observation audit imported","executable":False}
+  p=self.root/"observability.json";return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"status":"UNKNOWN","reason":"No v0.4 observation audit imported","executable":False}
  def set_audit(self,p):
-  d=json.loads(pathlib.Path(p).read_text());g=d.get("geometry",d);cap=g.get("capability",{})
+  d=json.loads(pathlib.Path(p).read_text(encoding="utf-8"));g=d.get("geometry",d);cap=g.get("capability",{})
   # Imported evidence is descriptive only, never a deployment authorization.
   r={"status":"BLOCKED","source_report_sha256":file_sha(p),"source_report_name":pathlib.Path(p).name,"capability":cap,"coverage":g.get("coverage"),"H2":g.get("diagnostic",{}).get("status"),"H3":d.get("H3"),"executable":False}
   (self.root/"observability.json").write_text(canonical(r));return r
 def ingest_native(catalog,manifest):
  import h5py
- p=pathlib.Path(manifest);d=json.loads(p.read_text());res={"added":0,"existing":0,"failed":[]}
+ p=pathlib.Path(manifest);d=json.loads(p.read_text(encoding="utf-8"));res={"added":0,"existing":0,"failed":[]}
  for s in d["entries"]:
   if s["status"]!="acquired":res["failed"].append({"file":s["name"],"error":"unavailable"});continue
   try:
@@ -209,17 +261,18 @@ def ingest_native(catalog,manifest):
  return res
 def raw_csv(catalog,raw,robot,kind,filename):
  # v0.2 NAD converter is reused, not reimplemented. Uploaded file is not upstream authenticated.
- import importlib.util
  if robot not in ("omx","so101","franka") or kind not in ("payload","measured","missing") or (kind!="payload" and robot!="omx"):raise ValueError("unsupported NAD adapter selection")
- spec=importlib.util.spec_from_file_location("brown_v02_convert",ROOT/"real_data"/"convert.py");mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
- psha=sha(raw);s=dict(id="upload_"+psha[:16],robot=robot,task="user_declared",kind=kind,sha256=psha,file=pathlib.Path(filename).name,source_path=pathlib.Path(filename).name,license=None,revision=None)
- df=pd.read_csv(io.BytesIO(raw));e=mod.nad(df,s)
+ mod,_=converter()
+ psha=sha(raw);known=registry()[0].get(psha)
+ if known and (known["robot"]!=robot or known["kind"]!=kind):raise ValueError("uploaded bytes match pinned source with different robot/force semantics")
+ s=dict(id="upload_"+psha[:16],robot=robot,task="user_declared",kind=kind,sha256=psha,file=pathlib.Path(filename).name,source_path=pathlib.Path(filename).name,license=None,revision=None)
+ df=mod.read_nad_csv(raw);e=mod.nad(df,s)
  _,cand=mod.motion_candidates(e)
  with tempfile.TemporaryDirectory() as td:
-  p=pathlib.Path(td);mod.write(e,cand,p);j=json.loads((p/(e["episode_id"]+".json")).read_text());a=checked_npz((p/(e["episode_id"]+".npz")).read_bytes());m,a=normalize_pair(j,a,checked_by_adapter=True)
+  p=pathlib.Path(td);mod.write(e,cand,p);j=json.loads((p/(e["episode_id"]+".json")).read_text(encoding="utf-8"));a=checked_npz((p/(e["episode_id"]+".npz")).read_bytes());m,a=normalize_pair(j,a,checked_by_adapter=True)
  return catalog.register(m,a)
 def load_preview(catalog,path):
- data=json.loads(pathlib.Path(path).read_text());r=[]
+ data=json.loads(pathlib.Path(path).read_text(encoding="utf-8"));r=[]
  for item in data:
   m=item["metadata"];a={}
   for k,v in item["arrays"].items():
@@ -227,16 +280,50 @@ def load_preview(catalog,path):
   r.append(catalog.register(m,a))
  return r
 def short(m):
- return {k:m[k] for k in ("id","dataset","robot","scope","source_episode","source_integrity","signature","split","task","quality")}
-def chart(catalog,i,channel=None):
+ return {k:m[k] for k in ("id","dataset","robot","scope","source_episode","source_integrity","signature","split","task","quality","qualification")}
+def chart(catalog,i,channel=None,start=0,end=None):
  m,a=catalog.get(i,True);k=channel if channel is not None else next(iter(m["channels"]))
  if k not in m["channels"]:raise ValueError("unknown channel")
- n=len(a["time_s"]);ix=np.unique(np.linspace(0,n-1,min(n,300),dtype=int));x=a[k+"__value"][ix];valid=a[k+"__valid"][ix]
- width=min(x.shape[1],6)
- return {"channel":k,"unit":m["channels"][k]["unit"],"time_s":a["time_s"][ix].tolist(),"values":[[float(v) if mask else None for v,mask in zip(row[:width],vm[:width])] for row,vm in zip(x,valid)],"display_width":width,"total_width":x.shape[1],"display_sampling":"uniform index preview, not an analytical resample"}
+ n=len(a["time_s"]);end=n if end is None else int(end);start=int(start)
+ if not 0<=start<end<=n:raise ValueError("invalid chart source sample range")
+ width=min(a[k+"__value"].shape[1],6)
+ values=a[k+"__value"];mask=a[k+"__valid"]
+ # For each physical source-index bucket preserve both extrema and an invalid
+ # representative for every visible axis. Gap breaks inspect all intervening rows.
+ if end-start<=300:ix=np.arange(start,end)
+ else:
+  selected={start,end-1}
+  for bucket in np.array_split(np.arange(start,end),min(100,end-start)):
+   if not len(bucket):continue
+   selected.update((int(bucket[0]),int(bucket[-1])))
+   for j in range(width):
+    good=bucket[mask[bucket,j]];bad=bucket[~mask[bucket,j]]
+    if len(good):
+     vv=values[good,j];selected.update((int(good[np.argmin(vv)]),int(good[np.argmax(vv)])))
+    if len(bad):selected.add(int(bad[0]))
+  ix=np.array(sorted(selected),dtype=np.int64)
+ v=values[ix,:width];valid=mask[ix,:width]
+ breaks=np.ones(valid.shape,bool)
+ for pos in range(1,len(ix)):breaks[pos]=~mask[ix[pos-1]:ix[pos]+1,:width].all(axis=0)
+ return {"channel":k,"unit":m["channels"][k]["unit"],"time_s":a["time_s"][ix].tolist(),
+         "values":[[float(x) if good else None for x,good in zip(row,vm)] for row,vm in zip(v,valid)],
+         "break_before":breaks.tolist(),"source_samples":ix.tolist(),"source_rows":a["source_row"][ix].tolist(),
+         "range_start":start,"range_end":end,"sample_count":end-start,"total_samples":n,
+         "masked_cells":int((~mask[start:end]).sum()),"display_width":width,"total_width":values.shape[1],
+         "display_sampling":"bucket extrema and missing representatives; gaps never bridged; analytical source unchanged"}
 
-EXPERIENCE_ARROW=pa.schema([("record_id",pa.string()),("recording_group",pa.string()),("dataset",pa.string()),("robot",pa.string()),("scope",pa.string()),("split",pa.string()),("source_row",pa.int64()),("time_s",pa.float64()),("channel",pa.string()),("role",pa.string()),("unit",pa.string()),("frame",pa.string()),("values",pa.list_(pa.float64())),("valid",pa.list_(pa.bool_()))])
+EXPERIENCE_ARROW=pa.schema([("record_id",pa.string()),("recording_group",pa.string()),("dataset",pa.string()),("robot",pa.string()),("scope",pa.string()),("split",pa.string()),("source_row",pa.int64()),("time_s",pa.float64()),("channel",pa.string()),("role",pa.string()),("declared_role",pa.string()),("role_status",pa.string()),("unit",pa.string()),("frame",pa.string()),("values",pa.list_(pa.float64())),("valid",pa.list_(pa.bool_()))])
 SUPERVISION_ARROW=pa.schema([("record_id",pa.string()),("recording_group",pa.string()),("split",pa.string()),("source_row",pa.int64()),("time_s",pa.float64()),("observation",pa.list_(pa.float64())),("target",pa.list_(pa.float64()))])
+def supervision_options(metas):
+ if not metas:return {"eligible":False,"reason":"no records","features":[],"targets":[]}
+ if len({m["signature"] for m in metas})!=1:return {"eligible":False,"reason":"mixed domain/schema/channel signature","features":[],"targets":[]}
+ if any(m["qualification"]["qualification"]!="verified_replay" or m["split"]=="unassigned" for m in metas):
+  return {"eligible":False,"reason":"current pinned-source replay and original split required","features":[],"targets":[]}
+ c=metas[0]["channels"]
+ features=[k for k,v in c.items() if v["role"] in FEATURE_ROLES and v["unit"] in PHYSICAL_UNITS]
+ targets=[k for k,v in c.items() if v["role"]=="command" and v["unit"] in PHYSICAL_UNITS]
+ return {"eligible":bool(features and targets),"reason":"verified mapping" if features and targets else "no eligible observed feature and recorded command","features":features,"targets":targets}
+
 def export(catalog,ids,out,mode="experience",feature=None,target=None):
  if mode not in ("experience","command_supervision"):raise ValueError("unsupported export mode")
  ids=list(dict.fromkeys(ids))
@@ -244,19 +331,20 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
  out=pathlib.Path(out);out.parent.mkdir(parents=True,exist_ok=True)
  metas=[catalog.get(i)[0] for i in ids]
  if mode=="command_supervision":
-  if len({m["signature"] for m in metas})!=1:raise ValueError("command-supervision export requires identical domain/schema/channel signature")
-  for m in metas:
-   if m["scope"]!="episode" or m["source_integrity"]!="source_bytes_checked":raise ValueError("supervision requires full source-checked episode, not preview/prefix/native/upload")
-   f=m["channels"].get(feature,{});t=m["channels"].get(target,{})
-   if f.get("role") not in FEATURE_ROLES or t.get("role")!="command":raise ValueError("explicit observed feature and recorded command target required")
-   if f.get("unit") in UNKNOWN_UNITS or t.get("unit") in UNKNOWN_UNITS:raise ValueError("unknown or nonphysical unit, no supervision")
+  opts=supervision_options(metas)
+  if not opts["eligible"]:raise ValueError("supervision denied: "+opts["reason"])
+  if feature not in opts["features"] or target not in opts["targets"]:raise ValueError("explicit observed feature and recorded command target with verified physical units required")
  schema=EXPERIENCE_ARROW if mode=="experience" else SUPERVISION_ARROW
  count=0;dropped=0;cells=0;masked=0;rows_per_split=collections.Counter();exported_ids=set()
  with tempfile.TemporaryDirectory(dir=out.parent) as td:
   p=pathlib.Path(td);datafile=p/"data.parquet"
-  with pq.ParquetWriter(datafile,schema,compression="zstd") as writer,open(p/"records.jsonl","w",encoding="utf-8") as metadata:
+  with pq.ParquetWriter(datafile,schema,compression="zstd") as writer,open(p/"records.jsonl","w",encoding="utf-8",newline="\n") as metadata:
    for i in ids:
-    m,a=catalog.get(i,True);n=len(a["time_s"]);metadata.write(canonical(m)+"\n")
+    m,a=catalog.get(i,True);n=len(a["time_s"])
+    if mode=="command_supervision":
+     opts=supervision_options([m])
+     if not opts["eligible"] or feature not in opts["features"] or target not in opts["targets"]:raise ValueError("supervision qualification changed during export")
+    metadata.write(canonical(m)+"\n")
     if mode=="experience":
      for k,c in m["channels"].items():
       values=a[k+"__value"];valid=a[k+"__valid"]
@@ -265,7 +353,7 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
        end=min(n,start+4096);l=end-start;v=values[start:end];mask=valid[start:end]
        vals=np.where(mask,v,np.nan).astype(float)
        py=[[float(x) if good else None for x,good in zip(row,vr)] for row,vr in zip(vals,mask)]
-       tbl=pa.Table.from_pydict({"record_id":[i]*l,"recording_group":[m["recording_group"]]*l,"dataset":[m["dataset"]]*l,"robot":[m["robot"]]*l,"scope":[m["scope"]]*l,"split":[m["split"]]*l,"source_row":a["source_row"][start:end].tolist(),"time_s":a["time_s"][start:end].tolist(),"channel":[k]*l,"role":[c["role"]]*l,"unit":[c["unit"]]*l,"frame":[c.get("frame")]*l,"values":py,"valid":mask.tolist()},schema=schema)
+       tbl=pa.Table.from_pydict({"record_id":[i]*l,"recording_group":[m["recording_group"]]*l,"dataset":[m["dataset"]]*l,"robot":[m["robot"]]*l,"scope":[m["scope"]]*l,"split":[m["split"]]*l,"source_row":a["source_row"][start:end].tolist(),"time_s":a["time_s"][start:end].tolist(),"channel":[k]*l,"role":[c["role"] if m["qualification"]["role_status"]=="verified_mapping" else "unverified"]*l,"declared_role":[c["role"]]*l,"role_status":[m["qualification"]["role_status"]]*l,"unit":[c["unit"]]*l,"frame":[c.get("frame")]*l,"values":py,"valid":mask.tolist()},schema=schema)
        writer.write_table(tbl);count+=l;cells+=mask.size;masked+=int((~mask).sum());rows_per_split[m["split"]]+=l;exported_ids.add(i)
     else:
      v=a[feature+"__value"];y=a[target+"__value"];mask=a[feature+"__valid"].all(axis=1)&a[target+"__valid"].all(axis=1);l=int(mask.sum());dropped+=n-l
@@ -273,7 +361,7 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
       tbl=pa.Table.from_pydict({"record_id":[i]*l,"recording_group":[m["recording_group"]]*l,"split":[m["split"]]*l,"source_row":a["source_row"][mask].tolist(),"time_s":a["time_s"][mask].tolist(),"observation":v[mask].astype(float).tolist(),"target":y[mask].astype(float).tolist()},schema=schema)
       writer.write_table(tbl);count+=l;rows_per_split[m["split"]]+=l;exported_ids.add(i)
   if count==0:raise ValueError("no eligible rows")
-  manifest={"schema":"brown.export.v0.5","mode":mode,"record_count":len(ids),"records_with_rows":len(exported_ids),"rows":count,"rows_per_split":dict(rows_per_split),"masked_scalar_cells":masked if mode=="experience" else None,"scalar_cells":cells if mode=="experience" else None,"excluded_rows":dropped,"feature":feature,"target":target,"target_semantics":"recorded simultaneous command, not verified action timing or executable policy" if mode=="command_supervision" else "source labels in records.jsonl only; no implied command policy","physical_reuse":"BLOCKED","data_sha256":file_sha(datafile),"metadata_sha256":file_sha(p/"records.jsonl"),"format":"Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified","scope_note":"Native streams retain separate clocks; source units, frames and roles explicit. Preview/legacy not training eligible."}
+  manifest={"schema":"brown.export.v0.5.1","mode":mode,"record_count":len(ids),"records_with_rows":len(exported_ids),"rows":count,"rows_per_split":dict(rows_per_split),"masked_scalar_cells":masked if mode=="experience" else None,"scalar_cells":cells if mode=="experience" else None,"excluded_rows":dropped,"feature":feature,"target":target,"target_semantics":"recorded simultaneous command, not verified action timing or executable policy" if mode=="command_supervision" else "source labels in records.jsonl only; no implied command policy","physical_reuse":"BLOCKED","data_sha256":file_sha(datafile),"metadata_sha256":file_sha(p/"records.jsonl"),"format":"Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified","scope_note":"Native clocks separate; declared roles/units are not verified measurements. Only current NAD replay verification + original split qualifies for command supervision.","split_policy":"pinned_source_preserved_v1; unknown partitions unassigned","replay_verified_records":sum(m["qualification"]["qualification"]=="verified_replay" for m in metas)}
   (p/"manifest.json").write_text(canonical(manifest));(p/"observability.json").write_text(canonical(catalog.audit()))
   tmp=p/"bundle.zip"
   with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED) as z:

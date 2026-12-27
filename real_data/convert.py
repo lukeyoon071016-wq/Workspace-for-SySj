@@ -1,5 +1,5 @@
 """Brown v0.2: explicit typed channels. Observations != commands != labels != estimates."""
-import argparse, hashlib, json, pathlib
+import argparse, csv, hashlib, io, json, pathlib
 from collections import Counter
 import numpy as np
 import pandas as pd
@@ -29,8 +29,32 @@ def add(e,name,values,fields,role,unit,frame=None,scale=1.0,sentinel=None,valid_
     v=np.where(valid,a*scale,np.nan)
     if not np.isfinite(v[valid]).all():raise ValueError("scale overflow")
     e["channels"][name]={"v":v,"valid":valid,"role":role,"unit":unit,"frame":frame,"fields":list(fields),"scale":scale,"sentinel":sentinel}
+def read_nad_csv(raw):
+    """CSV values plus physical record line spans; empty lines are not records.
+    Reject malformed rows rather than silently shifting row provenance."""
+    text=raw.decode("utf-8-sig") if isinstance(raw,bytes) else pathlib.Path(raw).read_bytes().decode("utf-8-sig")
+    reader=csv.reader(io.StringIO(text,newline=""),strict=True)
+    starts=[];ends=[];header=None;prev=0
+    for row in reader:
+        start=prev+1;end=reader.line_num;prev=end
+        if not row or (len(row)==1 and not row[0].strip()):continue
+        if header is None:
+            header=row
+            if len(set(header))!=len(header):raise ValueError("duplicate CSV header")
+            continue
+        if len(row)!=len(header):raise ValueError("CSV field count mismatch")
+        starts.append(start);ends.append(end)
+    if header is None:raise ValueError("CSV header absent")
+    df=pd.read_csv(io.StringIO(text,newline=""))
+    if list(df.columns)!=header or len(df)!=len(starts):raise ValueError("CSV parser/physical record mismatch")
+    df.attrs["source_line_start"]=np.asarray(starts,dtype=np.int64)
+    df.attrs["source_line_end"]=np.asarray(ends,dtype=np.int64)
+    return df
+
 def nad(df,spec):
-    robot=spec["robot"];n=ARM_N[robot];total=n if robot=="franka" else n+1; e=layout(np.arange(2,len(df)+2));e["time_s"]=strict_time(df.timestamp)
+    robot=spec["robot"];n=ARM_N[robot];total=n if robot=="franka" else n+1; e=layout(df.attrs.get("source_line_start",np.arange(2,len(df)+2)));e["time_s"]=strict_time(df.timestamp)
+    end=df.attrs.get("source_line_end")
+    if end is not None and not np.array_equal(end,e["source_row"]):add(e,"source_csv_end_line",end,["csv_record_end_line"],"source_native","index")
     used={"timestamp"}
     def group(name,cols,role,unit,frame=None,scale=1.,sentinel=None):
         add(e,name,matrix(df,cols),cols,role,unit,frame,scale,sentinel);used.update(cols)
@@ -116,18 +140,18 @@ def write(e,candidates,out):
     np.savez_compressed(str(base)+".npz",**arrays)
     meta={k:v for k,v in e.items() if k not in {"source_row","time_s","channels"}}
     meta.update(channels=channels,candidates=candidates)
-    pathlib.Path(str(base)+".json").write_text(json.dumps(meta,indent=2,allow_nan=False))
+    pathlib.Path(str(base)+".json").write_text(json.dumps(meta,indent=2,allow_nan=False),encoding="utf-8",newline="\n")
 def load_all(raw,out=None):
-    manifest=json.loads((raw/"manifest.json").read_text())
+    manifest=json.loads((raw/"manifest.json").read_text(encoding="utf-8"))
     es=[];fail=[];meta=None
     for spec in manifest:
         if spec["status"]!="acquired":fail.append({"id":spec["id"],"error":spec.get("error")});continue
         path=raw/spec["file"]
         try:
             if digest(path)!=spec["sha256"]:raise ValueError("source SHA mismatch")
-            if spec["kind"]=="metadata":meta=json.loads(path.read_text());continue
+            if spec["kind"]=="metadata":meta=json.loads(path.read_text(encoding="utf-8"));continue
             if spec["robot"]=="aloha":continue
-            e=nad(pd.read_csv(path),spec); _,cand=motion_candidates(e)
+            e=nad(read_nad_csv(path),spec); _,cand=motion_candidates(e)
             if out:write(e,cand,out)
             es.append(e)
         except Exception as exc:fail.append({"id":spec["id"],"error":str(exc)})

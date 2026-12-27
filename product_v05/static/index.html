@@ -8,20 +8,20 @@
   </header>
   <main class="workspace">
     <section class="intro">
-      <div><div class="eyebrow">BROWN PROJECT / V0.5</div><h1>Physical data, made usable.</h1><p>로봇 데이터를 검증하고, 의미를 보존한 학습 데이터로 변환합니다.</p></div>
+      <div><div class="eyebrow">BROWN PROJECT / V0.5.1</div><h1>Physical data, made usable.</h1><p>로봇 데이터를 검증하고, 의미를 보존한 학습 데이터로 변환합니다.</p></div>
       <div class="gate" id="global-gate"><span>물리적 기술 전이</span><strong>검증 필요</strong><small>실행 가능한 로봇 제어 데이터는 인증하지 않습니다.</small></div>
     </section>
     <section class="metrics" aria-label="데이터 현황">
       <div class="metric"><span>로봇 기록</span><strong id="metric-records">—</strong><small id="metric-robots">기종</small></div>
       <div class="metric"><span>동기 시계열 샘플</span><strong id="metric-rows">—</strong><small id="metric-native">Native stream 별도</small></div>
-      <div class="metric"><span>검증된 원본 참조</span><strong id="metric-verified">—</strong><small>원본 SHA-256 확인</small></div>
+      <div class="metric"><span>검증된 원본 참조</span><strong id="metric-verified">—</strong><small id="metric-replay">원본 SHA-256 확인 / 재변환 검증 별도</small></div>
       <div class="metric"><span>마스킹된 셀</span><strong id="metric-masked">—</strong><small>결측 / 예약 / 미관측</small></div>
     </section>
     <section class="panels">
       <aside class="catalog">
         <div class="panel-head"><div><h2>데이터 탐색</h2><span id="record-count">—</span></div><button class="quiet" id="refresh-button">새로고침</button></div>
         <div class="filters"><input id="search" placeholder="기록 또는 작업 검색" aria-label="기록 검색"><div class="filter-row"><select id="robot-filter" aria-label="로봇 필터"></select><select id="scope-filter" aria-label="기록 유형 필터"></select></div></div>
-        <div class="selection"><span id="selected-count">0개 선택</span><button id="select-group" class="quiet" disabled>동일 규격 선택</button><button id="clear-selected" class="quiet">해제</button></div>
+        <div class="selection"><span id="selected-count">0개 선택</span><button id="select-group" class="quiet" disabled>검색 내 동일 규격 선택</button><button id="clear-selected" class="quiet">해제</button></div>
         <div id="record-list" class="record-list" aria-label="로봇 기록"></div>
         <div class="pagination"><button id="previous" class="quiet">이전</button><span id="page-label">—</span><button id="next" class="quiet">다음</button></div>
       </aside>
@@ -30,7 +30,7 @@
         <div id="detail-content" hidden>
           <div class="detail-heading"><div><div class="eyebrow" id="detail-device"></div><h2 id="detail-name"></h2><div class="detail-tags"><span class="tag" id="detail-scope"></span><span class="tag" id="detail-integrity"></span></div></div><button id="export-single" class="secondary">이 기록 내보내기</button></div>
           <div class="summary-grid"><div><span>샘플</span><strong id="detail-samples"></strong></div><div><span>기간</span><strong id="detail-duration"></strong></div><div><span>신호</span><strong id="detail-channels"></strong></div><div><span>후보</span><strong id="detail-candidates"></strong></div></div>
-          <section class="chart-card"><div class="chart-head"><div><h3>센서 시계열</h3><p id="chart-caption"></p></div><select id="channel" aria-label="신호 선택"></select></div><canvas id="signal-chart" width="900" height="230" aria-label="선택 신호 시계열"></canvas><div id="chart-legend" class="legend"></div></section>
+          <section class="chart-card"><div class="chart-head"><div><h3>센서 시계열</h3><p id="chart-caption"></p></div><select id="channel" aria-label="신호 선택"></select></div><div class="chart-range"><label>샘플 시작 <input id="chart-start" type="number" min="0" value="0"></label><label>끝 (제외) <input id="chart-end" type="number" min="1" value="1"></label><button id="chart-apply" class="quiet">범위 보기</button></div><canvas id="signal-chart" width="900" height="230" aria-label="선택 신호 시계열"></canvas><div id="chart-legend" class="legend"></div></section>
           <section class="channel-section"><div class="section-head"><h3>데이터 품질</h3><span id="quality-summary"></span></div><div class="table-wrap"><table><thead><tr><th>신호</th><th>역할 · 단위</th><th>유효</th><th>마스크</th></tr></thead><tbody id="channel-table"></tbody></table></div></section>
           <section class="candidate-section" id="candidate-section" hidden><div class="section-head"><h3>물리 상태 변화 후보</h3><span id="candidate-count"></span></div><p class="candidate-note">센서 변화 또는 운동 구간입니다. 접촉·성공·재사용 가능한 기술로 검증된 것은 아닙니다.</p><div class="table-wrap"><table><thead><tr><th>구간 (샘플)</th><th>유형 / 상태</th><th>관측 변화</th></tr></thead><tbody id="candidate-table"></tbody></table></div></section><section class="provenance"><h3>출처 및 물리적 제약</h3><dl id="source-details"></dl><div id="blocked-note" class="block-note">물리적 상태 변화·접촉·실행 가능성에 관한 검증되지 않은 정보는 추정하지 않습니다.</div></section>
         </div>
@@ -40,7 +40,7 @@
     <footer>Brown Workbench · 로컬 처리 · 제어 및 기술 전이 미인증</footer>
   </main>
   <dialog id="import-dialog"><form method="dialog" id="import-form"><div class="dialog-head"><h2>데이터 가져오기</h2><button value="cancel" class="quiet" aria-label="닫기">×</button></div><label>입력 형식<select id="import-kind"><option value="nad_csv">NAD 규격 CSV (로봇별)</option><option value="normalized_pair">Brown v0.2/v0.3 JSON + NPZ</option><option value="legacy_json">v0.1 변환 JSON</option></select></label><div id="nad-options"><label>로봇<select id="import-robot"><option value="omx">OpenManipulator-X</option><option value="so101">SO-101</option><option value="franka">Franka Panda</option></select></label><label>힘 데이터 의미<select id="import-force"><option value="payload">중량 기반 라벨</option><option value="measured">실측 외력 (OMX 전용)</option><option value="missing">측정 없음 (OMX 전용)</option></select></label></div><label>원본 파일<input id="import-file" type="file" accept=".csv,.json"></label><label id="array-file-label" hidden>NPZ 파일<input id="import-arrays" type="file" accept=".npz"></label><p class="hint">파일은 이 컴퓨터의 로컬 서버에서 처리됩니다. 사용자 선언 규격의 물리적 의미는 검증되지 않습니다.</p><div id="import-status" role="status"></div><button type="button" id="do-import" class="primary">검사 및 가져오기</button></form></dialog>
-  <dialog id="export-dialog"><form method="dialog"><div class="dialog-head"><h2>데이터 내보내기</h2><button value="cancel" class="quiet" aria-label="닫기">×</button></div><p id="export-info"></p><label>내보내기 형식<select id="export-mode"><option value="experience">전체 경험 · 마스크 포함</option><option value="command_supervision">관측 → 기록된 명령 (검증된 동종 기록만)</option></select></label><div id="command-options" hidden><label>관측 신호<select id="export-feature"></select></label><label>기록 명령<select id="export-target"></select></label></div><p class="hint">출력은 Brown Parquet + 메타데이터 ZIP입니다. 로봇 실행 정책이나 LeRobot 호환 인증은 아닙니다.</p><div id="export-status" role="status"></div><button type="button" class="primary" id="do-export">ZIP 다운로드</button></form></dialog>
+  <dialog id="export-dialog"><form method="dialog"><div class="dialog-head"><h2>데이터 내보내기</h2><button value="cancel" class="quiet" aria-label="닫기">×</button></div><p id="export-info"></p><details id="export-record-details"><summary>내보낼 기록 목록</summary><ul id="export-record-list"></ul></details><label>내보내기 형식<select id="export-mode"><option value="experience">전체 경험 · 마스크 포함</option><option value="command_supervision">관측 → 기록된 명령 (검증된 동종 기록만)</option></select></label><div id="command-options" hidden><label>관측 신호<select id="export-feature"></select></label><label>기록 명령<select id="export-target"></select></label></div><p class="hint">출력은 Brown Parquet + 메타데이터 ZIP입니다. 로봇 실행 정책이나 LeRobot 호환 인증은 아닙니다.</p><div id="export-status" role="status"></div><button type="button" class="primary" id="do-export">ZIP 다운로드</button></form></dialog>
   <div id="toast" role="status" aria-live="polite" hidden></div><script src="/app.js"></script>
 </body>
 </html>

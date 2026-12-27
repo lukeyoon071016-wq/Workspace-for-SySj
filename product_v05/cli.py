@@ -1,6 +1,7 @@
 import argparse,json,pathlib,sys
 from core import Catalog,ingest_native,load_preview,export,short,raw_csv
 def main():
+ if hasattr(sys.stdout,"reconfigure"):sys.stdout.reconfigure(encoding="utf-8",errors="backslashreplace")
  p=argparse.ArgumentParser(prog="brown");p.add_argument("--store",type=pathlib.Path,default=pathlib.Path(".brown-workbench"))
  sub=p.add_subparsers(dest="cmd",required=True)
  q=sub.add_parser("ingest");q.add_argument("normalized",type=pathlib.Path);q.add_argument("--raw",type=pathlib.Path)
