@@ -99,7 +99,7 @@ def validate(m,a):
  if not isinstance(m.get("source_integrity"),str) or not isinstance(m.get("recording_group"),str):raise ValueError("missing lineage")
  if m.get("source_sha256") is not None and not HASH.fullmatch(m["source_sha256"]):raise ValueError("bad source digest")
  t=np.asarray(a["time_s"]);r=np.asarray(a["source_row"])
- if not np.issubdtype(t.dtype,np.number) or np.iscomplexobj(t) or t.ndim!=1 or not len(t) or len(t)>1000000 or not np.isfinite(t).all() or np.any(np.diff(t)<=0):raise ValueError("invalid ordered time axis")
+ if not np.issubdtype(t.dtype,np.number) or np.iscomplexobj(t) or t.ndim!=1 or not len(t) or len(t)>1000000 or not np.isfinite(t).all() or np.any(t[1:]<=t[:-1]):raise ValueError("invalid ordered time axis")
  if r.shape!=t.shape or not np.issubdtype(r.dtype,np.integer) or np.any(r[1:]<=r[:-1]) or np.any(r<0):raise ValueError("invalid source rows")
  if not m["channels"]:raise ValueError("no channels")
  allowed={"time_s","source_row"};quality={};n=len(t)
@@ -128,7 +128,7 @@ def effective(m,digest,proof=None):
  m["source_split"]=m["split"]=partition(m)
  m["split_policy"]="pinned_source_preserved_v1" if m["split"]!="unassigned" else "unassigned_inspection_only"
  m["signature"]=sig(m)
- ok=(proof_current(proof,digest) and m["scope"]=="episode" and m["dataset"]=="NAD" and m["split"]!="unassigned"
+ ok=(proof_current(proof,digest) and m["source_integrity"]=="source_bytes_checked" and m["scope"]=="episode" and m["dataset"]=="NAD" and m["split"]!="unassigned"
      and proof.get("source_sha256")==m.get("source_sha256") and proof.get("source_id")==m.get("source_episode")
      and proof.get("source_split")==m["split"] and proof.get("rows")==m["quality"]["samples"] and proof.get("role_status")=="verified_mapping")
  m["qualification"]=proof if ok else {"qualification":"inspection_only","role_status":"unverified_declaration","limit":"no current pinned-source replay evidence"}
@@ -183,11 +183,31 @@ class Catalog:
   with self.db() as db:
    rows=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest ORDER BY r.id").fetchall()
   return [effective(json.loads(m),d,json.loads(p) if p else None) for m,d,p in rows]
+ def page(self,search,filters,page,limit):
+  fields=("dataset","robot","scope","signature")
+  where=[];args=[]
+  for key in fields:
+   if filters.get(key):
+    where.append(f"json_extract(r.metadata,'$.{key}')=?");args.append(filters[key])
+  if search:
+   expression=" || ' ' || ".join(f"coalesce(json_extract(r.metadata,'$.{key}'),'')" for key in ("source_episode","task","dataset","robot"))
+   where.append(f"instr(lower({expression}),?)>0");args.append(search.lower())
+  condition=(" WHERE "+" AND ".join(where)) if where else ""
+  with self.db() as db:
+   db.execute("BEGIN")
+   total=db.execute("SELECT count(*) FROM records r"+condition,args).fetchone()[0]
+   query="""SELECT r.metadata,r.digest,e.evidence FROM records r
+            LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest"""
+   rows=db.execute(query+condition+" ORDER BY r.id LIMIT ? OFFSET ?",[*args,limit,page*limit])
+   items=[short(effective(json.loads(m),d,json.loads(p) if p else None)) for m,d,p in rows]
+   choices={k:[r[0] for r in db.execute(f"SELECT DISTINCT json_extract(metadata,'$.{k}') FROM records ORDER BY 1")] for k in fields[:3]}
+  return dict(total=total,page=page,limit=limit,items=items,filters=choices)
  def get(self,i,arrays=False):
   if not re.fullmatch("[0-9a-f]{32}",i):raise ValueError("bad record id")
   with self.db() as db:row=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest WHERE r.id=?",(i,)).fetchone()
   if row is None:raise KeyError(i)
   m=json.loads(row[0]);a=None
+  if m["id"]!=i or m["artifact_sha256"]!=row[1] or sig(m)!=m["signature"]:raise ValueError("catalog metadata mismatch")
   if arrays:
    a=checked_npz((self.root/"records"/(i+".npz")).read_bytes());m["quality"]=validate(m,a)
    if artifact_digest(m,a)!=row[1]:raise ValueError("canonical record hash mismatch")
@@ -229,16 +249,25 @@ class Catalog:
   rows=self.list() if rows is None else rows
   scope=collections.Counter(m["scope"] for m in rows);robots=collections.Counter(m["robot"] for m in rows)
   return {"records":len(rows),"robots":dict(robots),"scopes":dict(scope),"synchronous_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("episode","insertion_prefix")),"native_rows":sum(m["quality"]["samples"] for m in rows if m["scope"]=="native_stream"),"preview_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("preview","legacy")),"source_checked":sum(m["source_integrity"]=="source_bytes_checked" for m in rows),"replay_verified":sum(m["qualification"]["qualification"]=="verified_replay" for m in rows),"masked_cells":sum(m["quality"]["masked_cells"] for m in rows),"valid_cells":sum(m["quality"]["valid_cells"] for m in rows),"candidates":sum(m["quality"]["candidates"] for m in rows),"physical_reuse":"BLOCKED"}
- def audit(self):
-  p=self.root/"observability.json";return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"status":"UNKNOWN","reason":"No v0.4 observation audit imported","executable":False}
+ def audit(self,metas=None):
+  p=self.root/"observability.json"
+  if not p.exists():return {"status":"UNKNOWN","reason":"No v0.4 observation audit imported","executable":False}
+  report=json.loads(p.read_bytes())
+  if metas is not None:
+   covered=set(report.get("recording_groups",[]))
+   if any(m["recording_group"] not in covered or m["source_integrity"]!="source_bytes_checked" for m in metas):
+    return {"status":"UNKNOWN","reason":"selection outside verified report scope","executable":False}
+  return report
  def set_audit(self,p):
   d=json.loads(pathlib.Path(p).read_text(encoding="utf-8"));g=d.get("geometry",d);cap=g.get("capability",{})
   # Imported evidence is descriptive only, never a deployment authorization.
   r={"status":"BLOCKED","source_report_sha256":file_sha(p),"source_report_name":pathlib.Path(p).name,"capability":cap,"coverage":g.get("coverage"),"H2":g.get("diagnostic",{}).get("status"),"H3":d.get("H3"),"executable":False}
-  (self.root/"observability.json").write_text(canonical(r));return r
+  r["recording_groups"]=["REASSEMBLE:recording_name:"+name for name in sorted(g.get("frame_queries",{}))]
+  (self.root/"observability.json").write_text(canonical(r),encoding="utf-8");return r
 def ingest_native(catalog,manifest):
  import h5py
  p=pathlib.Path(manifest);d=json.loads(p.read_text(encoding="utf-8"));res={"added":0,"existing":0,"failed":[]}
+ if not d["entries"]:raise ValueError("empty native manifest")
  for s in d["entries"]:
   if s["status"]!="acquired":res["failed"].append({"file":s["name"],"error":"unavailable"});continue
   try:
@@ -275,6 +304,7 @@ def load_preview(catalog,path):
  data=json.loads(pathlib.Path(path).read_text(encoding="utf-8"));r=[]
  for item in data:
   m=item["metadata"];a={}
+  if m.get("scope")!="preview" or m.get("source_integrity")!="preview_excerpt":raise ValueError("preview records only")
   for k,v in item["arrays"].items():
    a[k]=np.array(v,dtype=bool if k.endswith("__valid") else np.int64 if k=="source_row" else float)
   r.append(catalog.register(m,a))
@@ -362,7 +392,12 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
       writer.write_table(tbl);count+=l;rows_per_split[m["split"]]+=l;exported_ids.add(i)
   if count==0:raise ValueError("no eligible rows")
   manifest={"schema":"brown.export.v0.5.1","mode":mode,"record_count":len(ids),"records_with_rows":len(exported_ids),"rows":count,"rows_per_split":dict(rows_per_split),"masked_scalar_cells":masked if mode=="experience" else None,"scalar_cells":cells if mode=="experience" else None,"excluded_rows":dropped,"feature":feature,"target":target,"target_semantics":"recorded simultaneous command, not verified action timing or executable policy" if mode=="command_supervision" else "source labels in records.jsonl only; no implied command policy","physical_reuse":"BLOCKED","data_sha256":file_sha(datafile),"metadata_sha256":file_sha(p/"records.jsonl"),"format":"Brown Arrow/Parquet; not LeRobot/RLDS compatibility certified","scope_note":"Native clocks separate; declared roles/units are not verified measurements. Only current NAD replay verification + original split qualifies for command supervision.","split_policy":"pinned_source_preserved_v1; unknown partitions unassigned","replay_verified_records":sum(m["qualification"]["qualification"]=="verified_replay" for m in metas)}
-  (p/"manifest.json").write_text(canonical(manifest));(p/"observability.json").write_text(canonical(catalog.audit()))
+  manifest.update(missing_splits=sorted({"train","validation","test"}-set(rows_per_split)),
+                  unassigned_records=sum(m["split"]=="unassigned" for m in metas),
+                  group_key="recording_group",recording_groups=len({m["recording_group"] for m in metas}),
+                  independence="Object, batch and device-instance independence unverified")
+  (p/"manifest.json").write_text(canonical(manifest),encoding="utf-8")
+  (p/"observability.json").write_text(canonical(catalog.audit(metas)),encoding="utf-8")
   tmp=p/"bundle.zip"
   with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED) as z:
    for n in ("data.parquet","records.jsonl","manifest.json","observability.json"):z.write(p/n,n)

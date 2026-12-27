@@ -3,6 +3,19 @@ const {test} = require("node:test");
 const crypto = require("node:crypto");
 const b = require("./bridge.js");
 const c = (s,f="csv",extras={})=>b.convert(s,f,{sourceFile:"test",...extras});
+test("carry survives 10/100 Hz sampling; gaps and missing poses reset the window",()=>{
+  const header="time_ms,object_x_mm,object_y_mm,object_z_mm,held";
+  for(const hz of [10,100]){
+    const rows=Array.from({length:hz+1},(_,i)=>`${1000*i/hz},${20*i/hz},0,0,1`);
+    const result=c([header,...rows].join("\n")).abstraction.candidates;
+    assert.equal(result.length,1);
+    assert.equal(result[0].kind,"carry");
+    assert.deepEqual(result[0].displacementM,[0.02,0,0]);
+  }
+  for(const last of ["1000,1.2,0,0,1","150,,0,0,1\n200,1.2,0,0,1"]){
+    assert.equal(c(`${header}\n0,0,0,0,1\n100,0.6,0,0,1\n${last}`).abstraction.candidates.length,0);
+  }
+});
 test("two synthetic schemas produce identical common observations and candidates",()=>{
   const a=c(b.example("csv")),z=c(b.example("jsonl"),"jsonl");
   assert.deepEqual(b.projection(a),b.projection(z));

@@ -4,14 +4,13 @@ import json
 from pathlib import Path
 import ssl
 import urllib.error
-import urllib.request
 
 ROOT = Path(__file__).resolve().parent
 
 
-def open_verified(request, timeout):
+def open_verified(request, timeout, *, https):
     try:
-        return urllib.request.urlopen(request, timeout=timeout)
+        return https.open(request, timeout=timeout)
     except (urllib.error.URLError, ssl.SSLCertVerificationError) as exc:
         reason = getattr(exc, "reason", exc)
         if not isinstance(reason, ssl.SSLCertVerificationError):

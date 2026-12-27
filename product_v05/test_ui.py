@@ -11,7 +11,7 @@ def serve(store,demo=False):
  try:
   for _ in range(100):
    try:
-    with urllib.request.urlopen(url+"/api/stats",timeout=.4):break
+    with urllib.request.urlopen(url+"/favicon.ico",timeout=2):break
    except Exception:time.sleep(.1)
   else:raise RuntimeError("server failed")
   yield url
@@ -27,8 +27,8 @@ def check_page(page,url,errors):
 def main(args):
  errors=[]
  with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
-  b=pw.chromium.launch(executable_path=args.chromium or None,headless=True,args=["--no-sandbox"])
-  with serve(pathlib.Path(tmp)/"demo",True) as url:
+  b=pw.chromium.launch(executable_path=args.chromium or None,headless=True)
+  with serve(pathlib.Path(tmp)/"한글 경로",True) as url:
    p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text("5")
    p.locator("#robot-filter").select_option("omx");expect(p.locator("#record-count")).to_have_text("1개 기록");p.locator(".record-main").click();expect(p.locator("#detail-device")).to_contain_text("OpenManipulator-X")
    p.locator("#channel").select_option("reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-masked","90")
@@ -41,9 +41,12 @@ def main(args):
    p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text(args.count);expect(p.locator("#metric-verified")).to_have_text(args.count)
    p.locator("#robot-filter").select_option("omx");expect(p.locator("#record-count")).to_have_text("63개 기록");p.locator("#search").fill("omx_pick_place_300_train_003");expect(p.locator("#record-count")).to_have_text("1개 기록");p.locator(".record-main").click();expect(p.locator("#detail-name")).to_have_text("omx_pick_place_300_train_003");expect(p.locator("#detail-integrity")).to_contain_text("재변환 검증");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","arm_joint_position");p.screenshot(path=str(args.out/"ui-actual.png"),full_page=True)
    p.locator("#select-group").click();expect(p.locator("#selected-count")).to_have_text("1개 선택")
+   p.locator("#chart-end").fill("300");p.locator("#chart-apply").click()
+   expect(p.locator("#chart-caption")).to_contain_text("300행")
    p.locator("#search").fill("__not_an_episode__");expect(p.locator("#record-count")).to_have_text("0개 기록");expect(p.locator("#detail-content")).to_be_hidden();expect(p.locator("#export-selected")).to_be_disabled()
    p.locator("#search").fill("omx_pick_place_300_train_003");expect(p.locator("#record-count")).to_have_text("1개 기록");expect(p.locator("#detail-name")).to_have_text("omx_pick_place_300_train_003")
    p.locator("#export-single").click();expect(p.locator("#export-dialog")).to_be_visible();p.locator("#export-mode").select_option("command_supervision");p.locator("#export-feature").select_option("arm_joint_position");p.locator("#export-target").select_option("command_joint_position");m=download(p);assert m["mode"]=="command_supervision" and m["rows"]>0
+   assert m["rows"]==751 and m["rows_per_split"]=={"train":751}
    print("UI download rows",m["rows"]);p.close()
   b.close()
  assert not errors,errors

@@ -4,6 +4,8 @@ This is the next empirical layer of Brown Project: a contact-rich data reader an
 
 ## Reproduce
 
+`evaluation.json` now includes `retrospective_failure_review` for each model. These are pooled counts on included held-out segments with failure as the positive class. Exclusions are reported by outcome. Precision, recall and prevalence describe the annotated sample; they do not establish warning lead time or recovery success. The original group-macro balanced accuracy and decision rule remain unchanged.
+
 Run from repository root with Python 3.11+ and a local scratch directory. Tested package versions in requirements.txt. Acquisition uses original public repository revisions and tabular files only (~463 MB), verifies immutable upstream SHA/Git blob hashes and local SHA-256; no image/video/audio download.
 
 ```sh

@@ -12,6 +12,7 @@ python real_data/acquire.py .brown-input --workers 4
 # Repeat acquisition if transient errors occur; inspect manifest.json.
 python real_data/convert.py .brown-input .brown-output
 python real_data/experiment.py .brown-input experiment_results_local.json
+python real_data/experiment.py .brown-input historical_replay.json --legacy
 BROWN_RAW=.brown-input python -m unittest discover -s real_data -p 'test*.py' -v
 node prototype/test.js
 ```
@@ -22,7 +23,7 @@ The acquisition is pinned to immutable upstream revisions. Raw data and generate
 
 - `acquire.py`: requests actual source files; emits per-file URL, revision, SHA-256, byte count, status; never creates synthetic replacements.
 - `convert.py`: checks byte integrity and source time/order, produces JSON metadata + compressed NPZ (numeric value and validity mask per channel), source row provenance, distinct measurement/command/annotation/estimate/derived/native/reserved categories. Unknown units and frames stay unknown. Each episode metadata contains source record and candidates. `summary.json` includes failures; ALOHA parses the official parquet with per-episode cardinality checks.
-- `experiment.py`: frozen contract describes the classifier comparison. It does not train a robot controller. Absent source files prevent a complete confirmatory-contract result; incomplete results are exploratory and explicitly marked.
+- `experiment.py`: the default descriptive audit trains only on original training episodes outside the held mass and scores original test episodes of that mass. Validation is reserved. The five seeds reuse the same 12 test episodes across the six folds. `--legacy` reproduces the frozen mass-only H2 comparison and its original threshold. Both report whether the observed baselines leave 5 percentage points of headroom. Incomplete inventories cannot support H2. Neither evaluation measures robot execution or training savings.
 - `test_real_data.py`: tests original-source cardinality, every NAD source column, unit transformations, mask correctness, feature isolation, candidate lineage, and failure behavior. No data parsing tests silently skip missing real input.
 - `RESULTS.md`: actual results, limitations, next gate.
 

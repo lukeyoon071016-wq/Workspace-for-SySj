@@ -21,6 +21,8 @@ BROWN_V04_RAW=.brown-observability-input BROWN_V04_OUT=.brown-observability-outp
 
 The original raw files stay local. The range reader requires HTTP 206, exact Content-Range and byte count; it bounds network bytes and refuses a whole-archive response. Python ZIP decompression checks each selected member CRC; checked-in member_manifest.json records member hashes. The **whole data.zip is not downloaded or MD5-verified**. poses.zip is verified against published MD5 and local SHA-256. A previous aborted selection included a documented camera-issue recording; it was stopped before native data inspection, and final selection excludes all ten documented issue recording names, as required by the contract.
 
+On Windows, Python can prefer an expired cached intermediate over the valid chain supplied by the server. If the default HTTPS connection fails specifically with certificate expiration, the acquisition scripts retry once using the Windows `ROOT` store for server authentication. Hostname, chain and validity checks remain enabled. Explicit `SSL_CERT_FILE` or `SSL_CERT_DIR` settings take precedence. No system certificates are changed.
+
 ## Interfaces
 
 - geometry.py: SE(3), frame graph with explicit proof type, metric units, calibration validity interval, uncertainty bounds and scope; rejects missing paths and inconsistent paths. Wrench conversion requires SI units, known moment origin and evidence; translates torque via lever arm as well as rotating axes. Exact mathematical tests use synthetic fixtures only; measurements and evidence audit are real. The software checks declarations, not authenticity of arbitrary caller-supplied evidence; it does not propagate metrological covariance or certify task tolerances. No candidate is executable.

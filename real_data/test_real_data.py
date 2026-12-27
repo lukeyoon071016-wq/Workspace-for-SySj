@@ -3,8 +3,50 @@ import numpy as np
 import pandas as pd
 from convert import add, layout, strict_time, nad, load_all, motion_candidates
 from experiment import features, run
+from protocol import assessment, check_inventory, fold
 
 RAW=pathlib.Path(os.environ.get("BROWN_RAW","raw/pilot"))
+class ProtocolTests(unittest.TestCase):
+    def setUp(self):
+        pins=json.loads(pathlib.Path(__file__).with_name("source_manifest.json").read_bytes())
+        self.rows=[dict(episode=s["id"],robot=s["robot"],task=s["task"],mass=s["mass_g"],
+                        split=s["split"],sha256=s["sha256"]) for s in pins
+                   if s["robot"] in ("omx","so101") and s["kind"]=="payload"]
+
+    def test_exact_inventory(self):
+        self.assertTrue(check_inventory(self.rows))
+        self.assertFalse(check_inventory(self.rows[:-1]))
+        with self.assertRaises(ValueError):check_inventory(self.rows[:-1]+self.rows[:1])
+        self.rows[0]["split"]="test"
+        with self.assertRaises(ValueError):check_inventory(self.rows)
+
+    def test_mass_and_source_holdout(self):
+        tested=set()
+        for robot in ("omx","so101"):
+            for mass in (200,300,400):
+                test,src,pool=fold(self.rows,robot,mass)
+                self.assertEqual(len(test),2)
+                self.assertTrue(all(r["split"]=="test" and r["mass"]==mass for r in test))
+                self.assertTrue(all(r["split"]=="train" and r["mass"]!=mass
+                                    for r in src+sum(pool.values(),[])))
+                tested.update(r["episode"] for r in test)
+        self.assertEqual(len(tested),12)
+        src[0]["sha256"]=test[0]["sha256"]
+        with self.assertRaises(ValueError):fold(self.rows,robot,mass)
+
+    def test_repeats_and_impossible_margin(self):
+        scores={"A":.90,"B":.97,"C":1.}
+        records=[dict(test_ids=["one","two"])]*5
+        result=assessment(scores,True,True,False,records)
+        self.assertEqual(result["status"],"NOT_SUPPORTED")
+        self.assertEqual(result["distinct_test_episodes"],2)
+        self.assertFalse(result["historical_margin_feasible"])
+        self.assertAlmostEqual(result["maximum_improvement"],.03)
+        self.assertEqual(assessment(scores,True,False,True,records)["status"],"DESCRIPTIVE_ONLY")
+        self.assertEqual(assessment({},False,True,True,[])["status"],"INCOMPLETE")
+        self.assertIsNone(result["policy_success"])
+        self.assertIsNone(result["demonstration_savings"])
+
 class Semantics(unittest.TestCase):
     def test_force_sentinel_not_zero(self):
         e=layout([2,3,4]);add(e,"force",[-999,0,4],["f"],"measured","N",sentinel=-999)

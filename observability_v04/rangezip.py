@@ -1,11 +1,17 @@
 """Bounded public HTTP Range reader; only verified partial responses accepted."""
 import argparse,hashlib,io,json,pathlib,re,urllib.request,zipfile
+if __package__:
+ from .brown_download import check_native, open_verified
+ from .source_https import SourceHTTPS
+else:
+ from brown_download import check_native, open_verified
+ from source_https import SourceHTTPS
 URL="https://researchdata.tuwien.ac.at/records/0ewrv-8cb44/files/data.zip?download=1"
-from brown_download import check_native, open_verified
 SIZE=58881334586
 class RangeFile(io.RawIOBase):
  def __init__(self,url=URL,size=SIZE,cap=650*1024*1024):
   self.url=url;self.size=size;self.pos=0;self.cap=cap;self.received=0;self.requests=0
+  self.https=SourceHTTPS()
  def readable(self):return True
  def seekable(self):return True
  def tell(self):return self.pos
@@ -21,7 +27,7 @@ class RangeFile(io.RawIOBase):
   if self.received+n>self.cap:raise ValueError("range byte budget")
   end=self.pos+n-1
   req=urllib.request.Request(self.url,headers={"Range":f"bytes={self.pos}-{end}"})
-  with open_verified(req,timeout=45) as r:
+  with open_verified(req,timeout=45,https=self.https) as r:
    if r.status!=206 or r.headers.get("Content-Range")!=f"bytes {self.pos}-{end}/{self.size}":raise ValueError("unexpected range response; do not read full archive")
    b=r.read(n+1)
    if len(b)!=n:raise ValueError("incomplete range")
