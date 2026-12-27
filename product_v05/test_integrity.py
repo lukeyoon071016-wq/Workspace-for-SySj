@@ -53,6 +53,33 @@ class LocalTests(unittest.TestCase):
   d=self.c.ingest_dir(p);self.assertEqual(len(d["failed"]),2)
   (p/"summary.json").write_text(json.dumps({"episodes":[{"episode_id":"absent_both"}],"failures":[]}))
   d=self.c.ingest_dir(p);self.assertTrue(any(x["file"]=="absent_both" for x in d["failed"]))
+ def test_unsigned_reversed_time_is_invalid(self):
+  load_preview(self.c,DEMO)
+  m,a=self.c.get(self.c.list()[0]["id"],True)
+  a["time_s"]=np.arange(len(a["time_s"]),dtype=np.uint64)[::-1]
+  with self.assertRaisesRegex(ValueError,"time axis"):self.c.register(m,a)
+ def test_audit_limited_to_verified_recording_groups(self):
+  report=self.p/"관측 보고서.json"
+  report.write_text(json.dumps({"frame_queries":{"one":"UNKNOWN"}}),encoding="utf-8")
+  self.c.set_audit(report)
+  m=dict(recording_group="REASSEMBLE:recording_name:one",source_integrity="source_bytes_checked")
+  self.assertEqual(self.c.audit([m])["status"],"BLOCKED")
+  self.assertEqual(self.c.audit([m,dict(m,recording_group="other")])["status"],"UNKNOWN")
+  self.assertEqual(self.c.audit([dict(m,source_integrity="source_claim_only")])["status"],"UNKNOWN")
+  load_preview(self.c,DEMO)
+  dest=self.p/"preview.zip";man=export(self.c,[self.c.list()[0]["id"]],dest)
+  self.assertEqual(man["missing_splits"],["test","train","validation"])
+  with zipfile.ZipFile(dest) as z:
+   self.assertEqual(json.loads(z.read("observability.json"))["status"],"UNKNOWN")
+   self.assertNotIn(b"\r",z.read("records.jsonl"))
+ def test_filtered_pages_match_catalog_without_reloading_all_records(self):
+  load_preview(self.c,DEMO);records=self.c.list()
+  pages=[self.c.page("",{},i,2) for i in range(3)]
+  self.assertEqual([r["id"] for p in pages for r in p["items"]],[r["id"] for r in records])
+  self.assertTrue(all(p["total"]==5 for p in pages))
+  item=records[0]
+  self.assertEqual(self.c.page(item["source_episode"].upper(),{"signature":item["signature"]},0,2)["total"],1)
+  self.assertEqual(self.c.page("%",{},0,2)["total"],0)
  def test_csv_physical_line_spans(self):
   mod,_=converter()
   df=mod.read_nad_csv(b'timestamp,x\n0,"hello\nworld"\n\n1,2\n')

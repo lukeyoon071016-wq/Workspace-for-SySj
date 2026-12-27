@@ -53,6 +53,15 @@ class ActualDataTests(unittest.TestCase):
   self.assertEqual(self.r["counts"]["frames_parsed"],1433406);self.assertEqual(self.r["counts"]["recordings_parsed"],149);self.assertEqual(self.r["failures"],[])
  def test_entire_piper_inventory(self):
   self.assertEqual(self.p["counts"],{"episodes":100,"frames":50000});self.assertEqual(self.p["failures"],[])
+ def test_primary_failure_review_excludes_unscored_segments(self):
+  m=self.result["primary"]["retrospective_failure_review"]["B"]
+  self.assertEqual((m["evaluated"],m["excluded_successes"],m["excluded_failures"]),(886,237,16))
+  self.assertEqual((m["hits"],m["missed"],m["false_alarms"]),(84,142,274))
+  self.assertAlmostEqual(m["precision"],84/358)
+  self.assertAlmostEqual(m["recall"],84/226)
+  self.assertAlmostEqual(m["prevalence"],226/886)
+  self.assertIsNone(m["warning_lead_time_s"])
+  self.assertIsNone(m["recovery_success"])
  def test_upstream_hash_verification(self):
   for key,n in (("piper",102),("reassemble",15)):
    files,fail,_=manifest(RAW,key);self.assertEqual(len(files),n);self.assertEqual(fail,[])

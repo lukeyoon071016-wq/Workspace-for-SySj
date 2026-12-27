@@ -41,12 +41,9 @@ def handler(catalog):
      self.js({"error":"Open prototype/index.html directly as documented; v0.5 imports its JSON output."},400);return
     if path=="/api/stats":self.js({"stats":catalog.stats(),"audit":catalog.audit()});return
     if path=="/api/catalog":
-     rows=catalog.list();allrows=rows;search=value("q").strip().lower()
-     for k in ("dataset","robot","scope","signature"):
-      if value(k):rows=[m for m in rows if m[k]==value(k)]
-     if search:rows=[m for m in rows if search in (m["source_episode"]+" "+str(m.get("task"))+" "+m["dataset"]+" "+m["robot"]).lower()]
+     filters={k:value(k) for k in ("dataset","robot","scope","signature")}
      page=max(0,int(value("page","0")));limit=min(100,max(1,int(value("limit","40"))))
-     self.js({"total":len(rows),"page":page,"limit":limit,"items":[short(m) for m in rows[page*limit:(page+1)*limit]],"filters":{k:sorted({m[k] for m in allrows}) for k in ("dataset","robot","scope")}});return
+     self.js(catalog.page(value("q").strip(),filters,page,limit));return
     if path=="/api/episode":
      m,_=catalog.get(value("id"));m=dict(m);m["candidates"]=m["candidates"][:30];self.js(m);return
     if path=="/api/chart":self.js(chart(catalog,value("id"),value("channel") or None,int(value("start","0")),int(value("end")) if value("end") else None));return
@@ -72,8 +69,7 @@ def handler(catalog):
     if path=="/api/export-preview":
      ids=d.get("ids",[])
      if not isinstance(ids,list) or not ids or len(ids)>500:raise ValueError("select 1-500 records")
-     lookup={m["id"]:m for m in catalog.list()}
-     metas=[lookup[i] for i in dict.fromkeys(ids)]
+     metas=[catalog.get(i)[0] for i in dict.fromkeys(ids)]
      self.js({"records":[{"id":m["id"],"name":m["source_episode"],"split":m["split"]} for m in metas],"supervision":supervision_options(metas)});return
     if path=="/api/export":
      ids=d.get("ids",[])

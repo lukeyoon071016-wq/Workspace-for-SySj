@@ -138,16 +138,37 @@
   }
   const norm = a => Math.hypot(...a);
   const delta = (a,b) => a && b ? b.map((x,i) => rounded(x-a[i])) : null;
+  // Accumulate net displacement over a bounded time window. Never span a
+  // stationary, missing or released interval. Mark every supporting sample.
+  function carryIntervals(samples) {
+    const moving = new Uint8Array(samples.length);
+    let anchor = 0;
+    for (let i=1;i<samples.length;i++) {
+      const a=samples[i-1], b=samples[i];
+      const step=delta(a.objectPositionM,b.objectPositionM);
+      if (!a.held || !b.held || !step || !norm(step) || rounded(b.timeS-a.timeS)>0.5) {
+        anchor=i;
+        continue;
+      }
+      while (anchor<i-1 && rounded(b.timeS-samples[anchor].timeS)>0.5) anchor++;
+      if (norm(delta(samples[anchor].objectPositionM,b.objectPositionM))>=EPS) {
+        moving.fill(1,anchor+1,i+1);
+        anchor=i;
+      }
+    }
+    return moving;
+  }
   function abstract(dataset) {
     const a = dataset.samples, candidates = [], counts = {unknown:0, other:0};
+    const carry=carryIntervals(a);
     for (let i=1;i<a.length;i++) {
       const before = a[i-1], after = a[i], d = delta(before.objectPositionM,after.objectPositionM);
-      const duration = after.timeS-before.timeS;
+      const duration = rounded(after.timeS-before.timeS);
       if (before.held === null || after.held === null || duration > 0.5) { counts.unknown++; continue; }
       let kind;
       if (!before.held && after.held) kind="acquire";
       else if (before.held && !after.held) kind="release";
-      else if (before.held && after.held && d && norm(d)>=EPS) kind="carry";
+      else if (carry[i]) kind="carry";
       else { if (before.held && after.held && !d) counts.unknown++; else counts.other++; continue; }
       const prev = candidates.at(-1);
       if (kind === "carry" && prev?.kind === "carry" && prev.endIndex === i-1) {
@@ -166,7 +187,7 @@
         transferStatus:"requires_target_robot_and_physical_validation"
       });
     }
-    return { schema:"physical-bridge.candidates.v0.1", thresholds:{minObjectDisplacementM:EPS,maxAdjacentGapS:0.5}, candidates, skippedIntervals:counts, note:"Candidates are observed endpoint changes, not causal explanations, success labels, replay policies or executable commands. No labelled action from tool motion alone." };
+    return { schema:"physical-bridge.candidates.v0.1", thresholds:{minObjectDisplacementM:EPS,maxAdjacentGapS:0.5,maxCarryWindowS:0.5}, candidates, skippedIntervals:counts, note:"Candidates are observed endpoint changes, not causal explanations, success labels, replay policies or executable commands. No labelled action from tool motion alone." };
   }
   function convert(text, format, opts) {
     const experience = normalize(text,format,opts);

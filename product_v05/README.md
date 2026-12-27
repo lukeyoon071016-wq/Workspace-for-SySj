@@ -13,7 +13,7 @@ python -m pip install -r product_v05/requirements.txt
 python product_v05/cli.py --store .brown-workbench serve --demo
 ```
 
-브라우저에서 http://127.0.0.1:8765 를 연다. Windows는 `python` 대신 `py`를 사용할 수 있다. 실행을 중단하려면 터미널에서 Ctrl+C. GPU, API 키, 외부 AI 모델은 필요 없다. 설치/원본 취득 이후 오프라인 작동. 브라우저 화면은 현재 코드 및 API 검사 완료, 실제 Chromium 렌더링은 아직 검증되지 않았다.
+브라우저에서 http://127.0.0.1:8765 를 연다. Windows는 `python` 대신 `py`를 사용할 수 있다. 실행을 중단하려면 터미널에서 Ctrl+C. GPU, API 키, 외부 AI 모델은 필요 없다. 설치/원본 취득 이후 오프라인 작동. Windows에서 Chrome을 사용해 데스크톱 화면과 모바일 크기 화면, 한글 경로, CSV 가져오기, 그래프 범위 지정, 검색·선택, ZIP 다운로드와 재읽기를 확인했다.
 
 첫 실행은 공개 연구 데이터 5기종에서 고른 **30행씩의 실제 수치 발췌(총 150행)**를 로컬에 등록한다. 예시이며 원본 바이트 검증을 하지 않으므로 정식 학습용 관측→명령 파일 내보내기는 막혀 있다. `--demo` 없이 실행하면 기존 로컬 스토어 또는 빈 작업 공간을 열 수 있다. 원본/런타임 파일은 커밋하지 않는다.
 
@@ -24,6 +24,8 @@ python product_v05/cli.py --store .brown-workbench serve --demo
 3. **경험 탐색:** 로봇, 기록 종류, 작업 검색, 동일 규격 선택, 센서 그래프(최대 6축, 구간별 극값·결손 위치 보존, 원본 샘플 범위 확대), QA·출처, 상태 변화 후보 최대 30개 미리보기. 전체 후보는 export 메타데이터에 저장한다. 후보는 기술/성공/실제 접촉으로 인증하지 않는다.
 4. **내보내기:** Arrow/Parquet ZIP. `data.parquet`, `records.jsonl`, `manifest.json`, `observability.json`. 일반 경험 모드는 마스크·unit·frame·원본 행과 선언된 역할(declared_role), 역할 검증 상태(role_status)를 보존한다. 미검증 기록의 role은 unverified이다. 지도학습 준비 모드는 동일 규격의 현재 NAD 원본 재변환 검증 증거와 원본 분할이 있는 전체 기록만, 실제 관측과 기록 명령의 유효한 행 쌍만 추출한다. 로봇 실행·인과적 행동 타이밍·LeRobot/RLDS 직접 호환은 인증하지 않았다.
 5. **학습 분할:** 등록된 원본 분할(train/validation/test)을 보존한다. 분할 근거 없는 기록은 unassigned이며 자동 학습 분할을 만들지 않는다. 같은 원본의 파생 prefix/native 기록은 그룹 단위로 묶인다. 다른 파일에 걸친 동일 배치/동일 물체/운영 조건까지 완전 독립임을 보장하지 않는다.
+
+ZIP에 여러 분할이 함께 들어갈 수 있다. 학습에는 `split == "train"`만 사용한다. `manifest.json`에 비어 있는 분할과 미배정 기록 수가 남는다. `observability.json`은 선택한 모든 기록의 원본이 확인되고 관측 보고서의 세션 목록에 포함될 때만 해당 보고서를 담는다. 기존 저장소에 세션 목록이 없으면 아래 `audit` 명령으로 보고서를 다시 등록한다.
 
 CLI는 대용량, UI는 작은 묶음에 적합하다. UI의 요청 38 MiB, 단일 업로드 25 MiB, 최대 500 기록/20만 source rows, 128 MiB ZIP 제한을 넘어가면 CLI를 이용한다. SQLite+NPZ 로컬 카탈로그이며 멀티유저 서버 또는 현장 실시간 로봇 제어용이 아니다.
 
@@ -70,7 +72,10 @@ python -m pip install playwright
 python -m playwright install chromium
 python product_v05/test_ui.py --actual .brown-actual --raw .brown-input
 python product_v05/benchmark.py .brown-actual .brown-input benchmark_local.json
+python product_v05/benchmark.py .brown-actual .brown-input benchmark_legacy.json --legacy
 ```
+
+기본 평가는 원본 학습 분할에서 보류 질량을 제외하고 해당 질량의 원본 시험 분할만 평가한다. 검증 분할은 사용하지 않는다. 개발에 사용한 자료이며 시드 5개가 같은 시험 에피소드 12건을 반복 사용하므로 `DESCRIPTIVE_ONLY`로 기록한다. `--legacy`는 이전 질량 분할과 +5%p 기준을 재현한다. `maximum_improvement`는 두 비교군 중 높은 점수에서 100%까지 남은 폭이다. 두 평가 모두 오프라인 작업 분류에 한정된다.
 
 [v0.5.1 수정 결과](INTEGRITY_RESULTS.md) · [v0.5 역사적 실험 보고서](RESULTS.md) · [수치 근거 및 다운로드 검증](acceptance_results.json) · [벤치마크 원시 결과](benchmark_results.json) · [검증 계약](CONTRACT.md).
 
