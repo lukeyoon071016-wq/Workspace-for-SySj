@@ -1,0 +1,141 @@
+{
+  "property_families": 37,
+  "passed": 37,
+  "suites": [
+    {
+      "directory": "prototype",
+      "suite": "test_properties.js",
+      "expected": 4,
+      "passed": 4,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 0.638,
+      "ok": true
+    },
+    {
+      "directory": "real_data",
+      "suite": "test_properties",
+      "expected": 5,
+      "passed": 5,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 1.601,
+      "ok": true
+    },
+    {
+      "directory": "contact_v03",
+      "suite": "test_properties",
+      "expected": 1,
+      "passed": 1,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 2.594,
+      "ok": true
+    },
+    {
+      "directory": "observability_v04",
+      "suite": "test_properties",
+      "expected": 7,
+      "passed": 7,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 0.411,
+      "ok": true
+    },
+    {
+      "directory": "product_v05",
+      "suite": "test_properties",
+      "expected": 16,
+      "passed": 16,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 15.379,
+      "ok": true
+    },
+    {
+      "directory": "product_v05",
+      "suite": "test_ui_properties.js",
+      "expected": 4,
+      "passed": 4,
+      "skipped": 0,
+      "exit_code": 0,
+      "seconds": 0.751,
+      "ok": true
+    }
+  ],
+  "mutations_requested": true,
+  "mutations": [
+    {
+      "id": "M01",
+      "path": "prototype/bridge.js",
+      "test": "P01",
+      "status": "killed",
+      "seconds": 0.309
+    },
+    {
+      "id": "M02",
+      "path": "real_data/protocol.py",
+      "test": "ProtocolProperties.test_P06_fold_is_exact_set_and_no_source_overlap",
+      "status": "killed",
+      "seconds": 1.307
+    },
+    {
+      "id": "M03",
+      "path": "real_data/convert.py",
+      "test": "ConversionProperties.test_P08_csv_physical_spans_and_malformed_width",
+      "status": "killed",
+      "seconds": 1.352
+    },
+    {
+      "id": "M04",
+      "path": "contact_v03/evaluate.py",
+      "test": "FailureReviewProperties.test_P10_unique_records_confusion_and_exclusion",
+      "status": "killed",
+      "seconds": 2.685
+    },
+    {
+      "id": "M05",
+      "path": "observability_v04/source_https.py",
+      "test": "HTTPSProperties.test_P11_retry_gate_truth_table_and_failed_retry_not_cached",
+      "status": "killed",
+      "seconds": 0.399
+    },
+    {
+      "id": "M06",
+      "path": "observability_v04/brown_download.py",
+      "test": "OfflineProperties.test_P14_native_pin_metadata_and_byte_mutations",
+      "status": "killed",
+      "seconds": 0.275
+    },
+    {
+      "id": "M07",
+      "path": "product_v05/qualification.py",
+      "test": "ReplayProperties.test_P17_replay_corrupt_fields_rejected_across_robots_splits_masks",
+      "status": "killed",
+      "seconds": 6.28
+    },
+    {
+      "id": "M08",
+      "path": "product_v05/core.py",
+      "test": "CatalogProperties.test_P24_chart_extrema_gaps_and_ranges",
+      "status": "killed",
+      "seconds": 2.31
+    },
+    {
+      "id": "M09",
+      "path": "product_v05/core.py",
+      "test": "ReplayProperties.test_P17_replay_corrupt_fields_rejected_across_robots_splits_masks",
+      "status": "killed",
+      "seconds": 1.653
+    },
+    {
+      "id": "M10",
+      "path": "product_v05/static/app.js",
+      "test": "P30",
+      "status": "killed",
+      "seconds": 0.497
+    }
+  ],
+  "killed": 10,
+  "ok": true
+}

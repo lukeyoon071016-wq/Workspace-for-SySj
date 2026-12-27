@@ -20,3 +20,6 @@ good
 
 - [공동 기술 검토 및 v0.6 이후 연구 계획](BROWN_PROJECT_TECHNICAL_REVISION.txt)
 - [v0.5.1 원본 재변환 적격성·분할·운영 결함 수정 및 실증](product_v05/INTEGRITY_RESULTS.md)
+
+- [과거 결함 속성 테스트 및 재현 명령](tests/PROPERTY_REGRESSIONS.md)
+- [속성·변이 테스트 실행 결과](tests/property_results.json)
