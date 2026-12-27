@@ -30,7 +30,7 @@ class SourceHTTPS:
             if (sys.platform != "win32" or self.context is not None
                     or os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR")
                     or not isinstance(exc.reason, ssl.SSLCertVerificationError)
-                    or exc.reason.verify_code != 10):  # X509_V_ERR_CERT_HAS_EXPIRED
+                    or getattr(exc.reason, "verify_code", None) != 10):  # X509_V_ERR_CERT_HAS_EXPIRED
                 raise
         # Retry once with trusted roots only. A genuinely expired server
         # certificate or a hostname mismatch still fails verification.

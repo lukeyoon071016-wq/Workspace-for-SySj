@@ -41,3 +41,19 @@ NIST DOI 10.18434/T4/1500929 and Zenodo DOI 10.5281/zenodo.6364950 were relevant
 ## Next decision
 
 Core translator may be used as an offline data-quality/audit product. No evidence of learned skill transfer or actual task savings. Require a calibrated, time-valid frame graph in measured SI, known tool/object transform, fixture target geometry, independent contact/effect labels and coverage/uncertainty before testing successful cross-hardware state-transition reuse. Do not scale H2 or assert true calibration from retrospective endpoint consistency.
+
+## TLS 오류가 발생할 때
+
+PC의 날짜·시간과 신뢰하는 인증기관, 네트워크 프록시를 확인하세요. 인증서 검증은 끄지 마세요.
+이미 받은 파일 또는 정상적으로 연결되는 PC에서 복사한 파일은 저장소 루트에서 아래와 같이 검증합니다.
+첫 명령에는 원본 poses.zip을 .brown-observability-input/tuwien_poses.zip으로 저장하세요.
+두 번째 명령은 native_selection.json에 지정된 HDF5 두 파일이 native 폴더에 있을 때만 실행합니다.
+
+```sh
+python observability_v04/acquire_pose.py .brown-observability-input --offline
+python observability_v04/rangezip.py .brown-observability-input/native --select observability_v04/native_selection.json --offline
+```
+
+오프라인 모드는 네트워크 요청 없이 저장소에 고정된 크기와 SHA-256을 대조합니다.
+메타데이터를 새로 받지 않으며, 두 센서 파일이 모두 일치하면 로컬 검증 기록으로 member_manifest.json을 갱신합니다.
+실패하면 이전 기록이 남아 있을 수 있으므로 다음 분석을 중단하세요. v0.3 입력은 별도로 필요합니다.
