@@ -34,6 +34,13 @@ def checked_npz(raw):
  with np.load(io.BytesIO(raw),allow_pickle=False) as a:return {k:a[k] for k in a.files}
 def encode_npz(a):
  b=io.BytesIO();np.savez_compressed(b,**a);return b.getvalue()
+def exact_double(x):
+ if x.dtype.kind not in "iuf":raise ValueError("real numeric data required")
+ with np.errstate(over="ignore",invalid="ignore"):
+  y=x.astype(np.float64,copy=False)
+  if not np.array_equal(y.astype(x.dtype,copy=False),x,equal_nan=True):
+   raise ValueError("lossy float64 conversion")
+ return y
 def normalize_pair(j,arrays,*,source_root=None,hash_cache=None,checked_by_adapter=False):
  schema=j.get("schema");c=j.get("channels")
  if not isinstance(c,dict) or not c:raise ValueError("missing channels")
@@ -68,7 +75,7 @@ def normalize_pair(j,arrays,*,source_root=None,hash_cache=None,checked_by_adapte
  if set(arrays)!=expected:raise ValueError("unexpected or missing source arrays")
  if schema.endswith("v0.2") and j["n"]!=len(row):raise ValueError("source sample count mismatch")
  if scope=="insertion_prefix" and (len(row)==0 or [int(row[0]),int(row[-1])]!=s["source_global_rows"]):raise ValueError("source prefix bounds mismatch")
- data={"time_s":np.asarray(raw_time,dtype=np.float64),"source_row":np.asarray(row)}
+ data={"time_s":exact_double(raw_time),"source_row":np.asarray(row)}
  channels={}
  for k,meta in c.items():
   a=np.asarray(arrays[k+"__value"]);v=np.asarray(arrays[k+"__valid"])
@@ -101,6 +108,9 @@ def validate(m,a):
  t=np.asarray(a["time_s"]);r=np.asarray(a["source_row"])
  if not np.issubdtype(t.dtype,np.number) or np.iscomplexobj(t) or t.ndim!=1 or not len(t) or len(t)>1000000 or not np.isfinite(t).all() or np.any(t[1:]<=t[:-1]):raise ValueError("invalid ordered time axis")
  if r.shape!=t.shape or not np.issubdtype(r.dtype,np.integer) or np.any(r[1:]<=r[:-1]) or np.any(r<0):raise ValueError("invalid source rows")
+ t=exact_double(t)
+ if not np.isfinite(float(t[-1])-float(t[0])):raise ValueError("invalid time axis duration")
+ if int(r[-1])>2**63-1:raise ValueError("source row exceeds int64")
  if not m["channels"]:raise ValueError("no channels")
  allowed={"time_s","source_row"};quality={};n=len(t)
  for k,c in m["channels"].items():
@@ -108,13 +118,18 @@ def validate(m,a):
   v=np.asarray(a[k+"__value"]);mask=np.asarray(a[k+"__valid"]);allowed.update({k+"__value",k+"__valid"})
   if v.shape!=(n,c["width"]) or mask.shape!=v.shape or mask.dtype!=np.bool_ or not np.issubdtype(v.dtype,np.number) or np.iscomplexobj(v):raise ValueError("shape/type/mask mismatch: "+k)
   if not np.array_equal(np.isfinite(v),mask) or np.isinf(v).any():raise ValueError("invalid value/mask semantics: "+k)
+  exact_double(v)
+  if c.get("frame") is not None and not isinstance(c["frame"],str):raise ValueError("invalid channel frame")
   if c["role"] in ("reserved","unavailable") and mask.any():raise ValueError("reserved data marked valid")
   if c.get("fields") is not None and len(c["fields"])!=c["width"]:raise ValueError("field width mismatch")
   quality[k]={"valid":int(mask.sum()),"masked":int(mask.size-mask.sum()),"width":c["width"],"role":c["role"],"unit":c["unit"],"frame":c.get("frame"),"unknown_unit":c["unit"] not in PHYSICAL_UNITS}
  if set(a)!=allowed:raise ValueError("undeclared arrays")
+ if not isinstance(m.get("candidates",[]),list):raise ValueError("invalid candidates")
  for c in m.get("candidates",[]):
+  if not isinstance(c,dict) or any(type(c.get(k)) is not int for k in ("start_sample","end_sample")):raise ValueError("integer candidate bounds required")
   if not 0<=c.get("start_sample",-1)<=c.get("end_sample",-1)<n:raise ValueError("candidate outside samples")
-  if c.get("validity",{}).get("executable") is True:raise ValueError("candidate marked executable")
+  validity=c.get("validity",{})
+  if not isinstance(validity,dict) or validity.get("executable",False) is not False:raise ValueError("candidate marked executable")
  return {"samples":n,"duration_s":float(t[-1]-t[0]),"valid_cells":sum(c["valid"] for c in quality.values()),"masked_cells":sum(c["masked"] for c in quality.values()),"unknown_unit_channels":sum(c["unknown_unit"] for c in quality.values()),"channels":quality,"candidates":len(m.get("candidates",[])),"physical_reuse":"BLOCKED"}
 def sig(m):
  d={"dataset":m["dataset"],"robot":m["robot"],"scope":m["scope"],"source_schema":m["source_schema"],"channels":{k:{f:v.get(f) for f in ("role","unit","frame","width","fields")} for k,v in m["channels"].items()}}
@@ -152,6 +167,10 @@ class Catalog:
    with conn:yield conn
   finally:conn.close()
  def register(self,m,a,*,source_root=None):
+  if m.get("source_integrity")=="source_bytes_checked":
+   m=dict(m,source_integrity="source_claim_only")
+  return self._register(m,a,source_root=source_root)
+ def _register(self,m,a,*,source_root=None):
   # Never trust a caller-supplied qualification; evidence is generated here.
   m={k:v for k,v in m.items() if k not in DISPLAY_FIELDS};q=validate(m,a)
   identity={k:m.get(k) for k in ("dataset","robot","source_schema","source_episode","scope","source_sha256","recording_group")}
@@ -172,17 +191,27 @@ class Catalog:
      db.execute("UPDATE records SET metadata=? WHERE id=?",(canonical(m),i))
     if proof:db.execute("INSERT OR REPLACE INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
     return i,False
-   with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:tmp=pathlib.Path(f.name);f.write(encode_npz(a))
+   db.execute("INSERT INTO records VALUES(?,?,?)",(i,d,canonical(m)))
+   if proof:db.execute("INSERT INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
+   payload=encode_npz(a)
+   with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:tmp=pathlib.Path(f.name)
    try:
-    os.replace(tmp,p);db.execute("INSERT INTO records VALUES(?,?,?)",(i,d,canonical(m)))
-    if proof:db.execute("INSERT INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
+    tmp.write_bytes(payload)
+    os.replace(tmp,p)
+    try:db.commit()
+    except sqlite3.Error:
+     if db.in_transaction:p.unlink(missing_ok=True)
+     raise
    finally:
     if tmp.exists():tmp.unlink()
   return i,True
+ def _view(self,m,d,p):
+  proof=json.loads(p) if p and (self.root/"records"/(m["id"]+".npz")).is_file() else None
+  return effective(m,d,proof)
  def list(self):
   with self.db() as db:
    rows=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest ORDER BY r.id").fetchall()
-  return [effective(json.loads(m),d,json.loads(p) if p else None) for m,d,p in rows]
+  return [self._view(json.loads(m),d,p) for m,d,p in rows]
  def page(self,search,filters,page,limit):
   fields=("dataset","robot","scope","signature")
   where=[];args=[]
@@ -199,7 +228,7 @@ class Catalog:
    query="""SELECT r.metadata,r.digest,e.evidence FROM records r
             LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest"""
    rows=db.execute(query+condition+" ORDER BY r.id LIMIT ? OFFSET ?",[*args,limit,page*limit])
-   items=[short(effective(json.loads(m),d,json.loads(p) if p else None)) for m,d,p in rows]
+   items=[short(self._view(json.loads(m),d,p)) for m,d,p in rows]
    choices={k:[r[0] for r in db.execute(f"SELECT DISTINCT json_extract(metadata,'$.{k}') FROM records ORDER BY 1")] for k in fields[:3]}
   return dict(total=total,page=page,limit=limit,items=items,filters=choices)
  def get(self,i,arrays=False):
@@ -211,7 +240,7 @@ class Catalog:
   if arrays:
    a=checked_npz((self.root/"records"/(i+".npz")).read_bytes());m["quality"]=validate(m,a)
    if artifact_digest(m,a)!=row[1]:raise ValueError("canonical record hash mismatch")
-  return effective(m,row[1],json.loads(row[2]) if row[2] else None),a
+  return self._view(m,row[1],row[2]),a
  def ingest_dir(self,path,source_root=None):
   path=pathlib.Path(path);new=0;old=0;failed=[];cache={}
   if not path.is_dir():return {"added":0,"existing":0,"failed":[{"file":str(path),"error":"normalized input directory missing"}]}
@@ -242,7 +271,7 @@ class Catalog:
    p=json_paths[name]
    try:
     j=json.loads(p.read_text(encoding="utf-8"));a=checked_npz(p.with_suffix(".npz").read_bytes());m,a=normalize_pair(j,a,source_root=source_root,hash_cache=cache)
-    _,added=self.register(m,a,source_root=source_root);new+=int(added);old+=int(not added)
+    _,added=self._register(m,a,source_root=source_root);new+=int(added);old+=int(not added)
    except Exception as e:failed.append({"file":p.name,"error":str(e)})
   return {"added":new,"existing":old,"failed":failed}
  def stats(self,rows=None):
@@ -284,7 +313,7 @@ def ingest_native(catalog,manifest):
       if role=="compensated_resampled":role="derived"
       m=dict(schema=SCHEMA,source_schema="REASSEMBLE original HDF5",dataset="REASSEMBLE native",robot="franka",source_episode=fpath.stem+":"+key,scope="native_stream",source_sha256=s["sha256"],source_path=s["name"],revision="TU Wien DOI 10.48436/0ewrv-8cb44 v1.0.0",license="CC BY 4.0",source_integrity="source_bytes_checked",lineage_kind="native_stream_index",recording_group="REASSEMBLE:recording_name:"+fpath.stem,task=None,channels={key:dict(role=role,unit="source_native_unknown",width=x.shape[1],fields=None,frame="native_unregistered")},source_label=None,candidates=[],truth={"physical_reuse":"blocked","contact_truth":"unknown","synchronization":"unverified"},source_metadata={"source_time_origin":float(t[0]),"clock":"stream_native","stream":key,"recording":fpath.stem})
       a={"time_s":t-t[0],"source_row":np.arange(len(t),dtype=np.int64),key+"__value":x,key+"__valid":mask}
-      _,added=catalog.register(m,a);res["added"]+=int(added);res["existing"]+=int(not added)
+      _,added=catalog._register(m,a);res["added"]+=int(added);res["existing"]+=int(not added)
      except Exception as ex:res["failed"].append({"file":s["name"]+":"+key,"error":str(ex)})
   except Exception as ex:res["failed"].append({"file":s["name"],"error":str(ex)})
  return res
@@ -358,7 +387,12 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
  if mode not in ("experience","command_supervision"):raise ValueError("unsupported export mode")
  ids=list(dict.fromkeys(ids))
  if not ids:raise ValueError("select at least one record")
- out=pathlib.Path(out);out.parent.mkdir(parents=True,exist_ok=True)
+ out=pathlib.Path(out)
+ root=catalog.root.resolve()
+ dest=out.resolve()
+ if dest.is_relative_to((root/"records").resolve()) or (dest.parent==root and (dest.name.lower().startswith("catalog.sqlite") or dest.name.lower()=="observability.json")):
+  raise ValueError("export would overwrite catalog data")
+ out.parent.mkdir(parents=True,exist_ok=True)
  metas=[catalog.get(i)[0] for i in ids]
  if mode=="command_supervision":
   opts=supervision_options(metas)
