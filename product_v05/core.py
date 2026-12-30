@@ -2,7 +2,10 @@
 from __future__ import annotations
 import argparse,base64,collections,hashlib,io,json,os,pathlib,re,sqlite3,tempfile,zipfile
 from contextlib import contextmanager
-from qualification import PHYSICAL_UNITS, origin_split, proof_current, verify_nad, registry, converter
+if __package__:
+ from .qualification import PHYSICAL_UNITS, origin_split, proof_current, verify_nad, registry, converter
+else:  # Existing standalone CLI and tests.
+ from qualification import PHYSICAL_UNITS, origin_split, proof_current, verify_nad, registry, converter
 import numpy as np
 import pandas as pd
 import pyarrow as pa
