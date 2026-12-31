@@ -296,7 +296,9 @@ class RangeInvariants(unittest.TestCase):
             client = RangeFile(size=10, cap=5)
             context = ssl.create_default_context()
             retry = Body(b"abcd") if succeed else error
-            with patch("source_https.sys.platform", "win32"), \
+            # Do not change sys.platform globally: on Linux ssl would try to
+            # enumerate the Windows certificate store before opening the mock.
+            with patch("source_https.sys", platform="win32"), \
                     patch.dict(os.environ, SSL_CERT_FILE="", SSL_CERT_DIR=""), \
                     patch("source_https.windows_root_context", return_value=context) as roots, \
                     patch("urllib.request.OpenerDirector.open", side_effect=[error, retry]) as op:
