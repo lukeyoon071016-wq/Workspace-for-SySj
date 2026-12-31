@@ -20,7 +20,7 @@
 
 **판정: `INCONCLUSIVE`.** 대상 시연만 쓴 A는 세 시드 모두 10회에서 처음 통과했다. 원천 12회를 함께 사용한 B와 E는 모두 대상 시연 0회에서 통과했다. B의 필요 시간이 0분이므로 E의 추가 절감률은 정의되지 않는다. 이 조건에서 Brown 고유의 이득은 확인되지 않았다.
 
-설계 커밋 `ad70fa8` · [사전 계약](DESIGN.md) · [실행법](README.md) · [요약 JSON](reference/summary.json) · [검증·시험 곡선 108행](reference/curves.csv) · [실행 환경](reference/runtime.json) · [실제 자료 감사](reference/nad_audit.json)
+설계 커밋 `7b7ac72` · [사전 계약](DESIGN.md) · [실행법](README.md) · [요약 JSON](reference/summary.json) · [검증·시험 곡선 108행](reference/curves.csv) · [실행 환경](reference/runtime.json) · [실제 자료 감사](reference/nad_audit.json)
 
 ## 1. 사전에 정한 예산 선택
 
