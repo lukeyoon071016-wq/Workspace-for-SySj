@@ -4,6 +4,8 @@ This is the next empirical layer of Brown Project: a contact-rich data reader an
 
 ## Reproduce
 
+v0.5.2: regenerate `features.npz`, `records.json` and `reassemble_summary.json` together. Evaluation now requires pinned source Parquet and metadata for a full row-by-row replay, even when the cached feature binding matches. The 30 Hz derivative window requires at most 50 ms per interval for pose, compensated force and torque. This checks the resampled table only; it cannot establish native sensor continuity. Quaternion signs are canonicalized before enforcing continuity.
+
 `evaluation.json` now includes `retrospective_failure_review` for each model. These are pooled counts on included held-out segments with failure as the positive class. Exclusions are reported by outcome. Precision, recall and prevalence describe the annotated sample; they do not establish warning lead time or recovery success. The original group-macro balanced accuracy and decision rule remain unchanged.
 
 Run from repository root with Python 3.11+ and a local scratch directory. Tested package versions in requirements.txt. Acquisition uses original public repository revisions and tabular files only (~463 MB), verifies immutable upstream SHA/Git blob hashes and local SHA-256; no image/video/audio download.
@@ -14,7 +16,7 @@ python contact_v03/acquire.py .brown-contact-input --dataset reassemble --worker
 python contact_v03/acquire.py .brown-contact-input --dataset piper --workers 6
 python contact_v03/contact.py .brown-contact-input .brown-contact-output --dataset reassemble
 python contact_v03/contact.py .brown-contact-input .brown-contact-output --dataset piper
-OPENBLAS_NUM_THREADS=1 python contact_v03/evaluate.py .brown-contact-output
+OPENBLAS_NUM_THREADS=1 python contact_v03/evaluate.py .brown-contact-output --raw .brown-contact-input
 OPENBLAS_NUM_THREADS=1 python contact_v03/diagnostic.py .brown-contact-input .brown-contact-output
 BROWN_RAW=.brown-contact-input BROWN_OUT=.brown-contact-output python -m unittest discover -s contact_v03 -p 'test*.py' -v
 ```

@@ -69,7 +69,7 @@ class ReplayProperties(unittest.TestCase):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=pathlib.Path(self.tmp.name);self.c=core.Catalog(self.p/"db")
  def test_P17_replay_corrupt_fields_rejected_across_robots_splits_masks(self):
   for seed,s in enumerate(self.specs):
-   j,a=fixture(self.raw,s);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],s["split"]);p=self.p/"ok.zip";core.export(self.c,[i],p,"command_supervision",F,T);man,t,_=unpack(p)
+   j,a=fixture(self.raw,s);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],s["split"]);p=self.p/f"ok-{seed}.zip";core.export(self.c,[i],p,"command_supervision",F,T);man,t,_=unpack(p)
    rows=list(csv.DictReader(io.StringIO((self.raw/s["file"]).read_text())));ff=j["channels"][F]["fields"];tf=j["channels"][T]["fields"];ok=[r for r in rows if all(r[k]!="" for k in ff+tf)]
    self.assertEqual(man["rows"]+man["excluded_rows"],len(rows));self.assertEqual(t["source_row"].to_pylist(),[k+2 for k,r in enumerate(rows) if all(r[f]!="" for f in ff+tf)]);np.testing.assert_allclose(t["observation"].to_pylist(),[[float(r[k]) for k in ff] for r in ok],rtol=1e-12,atol=1e-12);np.testing.assert_allclose(t["target"].to_pylist(),[[float(r[k]) for k in tf] for r in ok],rtol=1e-12,atol=1e-12);self.assertEqual(set(t["split"].to_pylist()),{s["split"]})
    for name,jj,av in mutations(j,a,seed):
@@ -104,7 +104,7 @@ class ReplayProperties(unittest.TestCase):
    for wrong in {"payload","measured","missing"}-{kind}:
     with self.assertRaises(ValueError):core.raw_csv(self.c,raw,robot,wrong,"raw.csv")
    i,_=core.raw_csv(self.c,raw,robot,kind,"raw.csv");self.assertEqual(self.c.get(i)[0]["qualification"]["qualification"],"inspection_only")
-   p=self.p/"experience.zip";core.export(self.c,[i],p);_,t,_=unpack(p);self.assertEqual(set(t["role"].to_pylist()),{"unverified"});self.assertEqual(set(t["role_status"].to_pylist()),{"unverified_declaration"})
+   p=self.p/f"experience-{i}.zip";core.export(self.c,[i],p);_,t,_=unpack(p);self.assertEqual(set(t["role"].to_pylist()),{"unverified"});self.assertEqual(set(t["role_status"].to_pylist()),{"unverified_declaration"})
    with self.assertRaises(ValueError):core.export(self.c,[i],self.p/"deny.zip","command_supervision",F,T)
    j,a=fixture(self.raw,s);name="unknown_"+s["file"];new=raw+b"\n";j["source"].update(file=name,source_path=name,sha256=core.sha(new));(self.raw/name).write_bytes(new);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],"unassigned");self.assertFalse(core.supervision_options([self.c.get(i)[0]])["eligible"])
  def test_P21_mixed_or_unqualified_batch(self):
@@ -200,7 +200,7 @@ class CatalogProperties(unittest.TestCase):
    self.assertEqual(got,want)
  def test_P26_experience_export_nulls_and_role(self):
   for seed in range(18):
-   m,a=generated(seed);i,_=self.c.register(m,a);p=self.root/"x.zip";ref=core.export(self.c,[i,i],p);d,t,meta=unpack(p);self.assertEqual(d,ref);self.assertEqual(d["record_count"],1);self.assertEqual(d["rows_per_split"],{"unassigned":len(a["time_s"])});self.assertEqual(d["masked_scalar_cells"],int((~a["observed__valid"]).sum()))
+   m,a=generated(seed);i,_=self.c.register(m,a);p=self.root/f"x-{seed}.zip";ref=core.export(self.c,[i,i],p);d,t,meta=unpack(p);self.assertEqual(d,ref);self.assertEqual(d["record_count"],1);self.assertEqual(d["rows_per_split"],{"unassigned":len(a["time_s"])});self.assertEqual(d["masked_scalar_cells"],int((~a["observed__valid"]).sum()))
    for k,row in enumerate(t.to_pylist()):
     self.assertEqual(row["role"],"unverified");self.assertEqual(row["declared_role"],"measured");self.assertEqual(row["valid"],a["observed__valid"][k].tolist());self.assertEqual(row["values"],[float(v) if ok else None for v,ok in zip(a["observed__value"][k],a["observed__valid"][k])])
    self.assertEqual(meta[0]["qualification"]["qualification"],"inspection_only")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse,base64,collections,hashlib,io,json,os,pathlib,re,sqlite3,tempfile,zipfile
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 if __package__:
  from .qualification import PHYSICAL_UNITS, origin_split, proof_current, verify_nad, registry, converter
 else:  # Existing standalone CLI and tests.
@@ -10,6 +11,10 @@ import numpy as np
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
+if __package__:
+ from . import contact_replay
+else:
+ import contact_replay
 
 SCHEMA="brown.workbench.v0.5"
 ROLES={"measured","command","derived","estimated","annotation","source_native","reserved","unavailable","observed_pose","measured_resampled","compensated_resampled","observed","source_derived_next_target","source_native_effort","source_native_action"}
@@ -25,6 +30,19 @@ def file_sha(p):
   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
  return h.hexdigest()
 def canonical(d):return json.dumps(d,sort_keys=True,separators=(",",":"),allow_nan=False,ensure_ascii=False)
+def strict_json(raw):
+ def unique(items):
+  result={}
+  for k,v in items:
+   if k in result:raise ValueError("duplicate JSON key: "+k)
+   result[k]=v
+  return result
+ return json.loads(raw,object_pairs_hook=unique)
+def publish_new(tmp,dest):
+ # Both paths on one filesystem. Windows rename, unlike POSIX, refuses an
+ # existing destination. link+temporary cleanup provides the same guarantee.
+ if os.name=="nt":os.rename(tmp,dest)
+ else:os.link(tmp,dest)
 def safe_path(root,rel):
  root=pathlib.Path(root).resolve();p=(root/rel).resolve()
  if not p.is_relative_to(root):raise ValueError("source path outside explicit dataset root")
@@ -54,6 +72,8 @@ def normalize_pair(j,arrays,*,source_root=None,hash_cache=None,checked_by_adapte
   revision=s.get("revision");license=s.get("license");label=None;task=s.get("task")
   truth={"object_state":"unknown","contact_truth":"unknown","physical_reuse":"blocked"}
  elif schema=="brown-project.contact-experience.v0.3":
+  if any(j.get(k,"unknown")!="unknown" for k in ("contact_truth","object_pose","outcome")) or j.get("skill_transfer","unverified")!="unverified":
+   raise ValueError("contact truth and physical effects must remain unknown")
   row=arrays["source_global_index"];lineage="source_global_index";s=j.get("source")
   if s:
    dataset="REASSEMBLE";robot="franka";scope="insertion_prefix";eid=s["id"];source_hash=s["source_sha256"];source_path=s["source_path"];local=source_path
@@ -76,7 +96,7 @@ def normalize_pair(j,arrays,*,source_root=None,hash_cache=None,checked_by_adapte
  expected={"time_s","source_row" if schema.endswith("v0.2") else "source_global_index"}|{k+suffix for k in c for suffix in ("__value","__valid")}
  if "source_terminal" in arrays:expected.add("source_terminal")
  if set(arrays)!=expected:raise ValueError("unexpected or missing source arrays")
- if schema.endswith("v0.2") and j["n"]!=len(row):raise ValueError("source sample count mismatch")
+ if schema.endswith("v0.2") and (type(j["n"]) is not int or j["n"]!=len(row)):raise ValueError("source sample count mismatch")
  if scope=="insertion_prefix" and (len(row)==0 or [int(row[0]),int(row[-1])]!=s["source_global_rows"]):raise ValueError("source prefix bounds mismatch")
  data={"time_s":exact_double(raw_time),"source_row":np.asarray(row)}
  channels={}
@@ -106,6 +126,10 @@ def legacy(j):
  return meta,data
 def validate(m,a):
  if m.get("schema")!=SCHEMA:raise ValueError("canonical schema")
+ if any(not isinstance(m.get(k),str) or not m[k] for k in ("source_schema","scope","dataset","robot","source_episode")):raise ValueError("invalid record identity")
+ if m.get("task") is not None and not isinstance(m["task"],str):raise ValueError("invalid task")
+ if m.get("source_schema")==contact_replay.SCHEMA and m.get("truth")!={"object_state":"unknown","contact_truth":"unknown","physical_reuse":"blocked"}:
+  raise ValueError("unsubstantiated contact truth")
  if not isinstance(m.get("source_integrity"),str) or not isinstance(m.get("recording_group"),str):raise ValueError("missing lineage")
  if m.get("source_sha256") is not None and not HASH.fullmatch(m["source_sha256"]):raise ValueError("bad source digest")
  t=np.asarray(a["time_s"]);r=np.asarray(a["source_row"])
@@ -117,14 +141,15 @@ def validate(m,a):
  if not m["channels"]:raise ValueError("no channels")
  allowed={"time_s","source_row"};quality={};n=len(t)
  for k,c in m["channels"].items():
-  if not isinstance(k,str) or not k or len(k)>160 or c.get("role") not in ROLES or not isinstance(c.get("width"),int) or not 1<=c["width"]<=1024 or not isinstance(c.get("unit"),str):raise ValueError("unregistered channel")
+  if not isinstance(k,str) or not k or len(k)>160 or c.get("role") not in ROLES or type(c.get("width")) is not int or not 1<=c["width"]<=1024 or not isinstance(c.get("unit"),str):raise ValueError("unregistered channel")
   v=np.asarray(a[k+"__value"]);mask=np.asarray(a[k+"__valid"]);allowed.update({k+"__value",k+"__valid"})
   if v.shape!=(n,c["width"]) or mask.shape!=v.shape or mask.dtype!=np.bool_ or not np.issubdtype(v.dtype,np.number) or np.iscomplexobj(v):raise ValueError("shape/type/mask mismatch: "+k)
   if not np.array_equal(np.isfinite(v),mask) or np.isinf(v).any():raise ValueError("invalid value/mask semantics: "+k)
   exact_double(v)
   if c.get("frame") is not None and not isinstance(c["frame"],str):raise ValueError("invalid channel frame")
   if c["role"] in ("reserved","unavailable") and mask.any():raise ValueError("reserved data marked valid")
-  if c.get("fields") is not None and len(c["fields"])!=c["width"]:raise ValueError("field width mismatch")
+  fields=c.get("fields")
+  if fields is not None and (not isinstance(fields,list) or len(fields)!=c["width"] or not all(isinstance(x,str) and x for x in fields)):raise ValueError("field width or type mismatch")
   quality[k]={"valid":int(mask.sum()),"masked":int(mask.size-mask.sum()),"width":c["width"],"role":c["role"],"unit":c["unit"],"frame":c.get("frame"),"unknown_unit":c["unit"] not in PHYSICAL_UNITS}
  if set(a)!=allowed:raise ValueError("undeclared arrays")
  if not isinstance(m.get("candidates",[]),list):raise ValueError("invalid candidates")
@@ -132,7 +157,13 @@ def validate(m,a):
   if not isinstance(c,dict) or any(type(c.get(k)) is not int for k in ("start_sample","end_sample")):raise ValueError("integer candidate bounds required")
   if not 0<=c.get("start_sample",-1)<=c.get("end_sample",-1)<n:raise ValueError("candidate outside samples")
   validity=c.get("validity",{})
-  if not isinstance(validity,dict) or validity.get("executable",False) is not False:raise ValueError("candidate marked executable")
+  if not isinstance(validity,dict) or validity.get("executable",False) is not False or c.get("executable",False) is not False:raise ValueError("candidate marked executable")
+  lo,hi=c["start_sample"],c["end_sample"]
+  for k in ("source_rows","source_global_rows"):
+   if k in c and (not isinstance(c[k],list) or any(type(x) is not int for x in c[k]) or c[k]!=[int(r[lo]),int(r[hi])]):raise ValueError("candidate row lineage mismatch")
+  for k,val in (("start_s",t[lo]),("end_s",t[hi]),("duration_s",t[hi]-t[lo])):
+   if k in c and (type(c[k]) not in (float,int) or not np.isclose(c[k],val,rtol=0,atol=1e-9)):raise ValueError("candidate time mismatch")
+  if c.get("contact_truth","unknown")!="unknown" or validity.get("contact_state","unknown")!="unknown":raise ValueError("unsubstantiated contact candidate")
  return {"samples":n,"duration_s":float(t[-1]-t[0]),"valid_cells":sum(c["valid"] for c in quality.values()),"masked_cells":sum(c["masked"] for c in quality.values()),"unknown_unit_channels":sum(c["unknown_unit"] for c in quality.values()),"channels":quality,"candidates":len(m.get("candidates",[])),"physical_reuse":"BLOCKED"}
 def sig(m):
  d={"dataset":m["dataset"],"robot":m["robot"],"scope":m["scope"],"source_schema":m["source_schema"],"channels":{k:{f:v.get(f) for f in ("role","unit","frame","width","fields")} for k,v in m["channels"].items()}}
@@ -140,7 +171,7 @@ def sig(m):
 def partition(m):
  # Only a known upstream partition is meaningful by default; never manufacture train.
  return origin_split(m)
-DISPLAY_FIELDS={"qualification","source_split","split_policy"}
+DISPLAY_FIELDS={"qualification","source_split","split_policy","evidence_level","archive_status","contact_replay","archive_sha256"}
 def effective(m,digest,proof=None):
  m=dict(m)
  m["source_split"]=m["split"]=partition(m)
@@ -150,6 +181,12 @@ def effective(m,digest,proof=None):
      and proof.get("source_sha256")==m.get("source_sha256") and proof.get("source_id")==m.get("source_episode")
      and proof.get("source_split")==m["split"] and proof.get("rows")==m["quality"]["samples"] and proof.get("role_status")=="verified_mapping")
  m["qualification"]=proof if ok else {"qualification":"inspection_only","role_status":"unverified_declaration","limit":"no current pinned-source replay evidence"}
+ contact=m["source_schema"]==contact_replay.SCHEMA and m["scope"]!="preview"
+ contact_ok=bool(contact and proof and proof.get("version")==contact_replay.version() and proof.get("artifact_sha256")==digest)
+ if contact:
+  m["contact_replay"]="matched" if contact_ok else "quarantined"
+  if not contact_ok:m["source_integrity"]="source_claim_only"
+ m["evidence_level"]="NORMALIZED_REPLAY_VERIFIED" if ok or contact_ok else "BYTES_CHECKED" if m["source_integrity"]=="source_bytes_checked" else "CLAIMED"
  return m
 def artifact_digest(m,a):
  basis={k:v for k,v in m.items() if k not in ({"source_integrity","id","quality","artifact_sha256","signature","split"}|DISPLAY_FIELDS)}
@@ -163,6 +200,17 @@ class Catalog:
   with self.db() as db:
    db.execute("CREATE TABLE IF NOT EXISTS records (id TEXT PRIMARY KEY, digest TEXT NOT NULL, metadata TEXT NOT NULL)")
    db.execute("CREATE TABLE IF NOT EXISTS replay_evidence (id TEXT PRIMARY KEY, digest TEXT NOT NULL, evidence TEXT NOT NULL, FOREIGN KEY(id) REFERENCES records(id))")
+   # Reconcile an interrupted publication under the same writer lock as register.
+   db.execute("BEGIN IMMEDIATE")
+   ids={row[0] for row in db.execute("SELECT id FROM records")}
+   self.recovered=[]
+   for path in (self.root/"records").iterdir():
+    orphan=re.fullmatch("[0-9a-f]{32}\\.npz",path.name) and path.stem not in ids
+    if orphan or re.fullmatch(r"\.brown-[\w-]+\.pending",path.name):
+     if not path.is_file() or path.is_symlink():continue
+     directory=self.root/"recovery";directory.mkdir(exist_ok=True)
+     dest=pathlib.Path(tempfile.mkdtemp(dir=directory))/path.name
+     path.rename(dest);self.recovered.append(dest)
  @contextmanager
  def db(self):
   conn=sqlite3.connect(self.root/"catalog.sqlite",timeout=30)
@@ -170,16 +218,19 @@ class Catalog:
    with conn:yield conn
   finally:conn.close()
  def register(self,m,a,*,source_root=None):
-  if m.get("source_integrity")=="source_bytes_checked":
+  if m.get("source_integrity") not in ("preview_excerpt","user_declared_raw","illustrative_or_user_declared","source_claim_only"):
    m=dict(m,source_integrity="source_claim_only")
   return self._register(m,a,source_root=source_root)
- def _register(self,m,a,*,source_root=None):
+ def _register(self,m,a,*,source_root=None,contact_cache=None):
   # Never trust a caller-supplied qualification; evidence is generated here.
   m={k:v for k,v in m.items() if k not in DISPLAY_FIELDS};q=validate(m,a)
   identity={k:m.get(k) for k in ("dataset","robot","source_schema","source_episode","scope","source_sha256","recording_group")}
   identity["row_bounds"]=[int(a["source_row"][0]),int(a["source_row"][-1])]
   i=sha(canonical(identity).encode())[:32];d=artifact_digest(m,a)
   proof=verify_nad(m,a,source_root,d)
+  if m["source_schema"]==contact_replay.SCHEMA and m["scope"]!="preview" and source_root is not None:
+   contact_replay.replay(m,a,source_root,{} if contact_cache is None else contact_cache,normalize_pair)
+   proof={"version":contact_replay.version(),"artifact_sha256":d,"qualification":"contact_inspection_only"}
   if proof:m["source_integrity"]="source_bytes_checked"
   m.update(id=i,artifact_sha256=d,signature=sig(m),split=partition(m),quality=q)
   p=self.root/"records"/(i+".npz")
@@ -188,29 +239,40 @@ class Catalog:
    if old:
     if old[0]!=d:raise ValueError("identity conflict; existing record preserved")
     if not p.is_file():raise ValueError("catalog record bytes missing")
-    stored=checked_npz(p.read_bytes());old_meta=json.loads(old[1]);validate(old_meta,stored)
+    payload=p.read_bytes();stored=checked_npz(payload);old_meta=json.loads(old[1]);validate(old_meta,stored)
     if artifact_digest(old_meta,stored)!=d:raise ValueError("existing record digest mismatch")
     if proof or (m["source_integrity"]=="source_bytes_checked" and old_meta["source_integrity"]!="source_bytes_checked"):
+     m["archive_sha256"]=sha(payload)
      db.execute("UPDATE records SET metadata=? WHERE id=?",(canonical(m),i))
     if proof:db.execute("INSERT OR REPLACE INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
     return i,False
+   payload=encode_npz(a)
+   m["archive_sha256"]=sha(payload)
    db.execute("INSERT INTO records VALUES(?,?,?)",(i,d,canonical(m)))
    if proof:db.execute("INSERT INTO replay_evidence VALUES(?,?,?)",(i,d,canonical(proof)))
-   payload=encode_npz(a)
-   with tempfile.NamedTemporaryFile(dir=p.parent,delete=False) as f:tmp=pathlib.Path(f.name)
+   f=tempfile.NamedTemporaryFile(dir=p.parent,prefix=".brown-",suffix=".pending",delete=False)
+   tmp=pathlib.Path(f.name)
    try:
-    tmp.write_bytes(payload)
-    os.replace(tmp,p)
+    with f:
+     f.write(payload);f.flush();os.fsync(f.fileno())
+    # Atomic create, never replace a file from a prior failed transaction.
+    publish_new(tmp,p)
     try:db.commit()
-    except sqlite3.Error:
+    except BaseException:
      if db.in_transaction:p.unlink(missing_ok=True)
      raise
    finally:
     if tmp.exists():tmp.unlink()
   return i,True
  def _view(self,m,d,p):
-  proof=json.loads(p) if p and (self.root/"records"/(m["id"]+".npz")).is_file() else None
-  return effective(m,d,proof)
+  path=self.root/"records"/(m["id"]+".npz")
+  try:
+   status="missing" if not path.is_file() else "legacy" if not m.get("archive_sha256") else "ok" if file_sha(path)==m["archive_sha256"] else "corrupt"
+  except OSError:status="unreadable"
+  proof=json.loads(p) if p and status=="ok" else None
+  result=effective(m,d,proof)
+  result["archive_status"]=status
+  return result
  def list(self):
   with self.db() as db:
    rows=db.execute("SELECT r.metadata,r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e ON r.id=e.id AND r.digest=e.digest ORDER BY r.id").fetchall()
@@ -245,7 +307,7 @@ class Catalog:
    if artifact_digest(m,a)!=row[1]:raise ValueError("canonical record hash mismatch")
   return self._view(m,row[1],row[2]),a
  def ingest_dir(self,path,source_root=None):
-  path=pathlib.Path(path);new=0;old=0;failed=[];cache={}
+  path=pathlib.Path(path);new=0;old=0;failed=[];cache={};contact_cache={}
   if not path.is_dir():return {"added":0,"existing":0,"failed":[{"file":str(path),"error":"normalized input directory missing"}]}
   auxiliary={"summary.json","records.json","reassemble_summary.json","piper_summary.json","source_manifest.json","manifest.json"}
   json_paths={p.stem:p for p in path.glob("*.json") if p.name not in auxiliary}
@@ -273,12 +335,24 @@ class Catalog:
   for name in sorted(set(json_paths)&set(npz_paths)):
    p=json_paths[name]
    try:
-    j=json.loads(p.read_text(encoding="utf-8"));a=checked_npz(p.with_suffix(".npz").read_bytes());m,a=normalize_pair(j,a,source_root=source_root,hash_cache=cache)
-    _,added=self._register(m,a,source_root=source_root);new+=int(added);old+=int(not added)
+    j=strict_json(p.read_bytes());a=checked_npz(p.with_suffix(".npz").read_bytes());m,a=normalize_pair(j,a,source_root=source_root,hash_cache=cache)
+    _,added=self._register(m,a,source_root=source_root,contact_cache=contact_cache);new+=int(added);old+=int(not added)
    except Exception as e:failed.append({"file":p.name,"error":str(e)})
   return {"added":new,"existing":old,"failed":failed}
  def stats(self,rows=None):
-  rows=self.list() if rows is None else rows
+  if rows is None:
+   # Do not materialize every transition and channel description just to
+   # count samples. Keep full NAD identity/split metadata for the replay gate.
+   with self.db() as db:
+    records=db.execute("""SELECT json_remove(r.metadata,'$.candidates','$.channels','$.quality.channels'),
+                          r.digest,e.evidence FROM records r LEFT JOIN replay_evidence e
+                          ON r.id=e.id AND r.digest=e.digest""").fetchall()
+   def counts(record):
+    raw,d,p=record
+    return self._view(dict(json.loads(raw),channels={}),d,p)
+   if len(records)<64:rows=list(map(counts,records))
+   else:
+    with ThreadPoolExecutor(max_workers=4) as pool:rows=list(pool.map(counts,records))
   scope=collections.Counter(m["scope"] for m in rows);robots=collections.Counter(m["robot"] for m in rows)
   return {"records":len(rows),"robots":dict(robots),"scopes":dict(scope),"synchronous_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("episode","insertion_prefix")),"native_rows":sum(m["quality"]["samples"] for m in rows if m["scope"]=="native_stream"),"preview_rows":sum(m["quality"]["samples"] for m in rows if m["scope"] in ("preview","legacy")),"source_checked":sum(m["source_integrity"]=="source_bytes_checked" for m in rows),"replay_verified":sum(m["qualification"]["qualification"]=="verified_replay" for m in rows),"masked_cells":sum(m["quality"]["masked_cells"] for m in rows),"valid_cells":sum(m["quality"]["valid_cells"] for m in rows),"candidates":sum(m["quality"]["candidates"] for m in rows),"physical_reuse":"BLOCKED"}
  def audit(self,metas=None):
@@ -397,6 +471,8 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
   raise ValueError("export would overwrite catalog data")
  out.parent.mkdir(parents=True,exist_ok=True)
  metas=[catalog.get(i)[0] for i in ids]
+ if any(m.get("contact_replay")=="quarantined" for m in metas):raise ValueError("contact data quarantined: re-ingest with --raw and pinned source")
+ if any(m["archive_status"] in ("missing","corrupt","unreadable") for m in metas):raise ValueError("canonical record hash mismatch or archive unavailable")
  if mode=="command_supervision":
   opts=supervision_options(metas)
   if not opts["eligible"]:raise ValueError("supervision denied: "+opts["reason"])
@@ -408,6 +484,7 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
   with pq.ParquetWriter(datafile,schema,compression="zstd") as writer,open(p/"records.jsonl","w",encoding="utf-8",newline="\n") as metadata:
    for i in ids:
     m,a=catalog.get(i,True);n=len(a["time_s"])
+    if m.get("contact_replay")=="quarantined":raise ValueError("contact replay no longer valid")
     if mode=="command_supervision":
      opts=supervision_options([m])
      if not opts["eligible"] or feature not in opts["features"] or target not in opts["targets"]:raise ValueError("supervision qualification changed during export")
@@ -438,5 +515,6 @@ def export(catalog,ids,out,mode="experience",feature=None,target=None):
   tmp=p/"bundle.zip"
   with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED) as z:
    for n in ("data.parquet","records.jsonl","manifest.json","observability.json"):z.write(p/n,n)
-  os.replace(tmp,out)
+  try:publish_new(tmp,out)
+  except FileExistsError:raise ValueError("export path already exists; choose a new filename") from None
  return manifest

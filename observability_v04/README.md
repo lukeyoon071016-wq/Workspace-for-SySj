@@ -1,5 +1,7 @@
 # Brown Project v0.4 — physical observability gate and original sensor audit
 
+v0.5.2: frame queries require both `max_translation_error_m` and `max_rotation_error_rad` from the caller's offline precision budget. Omit either to obtain `UNKNOWN`. Reverse edges and chained rotations include lever-arm error; conflicting paths and nonfinite results cannot authorize use. Absolute numeric tolerances are not sensor calibration values. The ZIP range budget covers response-body bytes read by the client, including rejected payloads, not headers, TLS or transport buffers. A read with uncertain accounting stops further requests.
+
 This step implements a fail-closed physical coordinate/wrench evidence contract, joins original board pose metadata, tests a conditional board-frame hypothesis against shuffled controls, and audits two actual native high-rate HDF5 recordings. It does not train or deploy a robot policy.
 
 ## Reproduction

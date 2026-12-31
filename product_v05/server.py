@@ -1,7 +1,7 @@
 """Local-only browser workbench. No remote requests or filesystem browsing."""
 import argparse,base64,json,os,pathlib,tempfile,urllib.parse
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from core import Catalog,chart,checked_npz,normalize_pair,legacy,raw_csv,export,short,ROOT,load_preview,supervision_options
+from core import Catalog,chart,checked_npz,normalize_pair,legacy,raw_csv,export,short,ROOT,load_preview,supervision_options,strict_json
 
 STATIC=pathlib.Path(__file__).parent/"static"
 REQUEST_CAP=38*1024*1024
@@ -23,7 +23,11 @@ def handler(catalog):
   def js(self,d,status=200):self.send_bytes(status,json.dumps(d,ensure_ascii=False,allow_nan=False).encode(),"application/json; charset=utf-8")
   def fail(self,e):
    status=404 if isinstance(e,KeyError) else 400 if isinstance(e,(ValueError,TypeError,UnicodeError,FileNotFoundError)) else 500
-   self.js({"error":str(e) if status!=500 else "Internal processing error; see local console"},status)
+   hint={"api/import":"규격, 채널, 원본 행과 파일 쌍을 확인하십시오. 접촉 자료 검증에는 CLI ingest --raw가 필요합니다.",
+         "api/export":"대상 기록의 파일 상태, 분할과 검증 수준을 확인하십시오. 대용량은 CLI export를 사용하십시오.",
+         "api/export-preview":"손상되거나 격리된 기록은 원본과 함께 다시 가져오십시오."}.get(self.path.strip("/"))
+   reason=str(e) if status!=500 else "Internal processing error; see local console"
+   self.js({"error":reason+(" · "+hint if hint else "")},status)
    if status==500:print(type(e).__name__,str(e),flush=True)
   def do_GET(self):
    if not self.allowed_host():self.js({"error":"Local host required"},403);return
@@ -56,20 +60,23 @@ def handler(catalog):
     if self.headers.get("Content-Type","").split(";")[0]!="application/json":self.close_connection=True;raise ValueError("JSON required")
     n=int(self.headers.get("Content-Length","0"))
     if not 0<n<=REQUEST_CAP:self.close_connection=True;raise ValueError("request size limit")
-    d=json.loads(self.rfile.read(n));path=urllib.parse.urlparse(self.path).path
+    d=strict_json(self.rfile.read(n));path=urllib.parse.urlparse(self.path).path
+    if not isinstance(d,dict):raise ValueError("JSON object required")
     if path=="/api/import":
      kind=d["kind"];b=decode(d["data"])
      if kind=="nad_csv":i,added=raw_csv(catalog,b,d["robot"],d["force_kind"],d.get("filename","data.csv"))
      elif kind=="normalized_pair":
-      j=json.loads(b);a=checked_npz(decode(d["arrays"]));m,a=normalize_pair(j,a);i,added=catalog.register(m,a)
+      j=strict_json(b);a=checked_npz(decode(d["arrays"]));m,a=normalize_pair(j,a);i,added=catalog.register(m,a)
      elif kind=="legacy_json":
-      m,a=legacy(json.loads(b));i,added=catalog.register(m,a)
+      m,a=legacy(strict_json(b));i,added=catalog.register(m,a)
      else:raise ValueError("unsupported import adapter")
      self.js({"id":i,"added":added});return
     if path=="/api/export-preview":
      ids=d.get("ids",[])
      if not isinstance(ids,list) or not ids or len(ids)>500:raise ValueError("select 1-500 records")
      metas=[catalog.get(i)[0] for i in dict.fromkeys(ids)]
+     if any(m.get("contact_replay")=="quarantined" or m["archive_status"] not in ("ok","legacy") for m in metas):
+      raise ValueError("unavailable archive or unverified contact data")
      self.js({"records":[{"id":m["id"],"name":m["source_episode"],"split":m["split"]} for m in metas],"supervision":supervision_options(metas)});return
     if path=="/api/export":
      ids=d.get("ids",[])

@@ -26,6 +26,7 @@ def check_page(page,url,errors):
  page.goto(url);expect(page.locator("#detail-content")).to_be_visible(timeout=20000);expect(page.locator("#chart-caption")).to_have_attribute("data-channel",__import__("re").compile(".+"))
 def main(args):
  errors=[]
+ args.out.mkdir(parents=True,exist_ok=True)
  with tempfile.TemporaryDirectory() as tmp,sync_playwright() as pw:
   b=pw.chromium.launch(executable_path=args.chromium or None,headless=True)
   with serve(pathlib.Path(tmp)/"한글 경로",True) as url:

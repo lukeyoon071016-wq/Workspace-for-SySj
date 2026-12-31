@@ -9,9 +9,16 @@ ROLES={"measured","command","derived","estimated","annotation","source_native","
 ARM_N={"omx":4,"so101":5,"franka":7}
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def strict_time(t):
-    t=np.asarray(t,dtype=float)
-    if t.ndim!=1 or not len(t) or not np.isfinite(t).all() or np.any(np.diff(t)<=0):raise ValueError("missing/nonfinite/duplicate/reversed clock")
-    return t-t[0]
+    raw=np.asarray(t)
+    if raw.dtype.kind not in "iuf" or raw.ndim!=1 or not len(raw):raise ValueError("missing or non-numeric clock")
+    with np.errstate(over="ignore",invalid="ignore"):
+        t=raw.astype(np.float64,copy=False)
+        if not np.isfinite(t).all() or not np.array_equal(t.astype(raw.dtype,copy=False),raw):
+            raise ValueError("nonfinite or inexact clock")
+        elapsed=t-t[0]
+    if not np.isfinite(elapsed).all() or np.any(elapsed[1:]<=elapsed[:-1]):
+        raise ValueError("duplicate, reversed or unrepresentable elapsed clock")
+    return elapsed
 def matrix(df,cols):
     missing=set(cols)-set(df.columns)
     if missing:raise ValueError("required columns missing: "+str(sorted(missing)))

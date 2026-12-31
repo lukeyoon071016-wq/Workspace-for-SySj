@@ -1,13 +1,18 @@
 """Typed observation conversion & early physical-transition candidates.
 No outcome/task identifiers enter features. No inferred contact/skill success.
 """
-import argparse, collections, hashlib, json, pathlib
+import argparse, collections, hashlib, io, json, pathlib
 import numpy as np
 import pandas as pd
-import pyarrow.parquet as pq
-from acquire import REPOS
+if __package__:
+    from .acquire import REPOS, specs
+else:
+    from acquire import REPOS, specs
 
 SCHEMA="brown-project.contact-experience.v0.3"
+REASSEMBLE_FPS=30
+# Quality bound on the derivative's frame timestamps only, not native sensor timing.
+MAX_GAP_S=1.5/REASSEMBLE_FPS
 POSE="observation.state.ee_pose"
 FORCE="observation.force.base"
 TORQUE="observation.torque.base"
@@ -66,20 +71,26 @@ def stat(x):
     if not np.isfinite(x).all():raise ValueError("nonfinite feature")
     return np.concatenate([x.mean(axis=0),x.std(axis=0),x.min(axis=0),x.max(axis=0)]+[c.mean(axis=0) for c in np.array_split(x,5)])
 def quaternion(q):
+    q=np.asarray(q,float)
     n=norm_rows(q)
     if not np.isfinite(n).all() or np.any(n<1e-6) or np.any(np.abs(n-1)>.05):raise ValueError("quaternion invalid")
     z=q/n[:,None]
-    # sign continuity, then canonical initial sign, preserving equivalent orientations
+    # Canonicalize each sample first. At an exact 180-degree tie (dot == 0)
+    # the first nonzero component stays positive, including when w == 0.
+    first=z[np.arange(len(z)),np.argmax(z!=0,axis=1)]
+    z[first<0]*=-1
     for j in range(1,len(z)):
         if z[j]@z[j-1]<0:z[j]*=-1
-    if z[0,0]<0:z*=-1
+    z[z==0]=0.
     return z
 def features(t,pose,force,torque):
-    """Only fixed 30-sample prefix arrays accepted; no metadata, outcome, action."""
-    if len(t)!=30 or pose.shape!=(30,7) or force.shape!=(30,3) or torque.shape!=(30,3):raise ValueError("prefix shape")
+    """Fixed 30-row REASSEMBLE derivative window; no metadata, outcome, action."""
+    t=np.asarray(t,float)
+    if t.shape!=(30,) or pose.shape!=(30,7) or force.shape!=(30,3) or torque.shape!=(30,3):raise ValueError("prefix shape")
     if not (np.isfinite(t).all() and np.isfinite(pose).all() and np.isfinite(force).all() and np.isfinite(torque).all()):raise ValueError("nonfinite prefix")
     dt=np.diff(t)
     if np.any(dt<=0) or not .85<=t[-1]-t[0]<=1.15:raise ValueError("prefix duration")
+    if np.any(dt>MAX_GAP_S):raise ValueError("prefix timestamp gap exceeds 50 ms")
     pos=pose[:,:3];q=quaternion(pose[:,3:])
     # A has identical underlying sensors but ordinary axis-wise summaries.
     A=stat(np.column_stack([pos-pos[0],q-q[0],force,torque]))
@@ -110,22 +121,74 @@ def family(task):
         if f in task.lower():return f
     return task
 def jsondump(p,d):p.write_text(json.dumps(d,indent=2,allow_nan=False))
-def reassemble(raw,out):
- files,fail,rows=manifest(raw,"reassemble")
- needed=["meta/info.json","meta/tasks.parquet","meta/episodes/chunk-000/file-000.parquet","meta/splits.json"]
- if not all(x in files for x in needed):raise RuntimeError("metadata integrity missing")
- meta=json.loads(files[needed[0]][0].read_text());tasks=pd.read_parquet(files[needed[1]][0]);mapping={int(x.task_index):str(i) for i,x in tasks.iterrows()}
- episodes=pd.read_parquet(files[needed[2]][0]);expected={int(x.episode_index):(int(x.length),int(x.dataset_from_index),int(x.dataset_to_index)) for _,x in episodes.iterrows()}
- names=json.loads(files[needed[3]][0].read_text())
- summary=collections.Counter();rejected=collections.Counter();validcells=collections.Counter();invalidcells=collections.Counter();features_out=[];records=[];seen=set()
- outmkdir=out/"segments";outmkdir.mkdir(parents=True,exist_ok=True)
- for path,(p,sha) in sorted(files.items()):
-    if not path.startswith("data/"):continue
-    df=pd.read_parquet(p,columns=list(OBS)+INDEX+["segment.index","segment.success"])
+
+def _reassemble_pins():
+    """Trust the reviewed registry shipped with this converter, never a cache's manifest."""
+    rows=json.loads(pathlib.Path(__file__).with_name("source_manifest.json").read_bytes())
+    required={s["path"] for s in specs() if s["dataset"]=="reassemble"}
+    repo,rev,_=REPOS["reassemble"]
+    pins={}
+    for row in rows:
+        if row["dataset"]!="reassemble":continue
+        path=row["path"]
+        if path in pins or row["repo"]!=repo or row["revision"]!=rev or row["status"]!="acquired":
+            raise ValueError("invalid REASSEMBLE source registry")
+        pins[path]={k:row[k] for k in ("revision","sha256","bytes")}
+    if set(pins)!=required:raise ValueError("incomplete REASSEMBLE source registry")
+    return pins
+
+class ReassembleSource:
+    """Verified reads from a REASSEMBLE derivative directory; one pass per instance."""
+    def __init__(self,root):
+        self.root=pathlib.Path(root).resolve()
+        self.pins=_reassemble_pins()
+        self.shards=sorted(p for p in self.pins if p.startswith("data/"))
+        self.info=json.loads(self.read("meta/info.json"))
+        if self.info.get("fps")!=REASSEMBLE_FPS:raise ValueError("expected REASSEMBLE 30 Hz derivative")
+        self.counts=collections.Counter()
+        self.rejected=collections.Counter()
+        self.valid=collections.Counter()
+        self.invalid=collections.Counter()
+
+    def read(self,path):
+        pin=self.pins[path]
+        p=(self.root/path).resolve()
+        if not p.is_relative_to(self.root) or not p.is_file() or p.stat().st_size!=pin["bytes"]:
+            raise ValueError("missing or invalid pinned REASSEMBLE file: "+path)
+        b=p.read_bytes()
+        if len(b)!=pin["bytes"] or hashlib.sha256(b).hexdigest()!=pin["sha256"]:
+            raise ValueError("pinned REASSEMBLE SHA-256 mismatch: "+path)
+        return b
+
+    def parquet(self,path,columns=None):
+        # Parse precisely the bytes just verified, without reopening a mutable path.
+        return pd.read_parquet(io.BytesIO(self.read(path)),columns=columns)
+
+    def complete(self):
+        return (self.counts["recordings_parsed"]==self.info["total_episodes"] and
+                self.counts["frames_parsed"]==self.info["total_frames"])
+
+    def replay(self,shard=None):
+        if shard is not None:
+            if shard not in self.shards:raise ValueError("unknown REASSEMBLE shard")
+            yield from _segments(self,[shard])
+        else:
+            self.read("README.md")
+            yield from _segments(self,self.shards)
+            if not self.complete():raise ValueError("incomplete REASSEMBLE recording inventory")
+
+def _segments(source,paths,*,census=False):
+ tasks=source.parquet("meta/tasks.parquet");mapping={int(x.task_index):str(i) for i,x in tasks.iterrows()}
+ episodes=source.parquet("meta/episodes/chunk-000/file-000.parquet");expected={int(x.episode_index):(int(x.length),int(x.dataset_from_index),int(x.dataset_to_index)) for _,x in episodes.iterrows()}
+ names=json.loads(source.read("meta/splits.json"))
+ summary=source.counts;rejected=source.rejected;seen=set()
+ for path in paths:
+    sha=source.pins[path]["sha256"]
+    df=source.parquet(path,columns=list(OBS)+INDEX+["segment.index","segment.success"])
     summary["frames_parsed"]+=len(df)
-    # Every source channel is validated; no silent truncation or force/effort substitution.
-    for key,(w,role,unit) in OBS.items():
-        a=matrix(df,key,w);validcells[key]+=int(np.isfinite(a).sum());invalidcells[key]+=int(np.isnan(a).sum())
+    if census:
+        for key,(w,role,unit) in OBS.items():
+            a=matrix(df,key,w);source.valid[key]+=int(np.isfinite(a).sum());source.invalid[key]+=int(np.isnan(a).sum())
     for eid,g in df.groupby("episode_index",sort=False):
         eid=int(eid)
         if eid in seen:raise ValueError("recording spans shards; requires explicit stitch")
@@ -163,16 +226,65 @@ def reassemble(raw,out):
             chans={}
             for key,(w,role,unit) in OBS.items():
                 av=matrix(zz,key,w);arr[key+"__value"]=av;arr[key+"__valid"]=np.isfinite(av);chans[key]={"role":role,"unit":unit,"width":w,"frame":"source_native_unregistered","resampled":True}
-            ident=f"{eid}_{sid}";np.savez_compressed(outmkdir/(ident+".npz"),**arr)
-            jsondump(outmkdir/(ident+".json"),dict(schema=SCHEMA,source=record,channels=chans,candidates=c,contact_truth="unknown",object_pose="unknown",skill_transfer="unverified"))
-            records.append(record);features_out.append((A,B));summary["candidates"]+=len(c)
-    print(path,"frames",len(df),"insertions accepted",len(records),flush=True)
+            segment=dict(schema=SCHEMA,source=record,channels=chans,candidates=c,contact_truth="unknown",object_pose="unknown",skill_transfer="unverified")
+            summary["eligible_insertions"]+=1;summary["candidates"]+=len(c)
+            yield segment,arr,A,B
+    if census:print(path,"frames",len(df),"insertions accepted",summary["eligible_insertions"],flush=True)
+ summary["recordings_parsed"]=len(seen)
+
+def replay_reassemble(root,*,shard=None):
+    """Yield (segment JSON, arrays, A, B) from pinned files under <raw>/reassemble.
+
+    A single registry-relative shard needs just that file and the four metadata files.
+    Exhaust the full iterator to check the recording and frame totals. No output writes.
+    """
+    yield from ReassembleSource(root).replay(shard)
+
+def canonical(value):
+    return json.dumps(value,sort_keys=True,separators=(",",":"),allow_nan=False).encode()
+
+def feature_binding(records,A,B):
+    """Bind ordered source records (including labels) and both tensors outside X."""
+    if not isinstance(records,list) or not records or any(
+            not isinstance(r,dict) or not isinstance(r.get("id"),str) for r in records):
+        raise ValueError("invalid segment inventory")
+    if len({r["id"] for r in records})!=len(records):
+        raise ValueError("empty or duplicate segment inventory")
+    for x in (A,B):
+        if x.dtype!=np.float64 or x.ndim!=2 or len(x)!=len(records) or not np.isfinite(x).all():
+            raise ValueError("invalid feature dtype, shape, count or values")
+    transform=pathlib.Path(__file__).read_text(encoding="utf-8").encode()
+    context=dict(version="brown.reassemble.prefix.v1",
+                 registry_sha256=hashlib.sha256(canonical(_reassemble_pins())).hexdigest(),
+                 transform_sha256=hashlib.sha256(transform).hexdigest())
+    rows=[]
+    for i,r in enumerate(records):
+        h=hashlib.sha256(canonical([context,i,r]))
+        for key,x in (("A",A[i]),("B",B[i])):
+            h.update(canonical([key,x.dtype.str,x.shape]))
+            h.update(x.tobytes())
+        rows.append(dict(id=r["id"],sha256=h.hexdigest()))
+    return dict(context,rows=rows)
+
+def reassemble(raw,out):
+ files,fail,rows=manifest(raw,"reassemble")
+ source=ReassembleSource(raw/"reassemble")
+ meta=source.info;summary=source.counts
+ paths=[p for p in source.shards if p in files]
+ if any(p.startswith("meta/") and p not in files for p in source.pins):raise RuntimeError("metadata integrity missing")
+ features_out=[];records=[]
+ outmkdir=out/"segments";outmkdir.mkdir(parents=True,exist_ok=True)
+ for segment,arr,A,B in _segments(source,paths,census=True):
+    record=segment["source"];ident=record["id"].replace(":","_")
+    np.savez_compressed(outmkdir/(ident+".npz"),**arr)
+    jsondump(outmkdir/(ident+".json"),segment)
+    records.append(record);features_out.append((A,B))
  if not records:raise ValueError("no eligible real insertion records")
- summary["recordings_parsed"]=len(seen);summary["eligible_insertions"]=len(records)
- summary["full_source"]=int(len(seen)==meta["total_episodes"] and summary["frames_parsed"]==meta["total_frames"] and not fail)
- np.savez_compressed(out/"features.npz",A=np.stack([a for a,b in features_out]),B=np.stack([b for a,b in features_out]))
+ summary["full_source"]=int(source.complete() and set(files)==set(source.pins) and not fail)
+ A,B=map(np.stack,zip(*features_out))
+ np.savez_compressed(out/"features.npz",A=A,B=B)
  jsondump(out/"records.json",records)
- return dict(counts=dict(summary),rejected=dict(rejected),valid_scalar_cells=dict(validcells),masked_scalar_cells=dict(invalidcells),acquired_files=len(files),failures=fail,expected_episodes=meta["total_episodes"],expected_frames=meta["total_frames"],source_license="CC BY 4.0",source_revision=REPOS["reassemble"][1],manifest=rows)
+ return dict(counts=dict(summary),rejected=dict(source.rejected),valid_scalar_cells=dict(source.valid),masked_scalar_cells=dict(source.invalid),acquired_files=len(files),failures=fail,expected_episodes=meta["total_episodes"],expected_frames=meta["total_frames"],source_license="CC BY 4.0",source_revision=REPOS["reassemble"][1],manifest=rows,feature_binding=feature_binding(records,A,B))
 def piper(raw,out):
  files,fail,rows=manifest(raw,"piper");summary=collections.Counter();valid=collections.Counter();missing=collections.Counter()
  if "meta/info.json" not in files:return dict(failures=fail+["no info"],acquired_files=len(files),manifest=rows)
@@ -195,5 +307,9 @@ def piper(raw,out):
     except Exception as exc:fail.append(dict(path=path,error=str(exc)))
  return dict(counts=dict(summary),acquired_files=len(files),valid_scalar_cells=dict(valid),masked_scalar_cells=dict(missing),failures=fail,expected_episodes=meta["total_episodes"],expected_frames=meta["total_frames"],manifest=rows)
 if __name__=="__main__":
- p=argparse.ArgumentParser();p.add_argument("raw",type=pathlib.Path);p.add_argument("out",type=pathlib.Path);p.add_argument("--dataset",choices=["reassemble","piper"],required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
- r=(reassemble if a.dataset=="reassemble" else piper)(a.raw,a.out);jsondump(a.out/(a.dataset+"_summary.json"),r);print({k:v for k,v in r.items() if k not in ("manifest","valid_scalar_cells","masked_scalar_cells")})
+    p=argparse.ArgumentParser();p.add_argument("raw",type=pathlib.Path);p.add_argument("out",type=pathlib.Path)
+    p.add_argument("--dataset",choices=["reassemble","piper"],required=True)
+    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    r=(reassemble if a.dataset=="reassemble" else piper)(a.raw,a.out)
+    jsondump(a.out/(a.dataset+"_summary.json"),r)
+    print({k:v for k,v in r.items() if k not in ("manifest","valid_scalar_cells","masked_scalar_cells","feature_binding")})
