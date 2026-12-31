@@ -101,6 +101,23 @@ class Example:
     command: Command
 
 
+def generic_source(raw: Episode) -> Example:
+    """B: conventional field mapping for the known PPP table frame, mm and ms."""
+    if raw.mapping != GANTRY:
+        raise ValueError("expected a PPP source recording")
+
+    def xy(point):
+        x, y = point
+        return x * 0.001, y * 0.001
+
+    obs, cmd = raw.observation, raw.command
+    return Example(
+        raw.id,
+        Observation(xy(obs.start), xy(obs.goal)),
+        Command(xy(cmd.pick), xy(cmd.place), cmd.lift * 0.001, cmd.travel * 0.001),
+    )
+
+
 def _features(obs: Observation):
     # A fixed table scale; no statistics from validation or test scenes.
     return [10 * x for x in (*obs.start, *obs.goal, dist(obs.start, obs.goal))]

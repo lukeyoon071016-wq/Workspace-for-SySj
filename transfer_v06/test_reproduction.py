@@ -25,10 +25,10 @@ class Reproduction(unittest.TestCase):
             # Verify that the disk selection precedes first access to test scenes.
             generate = exp.scenes
 
-            def guard(seed, split):
+            def guard(seed, split, protocol):
                 if split == "test":
                     self.assertEqual(len(json.loads((out / "selection.json").read_bytes())), 9)
-                return generate(seed, split)
+                return generate(seed, split, protocol)
 
             with patch.object(exp, "scenes", guard):
                 result = exp.run(out)

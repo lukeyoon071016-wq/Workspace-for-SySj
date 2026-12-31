@@ -8,8 +8,12 @@ def main():
         prog="python -m transfer_v06", description="Brown v0.6 offline transfer study"
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    simulation = commands.add_parser("run", help="run the fixed A/B/E MuJoCo protocol")
+    simulation = commands.add_parser("run", help="run a fixed MuJoCo protocol")
     simulation.add_argument("out", type=Path, help="new output directory")
+    simulation.add_argument(
+        "--profile", choices=("legacy", "expanded"), default="legacy",
+        help="legacy: A/B/E (default); expanded: A-E, five seeds, 100 test scenes per seed",
+    )
     audit = commands.add_parser("audit", help="check the pinned NAD pick-place inventory")
     audit.add_argument("normalized", type=Path)
     audit.add_argument("--raw", type=Path, required=True)
@@ -19,7 +23,7 @@ def main():
         if args.command == "run":
             from .experiment import run
 
-            result = run(args.out)
+            result = run(args.out, profile=args.profile)
         else:
             from .nad import audit_nad
 

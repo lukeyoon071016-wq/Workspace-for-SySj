@@ -1,0 +1,817 @@
+{
+  "schema": "brown.transfer.v0.6",
+  "scope": "SIMULATION_ONLY",
+  "physical_reuse": "BLOCKED",
+  "task": "pick_place_cylinder",
+  "source": {
+    "mapping": "ppp.mm.ms.v1",
+    "first_axis": [
+      0.1,
+      0.55
+    ],
+    "second_axis": [
+      -0.29,
+      0.29
+    ],
+    "max_z": 0.2,
+    "opening": 0.07,
+    "payload": 0.2,
+    "speed": 0.68,
+    "yaw_rate": null
+  },
+  "target": {
+    "mapping": "rpp.cm.s.y_minus_x.v1",
+    "first_axis": [
+      -1.1,
+      1.1
+    ],
+    "second_axis": [
+      0.14,
+      0.55
+    ],
+    "max_z": 0.17,
+    "opening": 0.064,
+    "payload": 0.15,
+    "speed": 0.42,
+    "yaw_rate": 1.5
+  },
+  "seeds": [
+    601,
+    602,
+    603,
+    604,
+    605
+  ],
+  "budgets": [
+    0,
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "splits": {
+    "source": [
+      1,
+      12,
+      [
+        [
+          0.06,
+          0.95
+        ],
+        [
+          0.1,
+          1.15
+        ]
+      ]
+    ],
+    "target": [
+      2,
+      20,
+      [
+        [
+          0.06,
+          0.95
+        ],
+        [
+          0.1,
+          1.15
+        ]
+      ]
+    ],
+    "validation": [
+      3,
+      100,
+      [
+        [
+          0.08,
+          0.85
+        ],
+        [
+          0.095,
+          1.05
+        ]
+      ]
+    ],
+    "test": [
+      4,
+      100,
+      [
+        [
+          0.07,
+          0.7
+        ],
+        [
+          0.12,
+          0.9
+        ],
+        [
+          0.06,
+          1.3
+        ],
+        [
+          0.105,
+          0.8
+        ]
+      ]
+    ]
+  },
+  "preflight": [
+    {
+      "scene": "pilot-0",
+      "device": "ppp.mm.ms.v1",
+      "success": true,
+      "reason": "success",
+      "duration_s": 2.88,
+      "collision": false,
+      "dropped": false,
+      "lifted": true,
+      "final_error_m": 0.0010001
+    },
+    {
+      "scene": "pilot-0",
+      "device": "rpp.cm.s.y_minus_x.v1",
+      "success": true,
+      "reason": "success",
+      "duration_s": 3.262,
+      "collision": false,
+      "dropped": false,
+      "lifted": true,
+      "final_error_m": 0.0009792
+    },
+    {
+      "scene": "pilot-1",
+      "device": "ppp.mm.ms.v1",
+      "success": true,
+      "reason": "success",
+      "duration_s": 2.992,
+      "collision": false,
+      "dropped": false,
+      "lifted": true,
+      "final_error_m": 0.0010002
+    },
+    {
+      "scene": "pilot-1",
+      "device": "rpp.cm.s.y_minus_x.v1",
+      "success": true,
+      "reason": "success",
+      "duration_s": 3.486,
+      "collision": false,
+      "dropped": false,
+      "lifted": true,
+      "final_error_m": 0.0002922
+    }
+  ],
+  "criteria": {
+    "min_rate": 0.9,
+    "max_violations": 0,
+    "min_savings_percent": 30,
+    "max_rate_loss": 0.05,
+    "primary_baselines": [
+      "A",
+      "B"
+    ],
+    "severe_violations": [
+      "collision",
+      "dropped"
+    ]
+  },
+  "profile": "expanded",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "status": "INCONCLUSIVE",
+  "demonstrations": [
+    {
+      "seed": 601,
+      "source_minutes": 0.578933333,
+      "source_count": 12,
+      "source_used_E": 12,
+      "retimed_E": 10,
+      "exclusions_E": {},
+      "demo_failures": {},
+      "target_count": 20,
+      "target_minutes": 1.052033333,
+      "source_used_C": 12,
+      "source_used_D": 12,
+      "excluded_no_carry_D": 0
+    },
+    {
+      "seed": 602,
+      "source_minutes": 0.5799,
+      "source_count": 12,
+      "source_used_E": 12,
+      "retimed_E": 9,
+      "exclusions_E": {},
+      "demo_failures": {},
+      "target_count": 20,
+      "target_minutes": 1.0318,
+      "source_used_C": 12,
+      "source_used_D": 12,
+      "excluded_no_carry_D": 0
+    },
+    {
+      "seed": 603,
+      "source_minutes": 0.579233333,
+      "source_count": 12,
+      "source_used_E": 12,
+      "retimed_E": 10,
+      "exclusions_E": {},
+      "demo_failures": {},
+      "target_count": 20,
+      "target_minutes": 1.0523,
+      "source_used_C": 12,
+      "source_used_D": 12,
+      "excluded_no_carry_D": 0
+    },
+    {
+      "seed": 604,
+      "source_minutes": 0.578533333,
+      "source_count": 12,
+      "source_used_E": 12,
+      "retimed_E": 8,
+      "exclusions_E": {},
+      "demo_failures": {},
+      "target_count": 20,
+      "target_minutes": 1.020633333,
+      "source_used_C": 12,
+      "source_used_D": 12,
+      "excluded_no_carry_D": 0
+    },
+    {
+      "seed": 605,
+      "source_minutes": 0.579666667,
+      "source_count": 12,
+      "source_used_E": 12,
+      "retimed_E": 11,
+      "exclusions_E": {},
+      "demo_failures": {},
+      "target_count": 20,
+      "target_minutes": 1.079466667,
+      "source_used_C": 12,
+      "source_used_D": 12,
+      "excluded_no_carry_D": 0
+    }
+  ],
+  "results": [
+    {
+      "seed": 601,
+      "arms": {
+        "A": {
+          "seed": 601,
+          "arm": "A",
+          "budget": 10,
+          "validation_rate": 1.0,
+          "max_minutes": 1.052033333,
+          "status": "CONFIRMED",
+          "minutes": 0.526533333,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "B": {
+          "seed": 601,
+          "arm": "B",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.052033333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "C": {
+          "seed": 601,
+          "arm": "C",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.052033333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "D": {
+          "seed": 601,
+          "arm": "D",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.052033333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "E": {
+          "seed": 601,
+          "arm": "E",
+          "budget": 1,
+          "validation_rate": 1.0,
+          "max_minutes": 1.052033333,
+          "status": "CONFIRMED",
+          "minutes": 0.048,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        }
+      },
+      "savings_vs": {
+        "A": {
+          "percent": 90.883768,
+          "success_delta": 0.0,
+          "passes": true
+        },
+        "B": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "C": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "D": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        }
+      }
+    },
+    {
+      "seed": 602,
+      "arms": {
+        "A": {
+          "seed": 602,
+          "arm": "A",
+          "budget": 10,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0318,
+          "status": "CONFIRMED",
+          "minutes": 0.517733333,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "B": {
+          "seed": 602,
+          "arm": "B",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0318,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "C": {
+          "seed": 602,
+          "arm": "C",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0318,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "D": {
+          "seed": 602,
+          "arm": "D",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0318,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "E": {
+          "seed": 602,
+          "arm": "E",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0318,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        }
+      },
+      "savings_vs": {
+        "A": {
+          "percent": 100.0,
+          "success_delta": 0.0,
+          "passes": true
+        },
+        "B": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "C": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "D": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        }
+      }
+    },
+    {
+      "seed": 603,
+      "arms": {
+        "A": {
+          "seed": 603,
+          "arm": "A",
+          "budget": 10,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0523,
+          "status": "CONFIRMED",
+          "minutes": 0.5354,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "B": {
+          "seed": 603,
+          "arm": "B",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0523,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "C": {
+          "seed": 603,
+          "arm": "C",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0523,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "D": {
+          "seed": 603,
+          "arm": "D",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0523,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "E": {
+          "seed": 603,
+          "arm": "E",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.0523,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        }
+      },
+      "savings_vs": {
+        "A": {
+          "percent": 100.0,
+          "success_delta": 0.0,
+          "passes": true
+        },
+        "B": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "C": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "D": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        }
+      }
+    },
+    {
+      "seed": 604,
+      "arms": {
+        "A": {
+          "seed": 604,
+          "arm": "A",
+          "budget": 10,
+          "validation_rate": 1.0,
+          "max_minutes": 1.020633333,
+          "status": "CONFIRMED",
+          "minutes": 0.5143,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "B": {
+          "seed": 604,
+          "arm": "B",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.020633333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "C": {
+          "seed": 604,
+          "arm": "C",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.020633333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "D": {
+          "seed": 604,
+          "arm": "D",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.020633333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "E": {
+          "seed": 604,
+          "arm": "E",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.020633333,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        }
+      },
+      "savings_vs": {
+        "A": {
+          "percent": 100.0,
+          "success_delta": 0.0,
+          "passes": true
+        },
+        "B": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "C": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "D": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        }
+      }
+    },
+    {
+      "seed": 605,
+      "arms": {
+        "A": {
+          "seed": 605,
+          "arm": "A",
+          "budget": 10,
+          "validation_rate": 1.0,
+          "max_minutes": 1.079466667,
+          "status": "CONFIRMED",
+          "minutes": 0.539333333,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "B": {
+          "seed": 605,
+          "arm": "B",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.079466667,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "C": {
+          "seed": 605,
+          "arm": "C",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.079466667,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "D": {
+          "seed": 605,
+          "arm": "D",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.079466667,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        },
+        "E": {
+          "seed": 605,
+          "arm": "E",
+          "budget": 0,
+          "validation_rate": 1.0,
+          "max_minutes": 1.079466667,
+          "status": "CONFIRMED",
+          "minutes": 0.0,
+          "test_rate": 1.0,
+          "test_wilson95": [
+            0.963007,
+            1.0
+          ],
+          "test_violations": 0,
+          "test_worst_rate": 1.0
+        }
+      },
+      "savings_vs": {
+        "A": {
+          "percent": 100.0,
+          "success_delta": 0.0,
+          "passes": true
+        },
+        "B": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "C": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        },
+        "D": {
+          "percent": null,
+          "reason": "ZERO_BASELINE_TIME"
+        }
+      }
+    }
+  ],
+  "evaluation": {
+    "validation": {
+      "scenes": 500,
+      "trials": 15000,
+      "executed": 14500,
+      "physics_rollouts": 8500,
+      "reused_rollouts": 6000,
+      "interventions": 0,
+      "collisions": 0,
+      "drops": 2
+    },
+    "test": {
+      "scenes": 500,
+      "trials": 15000,
+      "executed": 14494,
+      "physics_rollouts": 8498,
+      "reused_rollouts": 5996,
+      "interventions": 0,
+      "collisions": 0,
+      "drops": 7
+    }
+  },
+  "costs": {
+    "timings": "runtime.json",
+    "tuning_runs": 0,
+    "intervention_path": "NONE_IN_SIMULATION",
+    "mapping_setup_hours": null,
+    "calibration_hours": null,
+    "data_review_hours": null,
+    "reset_hours": null,
+    "labor_cost": null,
+    "instrumentation_cost": null,
+    "maintenance_cost": null,
+    "net_savings": null
+  }
+}

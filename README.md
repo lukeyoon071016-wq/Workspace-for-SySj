@@ -1,20 +1,21 @@
-good
 # Workspace-for-SySj
 
 ## 브라운 프로젝트 (Brown Project)
 
 기존 산업 현장의 물리적 경험을 AI 학습용 데이터로 변환하는 프로젝트.
 
-### v0.6 연구판 — 새 로봇에 시연이 얼마나 필요한가?
+### Brown Workbench v0.6
 
-MuJoCo에서 직교형 로봇과 회전·반경·높이형 로봇이 원통 하나를 집어 옮긴다. 세 시드 모두 대상 시연만 쓴 A는 10회, 일반 정규화 B와 Brown E는 각각 0회에서 기준을 통과했다. **B도 0분이므로 Brown 고유의 추가 절감률은 미확정**이다. 실제 NAD 픽앤플레이스 60건은 관측 근거가 부족해 물리적 전이를 계속 차단한다.
+Windows 패키지는 압축을 풀고 `Start-Brown.cmd`를 실행한다. [설치·빌드](BUILD.md) · [v0.5.2 무결성 및 이전 저장소](product_v05/STABILITY.md) · [확장 실험](transfer_v06/RESULTS.md)
+
+기존 작업대의 ‘전이 실험’에서 MuJoCo의 모의시연과 실험 결과를 비교하고 새 실험을 실행한다. 확장판의 독립 시드 5개에서 대상 시연만 사용한 A는 각 10회, 일반 정규화 B는 각 0회, Brown E는 0–1회가 필요했다. B가 이미 0초이므로 Brown 고유의 추가 절감률은 정의되지 않는다. 실제 NAD 픽앤플레이스 60건은 물리적 전이 근거가 부족하다.
 
 ```sh
-python -m pip install -r transfer_v06/requirements.txt
-python -m transfer_v06 run .brown-v06
+python -m pip install -r product_v05/requirements.txt -r transfer_v06/requirements.txt
+python launch.py
 ```
 
-[실행·산출물](transfer_v06/README.md) · [사전 설계](transfer_v06/DESIGN.md) · [결과와 한계](transfer_v06/RESULTS.md) · [시드별 곡선 CSV](transfer_v06/reference/curves.csv)
+[실행·산출물](transfer_v06/README.md) · [실험 설계](transfer_v06/DESIGN.md) · [결과와 한계](transfer_v06/RESULTS.md) · [시드별 곡선 CSV](transfer_v06/reference/expanded/curves.csv)
 
 ### 프로젝트 문서와 이전 버전
 
@@ -28,7 +29,7 @@ python -m transfer_v06 run .brown-v06
 - [v0.4 관측 가능성·좌표계·원본 센서 검증](observability_v04/README.md)
 - [v0.4 실험 결과 및 기술적 한계](observability_v04/RESULTS.md)
 
-- **[v0.5.1 Brown Workbench — 로컬 통합 제품 및 실행 방법](product_v05/README.md)**
+- [Brown Workbench — 로컬 통합 제품 및 실행 방법](product_v05/README.md)
 - [v0.5 실제 데이터 검증·성능 반례·제품 한계](product_v05/RESULTS.md)
 
 - [공동 기술 검토 및 v0.6 이후 연구 계획](BROWN_PROJECT_TECHNICAL_REVISION.txt)

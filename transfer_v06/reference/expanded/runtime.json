@@ -1,0 +1,74 @@
+{
+  "python": "3.12.16",
+  "os": "Windows",
+  "mujoco": "3.17.0",
+  "sklearn": "1.8.0",
+  "numpy": "2.3.5",
+  "elapsed_s": 158.49845240003197,
+  "fit_s": 0.1643691000645049,
+  "preflight_collection_io_s": 6.157302099978551,
+  "validation_s": 72.44658970000455,
+  "test_s": 79.73019149998436,
+  "scipy": "1.18.1",
+  "evaluation_workers": 4,
+  "cpu_s": 531.640625,
+  "training": {
+    "B": {
+      "calls": 30,
+      "wall_s": 0.041725199844222516,
+      "cpu_s": 0.015625,
+      "training_rows": 555
+    },
+    "C": {
+      "calls": 30,
+      "wall_s": 0.032001599960494787,
+      "cpu_s": 0.09375,
+      "training_rows": 555
+    },
+    "D": {
+      "calls": 30,
+      "wall_s": 0.029922699846792966,
+      "cpu_s": 0.015625,
+      "training_rows": 555
+    },
+    "E": {
+      "calls": 30,
+      "wall_s": 0.03176599997095764,
+      "cpu_s": 0.015625,
+      "training_rows": 555
+    },
+    "A": {
+      "calls": 25,
+      "wall_s": 0.02347010001540184,
+      "cpu_s": 0.015625,
+      "training_rows": 195
+    }
+  },
+  "processing": {
+    "translate_source": {
+      "calls": 60,
+      "wall_s": 0.03983999969204888,
+      "cpu_s": 0.0625
+    },
+    "abstract": {
+      "calls": 60,
+      "wall_s": 0.008864199800882488,
+      "cpu_s": 0.015625
+    },
+    "generic_source": {
+      "calls": 60,
+      "wall_s": 0.0012546998914331198,
+      "cpu_s": 0.0
+    },
+    "transfer": {
+      "calls": 60,
+      "wall_s": 0.0028839000733569264,
+      "cpu_s": 0.0
+    },
+    "translate_target": {
+      "calls": 100,
+      "wall_s": 0.08009800012223423,
+      "cpu_s": 0.078125
+    }
+  }
+}

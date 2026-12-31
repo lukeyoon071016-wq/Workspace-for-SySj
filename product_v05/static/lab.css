@@ -1,0 +1,34 @@
+.action{display:inline-block;border-radius:8px;padding:9px 14px;border:1px solid var(--line);font-weight:600;text-decoration:none}
+.brand{text-decoration:none;color:var(--ink)}
+.lab{max-width:1320px;overflow-wrap:anywhere}
+.lab [hidden]{display:none!important}
+.lab .intro h1{font-size:clamp(25px,3vw,40px);letter-spacing:-.04em}
+.lab .metric strong{font-size:clamp(18px,2vw,26px)}
+.tools,.row,.legend-row,.scrub,.lab label{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.tools,.box{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0}
+.tools label:first-child{margin-right:auto}
+.tools select,.row select{width:auto;max-width:100%}
+.row{justify-content:space-between}
+.box h2{font-size:18px;margin:0 0 4px}
+.box h3{font-size:15px;margin:0}
+.box p,#job{color:#535d60;line-height:1.7}
+.lab .table-wrap{max-height:none;margin:12px 0;overflow:auto}
+.lab table{white-space:nowrap;font-variant-numeric:tabular-nums;table-layout:auto}
+.lab th,.lab td{text-align:right;padding:11px;font-size:13px}
+.lab th:first-child,.lab td:first-child{text-align:left}
+.lab summary{cursor:pointer;color:var(--accent-dark);font-weight:600}
+.lab .selected{color:var(--green);background:#e6f1ec;font-weight:bold;outline:1px solid #9ebaba;outline-offset:-1px}
+.lab .warning,#error{color:#913b21;background:#fff4e9}
+#error{padding:14px}
+.plot{width:100%;background:#faf9f6;border-radius:10px}
+#trace{display:block;width:100%;height:210px}
+.legend-row{gap:22px;color:#4b5459;font-size:13px;margin:8px 0}
+.legend-row span:before{content:"";display:inline-block;width:12px;height:9px;margin-right:6px;background:#76563e}
+.legend-row span:nth-child(2):before{background:#237878}
+.legend-row span:nth-child(3):before{background:#d0e3d7}
+.scrub input{flex:1;min-width:100px;accent-color:var(--accent);padding:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.pair>div{border-radius:9px;background:var(--paper);padding:16px}
+.pair p{margin:6px 0 0}
+@media(max-width:740px){.tools label,.tools select{width:100%}.pair{grid-template-columns:1fr}.box,.tools{padding:14px}.lab .metrics{grid-template-columns:1fr 1fr}.lab .intro{align-items:flex-start}.lab .gate{width:100%}.lab label{min-width:0}.row select{max-width:220px}.lab table{min-width:530px}.lab .metric strong{font-size:17px}}
+@media print{.tools,.topbar,#job,.scrub{display:none}.lab{padding:0}.box{break-inside:avoid}.lab .table-wrap{overflow:visible}.lab td,.lab th{padding:5px;font-size:10px}.lab .metrics{grid-template-columns:repeat(4,1fr)}}

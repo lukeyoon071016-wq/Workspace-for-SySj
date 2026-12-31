@@ -9,3 +9,6 @@
 .brown-v06*.json
 __pycache__/
 *.pyc
+.venv/
+Runtime/
+.brown-ui/

@@ -4,16 +4,19 @@ import csv
 import json
 import platform
 from collections import Counter
-from dataclasses import asdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict, dataclass
+from functools import partial
 from math import dist, sqrt
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, process_time
 
 import numpy as np
+import scipy
 import sklearn
 
 from .evidence import Observation, carry, translate
-from .policy import SOURCE, TARGET, Example, demonstrate, fit, predict, transfer
+from .policy import SOURCE, TARGET, Example, demonstrate, fit, generic_source, predict, transfer
 from .simulator import Scene, execute, mujoco
 
 SEEDS = (61, 62, 63)
@@ -32,8 +35,32 @@ SPLITS = {
 }
 
 
-def scenes(seed, split):
-    stream, count, conditions = SPLITS[split]
+@dataclass(frozen=True)
+class Protocol:
+    name: str
+    seeds: tuple[int, ...]
+    arms: tuple[str, ...]
+    splits: dict
+    threshold: float
+    min_savings: int
+
+
+LEGACY = Protocol("legacy", SEEDS, ARMS, SPLITS, THRESHOLD, MIN_SAVINGS)
+EXPANDED = Protocol(
+    "expanded",
+    (601, 602, 603, 604, 605),
+    ("A", "B", "C", "D", "E"),
+    {**SPLITS, **{s: (SPLITS[s][0], 100, SPLITS[s][2]) for s in ("validation", "test")}},
+    0.90,
+    30,
+)
+PROFILES = {p.name: p for p in (LEGACY, EXPANDED)}
+BASELINES = ("A", "B")
+WORKERS = 4
+
+
+def scenes(seed, split, protocol=LEGACY):
+    stream, count, conditions = protocol.splits[split]
     rng = np.random.default_rng([seed, stream])
 
     def location():
@@ -72,17 +99,29 @@ def _lines(path: Path, records):
             f.write(json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n")
 
 
-def collect(seed):
+def _timed(stats, key, function, *args):
+    if stats is None:
+        return function(*args)
+    entry = stats.setdefault(key, {"calls": 0, "wall_s": 0.0, "cpu_s": 0.0})
+    start, cpu = perf_counter(), process_time()
+    result = function(*args)
+    entry["wall_s"] += perf_counter() - start
+    entry["cpu_s"] += process_time() - cpu
+    entry["calls"] += 1
+    return result
+
+
+def collect(seed, protocol=LEGACY, processing=None):
     """One pool of demonstrations per seed, including failed attempts."""
-    demos, rows = [], {"target": [], "A": [], "B": [], "E": []}
+    demos, rows = [], {key: [] for key in ("target", *protocol.arms)}
     seconds = {"source": [], "target": []}
     for split, device in (("source", SOURCE), ("target", TARGET)):
-        for scene in scenes(seed, split):
+        for scene in scenes(seed, split, protocol):
             cmd = demonstrate(device, scene.observation)
             outcome, raw = execute(device, scene, cmd, record=True)
             if raw is None:
                 raise RuntimeError(f"unrecorded demonstration: {scene.id}, {outcome.reason}")
-            log = translate(raw)
+            log = _timed(processing, f"translate_{split}", translate, raw)
             seconds[split].append(outcome.duration_s)
             row = Example(log.id, log.observation, log.command)
             evidence = {
@@ -91,10 +130,18 @@ def collect(seed):
                 "native": asdict(raw),
                 "outcome": asdict(outcome),
             }
+            if protocol.name == "expanded":
+                evidence["interventions"] = 0
             if split == "source":
-                rows["B"].append(row)
-                event = carry(log)
-                decision = transfer(log, event)
+                event = _timed(processing, "abstract", carry, log)
+                if protocol.name == "expanded":
+                    rows["B"].append(_timed(processing, "generic_source", generic_source, raw))
+                    rows["C"].append(row)
+                    if event is not None and event.source == log.id:
+                        rows["D"].append(row)
+                else:
+                    rows["B"].append(row)
+                decision = _timed(processing, "transfer", transfer, log, event)
                 evidence.update(candidate=asdict(event) if event else None, transfer=asdict(decision))
                 if decision.command is not None:
                     rows["E"].append(Example(log.id, log.observation, decision.command))
@@ -104,14 +151,14 @@ def collect(seed):
     return demos, rows, seconds
 
 
-def train(seed, rows, seconds):
+def train(seed, rows, seconds, protocol=LEGACY, training=None):
     if len(seconds["target"]) != len(rows["target"]) or any(t <= 0 for t in seconds["target"]):
         raise ValueError("missing target demonstration duration")
     for budget in BUDGETS:
         target = rows["target"][:budget]
         if len(target) != budget:
             raise ValueError("insufficient target inventory")
-        for arm in ARMS:
+        for arm in protocol.arms:
             source = rows[arm]
             meta = {
                 "seed": seed,
@@ -121,7 +168,12 @@ def train(seed, rows, seconds):
                 "target_ids": [r.id for r in target],
                 "source_ids": [r.id for r in source],
             }
-            yield meta, fit(source + target)
+            examples = source + target
+            model = _timed(training, arm, fit, examples) if examples else None
+            if training is not None and examples:
+                entry = training[arm]
+                entry["training_rows"] = entry.get("training_rows", 0) + len(examples)
+            yield meta, model
 
 
 def wilson(successes, n):
@@ -132,7 +184,7 @@ def wilson(successes, n):
     return [round((center + sign * spread) / (1 + z * z / n), 6) for sign in (-1, 1)]
 
 
-def summarize(trials):
+def summarize(trials, protocol=LEGACY):
     if not trials or len({t["scene"] for t in trials}) != len(trials):
         raise ValueError("empty or repeated evaluation scene")
     n = len(trials)
@@ -149,7 +201,7 @@ def summarize(trials):
         "rate": wins / n,
         "wilson95": wilson(wins, n),
         "violations": violations,
-        "passes": wins / n >= THRESHOLD and violations == 0,
+        "passes": wins / n >= protocol.threshold and violations == 0,
         "executed": len(durations),
         "below_recommended": sum(t["below_recommended"] for t in trials),
         "mean_execution_s": round(sum(durations) / len(durations), 6) if durations else None,
@@ -159,33 +211,88 @@ def summarize(trials):
     }
 
 
-def evaluate(models, split, out: Path):
+def _evaluate_scene(models, reuse, scene):
+    """Each scene has a fresh cache. Never share outcomes across different commands."""
+    cache, trials = {}, []
+    for meta, model in models:
+        cmd = predict(model, scene.observation)
+        if cmd in cache:
+            outcome, origin = cache[cmd]
+        else:
+            outcome, _ = execute(TARGET, scene, cmd)
+            origin = None
+            if reuse:
+                cache[cmd] = outcome, {"arm": meta["arm"], "budget": meta["budget"]}
+        # The target timing recommendation isn't a constraint on the fitted regressor.
+        fast = outcome.duration_s > 0 and cmd.travel < TARGET.min_travel(cmd.pick, cmd.place)
+        trial = dict(
+            seed=meta["seed"],
+            arm=meta["arm"],
+            budget=meta["budget"],
+            scene=scene.id,
+            condition=f"{scene.mass_kg:g}kg_mu{scene.friction:g}",
+            command=asdict(cmd) if cmd else None,
+            below_recommended=fast,
+            **asdict(outcome),
+        )
+        if reuse:
+            trial.update(reused_from=origin, interventions=0)
+        trials.append(trial)
+    return trials
+
+
+def export_pairs(path, trials):
+    """Discordant successes on the same test scenes, at the same target budget."""
+    groups = {}
+    for row in trials:
+        key = row["seed"], row["budget"]
+        group = groups.setdefault(key, {}).setdefault(row["arm"], {})
+        group[row["scene"]] = row["success"]
+    with path.open("x", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["seed", "budget", "left", "right", "n", "left_only", "right_only", "delta_rate"])
+        for (seed, budget), arms in groups.items():
+            for left, right in (("C", "B"), ("D", "C"), ("E", "D"), ("E", "A"), ("E", "B")):
+                first, second = arms[left], arms[right]
+                if first.keys() != second.keys():
+                    raise ValueError("unpaired test scenes")
+                a = sum(win and not second[k] for k, win in first.items())
+                b = sum(win and not first[k] for k, win in second.items())
+                n = len(first)
+                writer.writerow([seed, budget, left, right, n, a, b, (a - b) / n])
+
+
+def evaluate(models, split, out: Path, protocol=LEGACY, evaluation=None):
     trials, curve, manifest = [], [], []
-    for seed in SEEDS:
-        pool = list(scenes(seed, split))
+    expanded = protocol.name == "expanded"
+    for seed in protocol.seeds:
+        pool = list(scenes(seed, split, protocol))
         manifest.extend(map(asdict, pool))
-        for meta, model in models[seed]:
-            paired = []
-            for scene in pool:
-                cmd = predict(model, scene.observation)
-                outcome, _ = execute(TARGET, scene, cmd)
-                # Post-hoc diagnostic only: the fitted regressor need not preserve
-                # the timing recommendation used to construct E's source rows.
-                fast = outcome.duration_s > 0 and cmd.travel < TARGET.min_travel(cmd.pick, cmd.place)
-                paired.append(
-                    dict(
-                        seed=seed,
-                        arm=meta["arm"],
-                        budget=meta["budget"],
-                        scene=scene.id,
-                        condition=f"{scene.mass_kg:g}kg_mu{scene.friction:g}",
-                        command=asdict(cmd) if cmd else None,
-                        below_recommended=fast,
-                        **asdict(outcome),
-                    )
-                )
+        worker = partial(_evaluate_scene, models[seed], expanded)
+        if expanded:
+            # Read-only fitted policies and MjModels; execute() allocates fresh MjData.
+            with ThreadPoolExecutor(max_workers=WORKERS) as executor:
+                by_scene = list(executor.map(worker, pool))
+        else:
+            by_scene = list(map(worker, pool))
+        for (meta, _), paired in zip(models[seed], zip(*by_scene, strict=True), strict=True):
             trials.extend(paired)
-            curve.append(dict(**meta, **summarize(paired)))
+            curve.append(dict(**meta, **summarize(paired, protocol)))
+    if evaluation is not None:
+        executed = [t for t in trials if t["duration_s"] > 0]
+        reused = sum(t["reused_from"] is not None for t in executed)
+        evaluation[split] = {
+            "scenes": len(manifest),
+            "trials": len(trials),
+            "executed": len(executed),
+            "physics_rollouts": len(executed) - reused,
+            "reused_rollouts": reused,
+            "interventions": sum(t["interventions"] for t in trials),
+            "collisions": sum(t["collision"] for t in trials),
+            "drops": sum(t["dropped"] for t in trials),
+        }
+    if expanded and split == "test":
+        export_pairs(out / "test_pairs.csv", trials)
     _lines(out / f"{split}_scenes.jsonl", manifest)
     _lines(out / f"{split}_trials.jsonl", trials)
     _lines(out / f"{split}_curves.jsonl", curve)
@@ -217,11 +324,11 @@ def export_curves(path, validation, test):
                 writer.writerow([split, *(r[k] for k in keys), *r["wilson95"], failures])
 
 
-def select(curve):
+def select(curve, protocol=LEGACY):
     """Return only validation-selected budgets; never search test rates."""
     selected = []
-    for seed in SEEDS:
-        for arm in ARMS:
+    for seed in protocol.seeds:
+        for arm in protocol.arms:
             rows = [r for r in curve if r["seed"] == seed and r["arm"] == arm]
             if tuple(r["budget"] for r in rows) != BUDGETS:
                 raise ValueError("incomplete or unordered validation curve")
@@ -258,7 +365,7 @@ def confirm(selection, test):
     )
 
 
-def savings(brown, baseline):
+def savings(brown, baseline, protocol=LEGACY):
     if brown["minutes"] is None or baseline["minutes"] is None:
         return {"percent": None, "reason": "UNCONFIRMED_TIME"}
     if baseline["minutes"] == 0:
@@ -268,26 +375,28 @@ def savings(brown, baseline):
     return {
         "percent": round(value, 6),
         "success_delta": delta,
-        "passes": round(value, 9) >= MIN_SAVINGS and round(delta, 12) >= -MAX_DEGRADATION,
+        "passes": round(value, 9) >= protocol.min_savings and round(delta, 12) >= -MAX_DEGRADATION,
     }
 
 
-def report(selected, test):
+def report(selected, test, protocol=LEGACY):
     reports = []
-    for seed in SEEDS:
+    for seed in protocol.seeds:
         arms = {s["arm"]: confirm(s, test) for s in selected if s["seed"] == seed}
-        comparisons = {a: savings(arms["E"], arms[a]) for a in ("A", "B")}
+        comparisons = {a: savings(arms["E"], arms[a], protocol) for a in protocol.arms if a != "E"}
         reports.append({"seed": seed, "arms": arms, "savings_vs": comparisons})
-    effects = [v for r in reports for v in r["savings_vs"].values()]
+    effects = [r["savings_vs"][a] for r in reports for a in BASELINES]
     if any(v["percent"] is None for v in effects):
         return "INCONCLUSIVE", reports
     return ("SUPPORTED_IN_SIMULATION" if all(v["passes"] for v in effects) else "NOT_SUPPORTED"), reports
 
 
-def run(out: Path):
+def run(out: Path, profile="legacy"):
     """Save one replayable run. A partial run never has a completed summary."""
+    protocol = PROFILES[profile]
+    expanded = profile == "expanded"
     out.mkdir(parents=True, exist_ok=False)
-    start = perf_counter()
+    start, cpu_start = perf_counter(), process_time()
     pilot = preflight()
     summary = {
         "schema": "brown.transfer.v0.6",
@@ -296,28 +405,34 @@ def run(out: Path):
         "task": "pick_place_cylinder",
         "source": asdict(SOURCE),
         "target": asdict(TARGET),
-        "seeds": SEEDS,
+        "seeds": protocol.seeds,
         "budgets": BUDGETS,
-        "splits": SPLITS,
+        "splits": protocol.splits,
         "preflight": pilot,
         "criteria": {
-            "min_rate": THRESHOLD,
+            "min_rate": protocol.threshold,
             "max_violations": 0,
-            "min_savings_percent": MIN_SAVINGS,
+            "min_savings_percent": protocol.min_savings,
             "max_rate_loss": MAX_DEGRADATION,
         },
     }
+    if expanded:
+        summary.update(profile=profile, arms=protocol.arms)
+        summary["criteria"].update(primary_baselines=BASELINES, severe_violations=["collision", "dropped"])
     if not all(r["success"] for r in pilot):
         summary.update(status="STOPPED_PREFLIGHT")
         _write(out / "summary.json", summary)
         return summary
     models, demos, counts = {}, [], []
+    processing = {} if expanded else None
+    training = {} if expanded else None
+    evaluation = {} if expanded else None
     fitting_s = 0
-    for seed in SEEDS:
-        records, rows, seconds = collect(seed)
+    for seed in protocol.seeds:
+        records, rows, seconds = collect(seed, protocol, processing)
         demos.extend(records)
         before = perf_counter()
-        models[seed] = list(train(seed, rows, seconds))
+        models[seed] = list(train(seed, rows, seconds, protocol, training))
         fitting_s += perf_counter() - before
         baseline_times = {r.id: r.command.travel for r in rows["B"]}
         counts.append(
@@ -343,31 +458,58 @@ def run(out: Path):
                 ),
             }
         )
+        if expanded:
+            counts[-1].update(
+                target_count=len(rows["target"]),
+                target_minutes=round(sum(seconds["target"]) / 60, 9),
+                source_used_C=len(rows["C"]),
+                source_used_D=len(rows["D"]),
+                excluded_no_carry_D=len(rows["C"]) - len(rows["D"]),
+            )
     _lines(out / "demonstrations.jsonl", demos)
     prepared = perf_counter()
-    validation = evaluate(models, "validation", out)
-    selected = select(validation)
+    validation = evaluate(models, "validation", out, protocol, evaluation)
+    selected = select(validation, protocol)
     _write(out / "selection.json", selected)
     frozen = perf_counter()
-    test = evaluate(models, "test", out)
-    verdict, results = report(selected, test)
+    test = evaluate(models, "test", out, protocol, evaluation)
+    verdict, results = report(selected, test, protocol)
     export_curves(out / "curves.csv", validation, test)
     summary.update(status=verdict, demonstrations=counts, results=results)
     finished = perf_counter()
-    _write(
-        out / "runtime.json",
-        {
-            "python": platform.python_version(),
-            "os": platform.system(),
-            "mujoco": mujoco.__version__,
-            "sklearn": sklearn.__version__,
-            "numpy": np.__version__,
-            "elapsed_s": finished - start,
-            "fit_s": fitting_s,
-            "preflight_collection_io_s": prepared - start - fitting_s,
-            "validation_s": frozen - prepared,
-            "test_s": finished - frozen,
-        },
-    )
+    runtime = {
+        "python": platform.python_version(),
+        "os": platform.system(),
+        "mujoco": mujoco.__version__,
+        "sklearn": sklearn.__version__,
+        "numpy": np.__version__,
+        "elapsed_s": finished - start,
+        "fit_s": fitting_s,
+        "preflight_collection_io_s": prepared - start - fitting_s,
+        "validation_s": frozen - prepared,
+        "test_s": finished - frozen,
+    }
+    if expanded:
+        runtime.update(
+            scipy=scipy.__version__, evaluation_workers=WORKERS, cpu_s=process_time() - cpu_start,
+            training=training, processing=processing,
+        )
+        summary.update(
+            evaluation=evaluation,
+            costs={
+                "timings": "runtime.json",
+                "tuning_runs": 0,
+                "intervention_path": "NONE_IN_SIMULATION",
+                "mapping_setup_hours": None,
+                "calibration_hours": None,
+                "data_review_hours": None,
+                "reset_hours": None,
+                "labor_cost": None,
+                "instrumentation_cost": None,
+                "maintenance_cost": None,
+                "net_savings": None,
+            },
+        )
+    _write(out / "runtime.json", runtime)
     _write(out / "summary.json", summary)
     return summary
