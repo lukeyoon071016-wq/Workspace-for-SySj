@@ -60,6 +60,24 @@
     if (quoted) throw Error("Unterminated CSV quote (multiline fields not supported)");
     out.push(v); return out;
   }
+  // After grammar validation, scan intact JSON tokens: revivers only see the
+  // final value. Decode keys so that escaped aliases collide in the same object.
+  function uniqueKeys(s) {
+    const objects = [];
+    for (const match of s.matchAll(/"(?:\\.|[^"\\])*"|[{}]/g)) {
+      const token = match[0];
+      if (token === "{") objects.push(new Set());
+      else if (token === "}") objects.pop();
+      else {
+        let i = match.index + token.length;
+        while (i < s.length && /\s/.test(s[i])) i++;
+        if (s[i] !== ":") continue;
+        const key = JSON.parse(token), keys = objects[objects.length - 1];
+        if (keys.has(key)) throw Error("Duplicate JSON key: " + key);
+        keys.add(key);
+      }
+    }
+  }
   function parse(text, format) {
     if (typeof text !== "string" || !text.trim()) throw Error("Input is empty");
     const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).map((s, i) => ({ s, line: i + 1 })).filter(x => x.s.trim());
@@ -79,6 +97,7 @@
     return lines.map(({s,line}) => {
       try {
         const raw = JSON.parse(s);
+        uniqueKeys(s);
         if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw Error("Expected object");
         return {raw,line};
       } catch(e) { throw Error("Source line " + line + ": " + e.message); }

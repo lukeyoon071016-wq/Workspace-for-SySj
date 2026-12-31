@@ -6,6 +6,7 @@ from native_audit import clock,nearest,peak_window
 from audit import read_poses
 RAW=pathlib.Path(os.environ.get("BROWN_V04_RAW","raw"))
 OUT=pathlib.Path(os.environ.get("BROWN_V04_OUT","normalized"))
+LIMITS=dict(max_translation_error_m=.01,max_rotation_error_rad=.01) # synthetic fixtures only
 def edge(parent,child,T,proof="measured_calibration",scope="r"):
  return Edge(parent,child,T,"calibration:"+child,scope,"m",proof,0,10,.001,.002)
 class Properties(unittest.TestCase):
@@ -18,21 +19,21 @@ class Properties(unittest.TestCase):
  def test_bad_quaternion(self):
   with self.assertRaises(ValueError):pose([0,0,0],[0,0,0,0])
  def test_frame_without_proof_is_unknown(self):
-  g=FrameGraph();g.add(edge("world","robot",np.eye(4),"conditional"));self.assertEqual(g.resolve("world","robot","r",1)["status"],"UNKNOWN")
+  g=FrameGraph();g.add(edge("world","robot",np.eye(4),"conditional"));self.assertEqual(g.resolve("world","robot","r",1,**LIMITS)["status"],"UNKNOWN")
  def test_time_and_scope_enforced(self):
-  g=FrameGraph();g.add(edge("a","b",np.eye(4)));self.assertEqual(g.resolve("a","b","r",1)["status"],"OBSERVABLE")
-  for scope,t in (("else",1),("r",11),("r",None),("r",float("nan"))):self.assertEqual(g.resolve("a","b",scope,t)["status"],"UNKNOWN")
+  g=FrameGraph();g.add(edge("a","b",np.eye(4)));self.assertEqual(g.resolve("a","b","r",1,**LIMITS)["status"],"OBSERVABLE")
+  for scope,t in (("else",1),("r",11),("r",None),("r",float("nan"))):self.assertEqual(g.resolve("a","b",scope,t,**LIMITS)["status"],"UNKNOWN")
  def test_missing_metric_uncertainty_rejected(self):
   g=FrameGraph()
   with self.assertRaises(ValueError):g.add(Edge("a","b",np.eye(4),"e","r","m","measured_calibration",0,1))
  def test_compose_and_inconsistent_paths(self):
   g=FrameGraph();A,_=pose([1,0,0],[0,0,0,1]);B,_=pose([0,2,0],[0,0,0,1])
   g.add(edge("a","b",A));g.add(edge("b","c",B))
-  np.testing.assert_allclose(g.resolve("a","c","r",1)["matrix"],A@B)
-  g.add(edge("a","c",np.eye(4)));self.assertEqual(g.resolve("a","c","r",1)["status"],"UNKNOWN")
+  np.testing.assert_allclose(g.resolve("a","c","r",1,**LIMITS)["matrix"],A@B)
+  g.add(edge("a","c",np.eye(4)));self.assertEqual(g.resolve("a","c","r",1,**LIMITS)["status"],"UNKNOWN")
  def test_transform_copies_input(self):
   g=FrameGraph();T=np.eye(4);g.add(edge("a","b",T));T[0,3]=100
-  self.assertEqual(g.resolve("a","b","r",1)["matrix"][0,3],0)
+  self.assertEqual(g.resolve("a","b","r",1,**LIMITS)["matrix"][0,3],0)
  def test_wrench_origin_shift_power_invariance(self):
   for seed in range(20):
    rng=np.random.default_rng(seed);T,_=pose(rng.normal(size=3),Rotation.random(random_state=seed).as_quat());f,m,v,w=rng.normal(size=(4,3));F,M=wrench_at_new_origin(T,f,m)
@@ -41,7 +42,7 @@ class Properties(unittest.TestCase):
    ff,mm=wrench_at_new_origin(inverse(T),F,M);np.testing.assert_allclose(ff,f,atol=1e-10);np.testing.assert_allclose(mm,m,atol=1e-10)
  def test_wrench_role_gate(self):
   g=FrameGraph();T,_=pose([0,1,0],[0,0,0,1]);g.add(edge("a","b",T))
-  kw=dict(force_unit="N",torque_unit="N*m",origin_frame="b",measurement_evidence="sensor")
+  kw=dict(force_unit="N",torque_unit="N*m",origin_frame="b",measurement_evidence="sensor",**LIMITS)
   self.assertEqual(transform_wrench(g,"a","b","r",1,[1,0,0],[0,0,0],**kw)["status"],"OBSERVABLE")
   self.assertEqual(transform_wrench(g,"a","b","r",1,[1,0,0],[0,0,0],**(kw|{"origin_frame":"unknown"}))["status"],"UNKNOWN")
  def test_clock_and_natural_subset(self):

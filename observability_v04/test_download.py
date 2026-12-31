@@ -21,7 +21,7 @@ class DownloadTests(unittest.TestCase):
 
     def test_expired_certificate_is_not_bypassed(self):
         err = urllib.error.URLError(ssl.SSLCertVerificationError(1, "certificate has expired"))
-        with patch("urllib.request.urlopen", side_effect=err) as request:
+        with patch("urllib.request.OpenerDirector.open", side_effect=err) as request:
             with self.assertRaisesRegex(RuntimeError, "certificate has expired"):
                 acquire_pose.main(self.root)
             with self.assertRaisesRegex(RuntimeError, "certificate has expired"):

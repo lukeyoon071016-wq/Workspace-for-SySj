@@ -74,4 +74,7 @@ class RangeResponseProperties(unittest.TestCase):
      if mode=="valid":self.assertEqual(x.read(n),b);self.assertEqual((x.pos,x.received,x.requests),(offset+n,n,1))
      else:
       with self.assertRaises(ValueError):x.read(n)
-      self.assertEqual(x.pos,offset) # NOT a hard received-byte budget claim (open C16)
+      self.assertEqual(x.pos,offset)
+      consumed={"short":n-1,"long":n+1}.get(mode,0)
+      self.assertEqual((x.received,x.requests),(consumed,1))
+      self.assertLessEqual(x.received,x.cap)

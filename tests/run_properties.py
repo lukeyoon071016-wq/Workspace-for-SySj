@@ -16,7 +16,7 @@ SUITES = [
     ("real_data", [sys.executable, "-m", "unittest", "-v", "test_properties"], 5),
     ("contact_v03", [sys.executable, "-m", "unittest", "-v", "test_properties"], 1),
     ("observability_v04", [sys.executable, "-m", "unittest", "-v", "test_properties"], 7),
-    ("product_v05", [sys.executable, "-m", "unittest", "-v", "test_properties"], 16),
+    ("product_v05", [sys.executable, "-m", "unittest", "-v", "test_properties"], 19),
     ("product_v05", ["node", "--test", "test_ui_properties.js"], 4),
 ]
 MUTATIONS = [

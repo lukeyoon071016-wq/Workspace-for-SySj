@@ -3,6 +3,15 @@ const {test} = require("node:test");
 const crypto = require("node:crypto");
 const b = require("./bridge.js");
 const c = (s,f="csv",extras={})=>b.convert(s,f,{sourceFile:"test",...extras});
+test("C17: duplicate JSON properties including aliases and nested fields",()=>{
+  for(const key of ["held","h\\u0065ld","\\u0068eld"]){
+    for(const wrap of [x=>x,x=>`"extra":[{${x}}]`]){
+      const text=`{"ts_s":0,${wrap(`"held":false,"${key}":true`)}}`;
+      assert.throws(()=>b.normalize(text,"jsonl"),/Source line 1: Duplicate JSON key/);
+    }
+  }
+  b.normalize(JSON.stringify({ts_s:0,held:true,note:'"held": {}',a:[{x:1},{x:2}]}),"jsonl");
+});
 test("carry survives 10/100 Hz sampling; gaps and missing poses reset the window",()=>{
   const header="time_ms,object_x_mm,object_y_mm,object_z_mm,held";
   for(const hz of [10,100]){

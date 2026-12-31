@@ -19,13 +19,32 @@ def windows_root_context():
     return ssl.create_default_context(cadata="".join(roots))
 
 
+class _DirectResponse(urllib.request.HTTPErrorProcessor):
+    # urllib's redirect handler drains the entire body before following Location.
+    # Let the range reader inspect every status without any implicit body reads.
+    def http_response(self, request, response):
+        return response
+
+    https_response = http_response
+
+
+def _open(request, timeout, context):
+    if isinstance(request, urllib.request.Request) and request.has_header("Range"):
+        if request.type != "https":
+            raise ValueError("range requests require HTTPS")
+        opener = urllib.request.build_opener(
+            urllib.request.HTTPSHandler(context=context), _DirectResponse())
+        return opener.open(request, timeout=timeout)
+    return urllib.request.urlopen(request, timeout=timeout, context=context)
+
+
 class SourceHTTPS:
     def __init__(self):
         self.context = None
 
     def open(self, request, timeout):
         try:
-            return urllib.request.urlopen(request, timeout=timeout, context=self.context)
+            return _open(request, timeout, self.context)
         except urllib.error.URLError as exc:
             if (sys.platform != "win32" or self.context is not None
                     or os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR")
@@ -35,6 +54,6 @@ class SourceHTTPS:
         # Retry once with trusted roots only. A genuinely expired server
         # certificate or a hostname mismatch still fails verification.
         context = windows_root_context()
-        response = urllib.request.urlopen(request, timeout=timeout, context=context)
+        response = _open(request, timeout, context)
         self.context = context
         return response

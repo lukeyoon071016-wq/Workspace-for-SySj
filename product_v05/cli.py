@@ -30,4 +30,9 @@ def main():
   run(c,a.port);return
  print(json.dumps(r,ensure_ascii=False,indent=2))
  if isinstance(r,dict) and r.get("failed"):sys.exit(2)
-if __name__=="__main__":main()
+if __name__=="__main__":
+ try:main()
+ except (ValueError,KeyError,OSError) as e:
+  print("Brown:",e,file=sys.stderr)
+  print("Check the source and store paths. Exports require a new filename; contact imports require ingest --raw for export.",file=sys.stderr)
+  sys.exit(2)
