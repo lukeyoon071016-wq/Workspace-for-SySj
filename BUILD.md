@@ -1,5 +1,7 @@
 # Brown Workbench v0.6 · Windows x64
 
+배포본 검수 담당자: [첫 시동 체크리스트](docs/v0.6/STARTUP.md) · [결과 보고서 양식](docs/v0.6/REPORT_TEMPLATE.md). 소스에서 실행한 결과와 압축을 푼 Windows 패키지의 결과를 구분한다.
+
 ## 실행
 
 1. `Brown-Workbench-v0.6-win-x64.zip` 전체를 로컬 폴더에 푼다. 압축 파일 안에서 실행하지 않는다.
