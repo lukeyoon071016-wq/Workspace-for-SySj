@@ -1,6 +1,6 @@
 # Brown v0.7 개발 계획 — 물리적 제약이 달라질 때의 경험 전이
 
-상태: 구현 전 설계안 · 기준: v0.6 `ec41d85` · 범위: 로컬 MuJoCo 모의실험
+상태: M0 재현 차이 확인 중 · M1 [합성 정렬 시험 통과](ALIGNMENT.md) · M2–M5 미착수 · 기준: v0.6 `ec41d85` · 범위: 로컬 MuJoCo 모의실험
 
 [핵심 미션](../../BROWN_PROJECT_CORE.txt) · [기술 수정안 §2·§6](../../BROWN_PROJECT_TECHNICAL_REVISION.txt) · [v0.6 실측 결과](../../transfer_v06/RESULTS.md) · [v0.7 실험 계약 초안](EXPERIMENT.md)
 
