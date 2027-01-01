@@ -1,6 +1,6 @@
 # Brown Workbench v0.6 · Windows 배포본 첫 시동 체크리스트
 
-검수 대상은 `Brown-Workbench-v0.6-win-x64.zip`이다. 이 문서는 시험 절차이며 통과 보고서가 아니다. [보고서 양식](REPORT_TEMPLATE.md)을 복사해 결과를 기록한다. [빌드 안내](../../BUILD.md) · [시동 코드](../../launch.py) · [실험 판정 기준](../../transfer_v06/DESIGN.md)
+검수 대상은 v0.6.0-rc.2의 `Brown-Workbench-v0.6-win-x64.zip`이다. rc.1과 파일 이름이 같으므로 크기와 해시로 구별한다. 이 문서는 시험 절차이며 통과 보고서가 아니다. [보고서 양식](REPORT_TEMPLATE.md)을 복사해 결과를 기록한다. [빌드 안내](../../BUILD.md) · [시동 코드](../../launch.py) · [실험 판정 기준](../../transfer_v06/DESIGN.md)
 
 ## 범위와 판정
 
@@ -11,18 +11,18 @@
 
 ## S01 · ZIP과 검수 환경 확인
 
-[v0.6.0-rc.1 사전 배포](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/tag/v0.6.0-rc.1)의 Assets에서 [Brown-Workbench-v0.6-win-x64.zip](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/download/v0.6.0-rc.1/Brown-Workbench-v0.6-win-x64.zip)을 받는다. 필수 항목은 Windows x64에서만 검수할 수 있다.
+[v0.6.0-rc.2 사전 배포](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/tag/v0.6.0-rc.2)의 Assets에서 [Brown-Workbench-v0.6-win-x64.zip](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/download/v0.6.0-rc.2/Brown-Workbench-v0.6-win-x64.zip)을 받는다. 필수 항목은 Windows x64에서만 검수할 수 있다.
 
 GitHub의 소스 ZIP과 Python을 동봉한 배포 ZIP은 다르다. 원본 배포본이 없으면 S01을 `BLOCKED`로 표시한다. 다른 빌드는 별도 검수 건으로 기록한다.
 
 | 원본 배포본 식별 항목 | 대조값 |
 |---|---|
-| 파일 크기 | 142,775,498 bytes |
-| SHA-256 | `31d7598d856d149adcd3991ed2614aa3714cb4929f5770630e0aff1b203d7cc0` |
-| `build.json`의 `commit` | `daeded06b77679e107a14e6c811dc5753efa865d` |
+| 파일 크기 | 142,780,581 bytes |
+| SHA-256 | `e31fb1f49d8d0e07e70dfd4f99e93493e4072a8155f75bfbd2130dfc459cf989` |
+| `build.json`의 `commit` | `3dd67ec8e1f6a5e6195fddc4985f60cbddf6dafa` |
 | `target` / `physical_reuse` | `Windows x64` / `BLOCKED` |
 
-작성자 변경 전 `daeded0`과 변경 후 `957c855`의 Git 트리는 모두 `90547eee096588be5368dff3e3657ae1960cb4bd`다. 이후 `ec41d85`는 설계·결과 문서의 커밋 참조 두 곳만 바꿨다. 원본 ZIP에 이전 커밋이 있는 것은 예상된 상태다. `build.json`을 고치지 않는다.
+rc.2는 모의실험의 탁자를 평면에서 상자로 바꾸고 기준 결과를 새로 만든 배포본이다. 동봉 Python과 라이브러리는 rc.1과 같다. [rc.1 검수 결과](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1911/docs/v0.6/reports/20270101-1911-win-x64.md)를 rc.2의 통과 근거로 쓰지 않는다.
 
 Windows x64에서 ZIP이 있는 폴더를 PowerShell로 열고 아래 명령을 실행한다. 새 임시 폴더를 쓰고 기존 `%LOCALAPPDATA%\Brown\Workbench`를 검수에 사용하지 않는다. 원본 해시가 다르면 실행을 멈추고 공급된 빌드를 먼저 확인한다.
 
@@ -31,7 +31,7 @@ $zip = Get-Item -LiteralPath '.\Brown-Workbench-v0.6-win-x64.zip' -ErrorAction S
 $sha = (Get-FileHash -LiteralPath $zip.FullName -Algorithm SHA256).Hash
 $zip.Length
 $sha
-if ($zip.Length -ne 142775498 -or $sha -ne '31d7598d856d149adcd3991ed2614aa3714cb4929f5770630e0aff1b203d7cc0') {
+if ($zip.Length -ne 142780581 -or $sha -ne 'e31fb1f49d8d0e07e70dfd4f99e93493e4072a8155f75bfbd2130dfc459cf989') {
     throw 'Original package mismatch'
 }
 $root = Join-Path $env:TEMP ('Brown06-' + [guid]::NewGuid().ToString('N').Substring(0,8))
@@ -82,7 +82,7 @@ Brown 서버는 `127.0.0.1`에만 바인딩되어야 한다. 새 저장소에서
 |---|---|---|
 | S03 | 데이터 탐색에서 OpenManipulator-X를 고르고 유일한 기록을 연다. `reserved_gripper_force`에서 `arm_joint_position`으로 전환한다. 없는 이름을 검색한 뒤 지운다. | 첫 채널은 90개 셀이 마스킹되고 미관측을 0으로 그리지 않는다. 두 번째 채널은 관절 시계열이다. 검색 결과 0건에서 이전 상세가 사라지고 검색을 풀면 돌아온다. |
 | S04 | 같은 예시에서 `이 기록 내보내기` → `전체 경험 · 마스크 포함` → `ZIP 다운로드`. | `관측 → 기록된 명령`은 비활성이다. ZIP의 `manifest.json`은 `mode=experience`, `masked_scalar_cells>0`, `physical_reuse=BLOCKED`다. `data.parquet`, `records.jsonl`, `observability.json`이 있다. |
-| S05 | `전이 실험` → `확장 기준 결과`. 시드 601과 602, `601-source-00`과 `601-target-00`을 전환하고 표본 슬라이더를 움직인다. | A–E 다섯 행. E의 신규 시연은 601에서 1회, 602에서 0회다. 원천 mm·ms와 대상 cm·s가 각각 공통 m·s로 변환된다. 운반 구간과 적용 근거가 바뀐다. E 대 B는 `산출 불가`다. |
+| S05 | `전이 실험` → `확장 기준 결과`. 시드 601과 602, `601-source-00`과 `601-target-00`을 전환하고 표본 슬라이더를 움직인다. | A–E 다섯 행. E의 신규 시연은 601과 602 모두 0회다. 원천 mm·ms와 대상 cm·s가 각각 공통 m·s로 변환된다. 운반 구간과 적용 근거가 바뀐다. E 대 B는 `산출 불가`다. |
 | S06 | 확장 결과에서 `보고서 ZIP`을 내려받고 `초기 기준 결과`로 바꿔 한 번 더 받는다. 두 파일을 구별해 저장한다. | 초기 결과는 A/B/E 세 행이다. 각 ZIP의 `manifest.json`과 내용물이 아래 표와 맞는다. 두 기준 결과를 열어도 새 실험이 시작되지 않는다. |
 
 | 확인 대상 | 초기 기준 `reference` | 확장 기준 `expanded` |
@@ -90,10 +90,10 @@ Brown 서버는 `127.0.0.1`에만 바인딩되어야 한다. 새 저장소에서
 | 시드 / 비교군 | 61–63 / A·B·E | 601–605 / A·B·C·D·E |
 | `curves.csv` 데이터 행, 헤더 제외 | 108 | 300 |
 | `examples.jsonl` 대표 시연 | 2 | 2 |
-| 선택 예산의 신규 시연 횟수 | A 10, B·E 0 | A 10, B·C·D 0, E 1·0·0·0·0 |
+| 선택 예산의 신규 시연 횟수 | A 10, B·E 0 | A 10, B·C·D·E 0 |
 | 연구 판정 / E 대 B | `INCONCLUSIVE` / `ZERO_BASELINE_TIME` | `INCONCLUSIVE` / `ZERO_BASELINE_TIME` |
 
-확장 기준의 선택 예산에서 시험 위반은 0건이다. 전 예산의 검증 낙하 2건과 시험 낙하 7건은 별도다. 시험 판정 15,000건은 고유 장면 500개를 여러 방법과 예산에서 비교한 값이다. [저장된 결과](../../transfer_v06/RESULTS.md)는 예상값으로만 쓰고 실제 관측 열에 복사하지 않는다.
+확장 기준의 선택 예산에서 시험 위반은 0건이다. 전 예산의 검증 낙하 1건과 시험 낙하 7건은 별도이며 모두 A에서 나왔다. 시험 판정 15,000건은 고유 장면 500개를 여러 방법과 예산에서 비교한 값이다. [저장된 결과](../../transfer_v06/RESULTS.md)는 예상값으로만 쓰고 실제 관측 열에 복사하지 않는다.
 
 ## S07 · 동봉 런타임으로 새 실험
 
@@ -149,7 +149,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Report check failed' }
 
 | ID | 조건과 확인 방법 |
 |---|---|
-| X01 | `확장 · A–E · 5시드`를 새로 실행한다. S07처럼 새 ID, 시연 160행, 곡선 300행, 시험 로그 15,000행, 전체와 선택 예산의 낙하·충돌을 구분한다. 기준과 다르면 시드·방법·예산을 기록한다. |
+| X01 | `확장 · A–E · 5시드`를 새로 실행한다. S07처럼 새 ID, 시연 160행, 곡선 300행, 시험 로그 15,000행, 전체와 선택 예산의 낙하·충돌을 구분한다. 성공 수·선택 예산·판정은 기준과 같아야 한다. A의 실패 유형(`failures`, `violations`)은 CPU에 따라 몇 행 다를 수 있으며, 다르면 시드·방법·예산을 기록한다. |
 | X02 | 기존 원본과 검증된 카탈로그의 별도 복사본이 있을 때만 수행한다. [실자료 UI 시험](../../product_v05/test_ui.py)의 1,441건, 원본 미검증 CSV의 지도학습 차단, 승인된 `omx_pick_place_300_train_003`의 학습용 751행을 대조한다. 예시 저장소와 섞지 않는다. |
 | X03 | Chrome에서 너비 1440px·390px로 데이터 탐색과 전이 실험을 확인한다. 표 내부 스크롤과 페이지 전체가 잘리는 현상을 구분한다. |
 | X04 | 소스판이 필요하면 [검증 명령](../../BUILD.md#검증-및-패키지-재생성)과 [전이 실험 브라우저 시험](../../product_v05/lab_browser.py)을 별도 환경에서 수행한다. 이 시험은 자체 임시 서버를 띄우므로 배포 ZIP의 시동을 대신하지 못한다. |
