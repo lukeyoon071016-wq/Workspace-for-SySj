@@ -24,6 +24,13 @@ def check_page(page,url,errors):
  page.on("pageerror",lambda e:errors.append(str(e)))
  page.on("console",lambda m:errors.append(m.text) if m.type=="error" else None)
  page.goto(url);expect(page.locator("#detail-content")).to_be_visible(timeout=20000);expect(page.locator("#chart-caption")).to_have_attribute("data-channel",__import__("re").compile(".+"))
+def check_supervision_denied(page,url):
+ # Playwright is_disabled() can report false for a disabled <option>; read the DOM and the server decision.
+ expect(page.locator("#export-dialog")).to_be_visible()
+ assert page.locator("#export-mode option[value=command_supervision]").evaluate("o=>o.disabled&&o.matches(':disabled')")
+ ids=page.evaluate("STATE.exportIds");assert len(ids)==1,ids
+ r=page.request.post(url+"/api/export",data={"ids":ids,"mode":"command_supervision","feature":"arm_joint_position","target":"command_joint_position"})
+ assert r.status==400 and "supervision denied" in r.json()["error"],(r.status,r.text())
 def main(args):
  errors=[]
  args.out.mkdir(parents=True,exist_ok=True)
@@ -35,8 +42,8 @@ def main(args):
    p.locator("#channel").select_option("reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","reserved_gripper_force");expect(p.locator("#chart-caption")).to_have_attribute("data-masked","90")
    p.locator("#channel").select_option("arm_joint_position");expect(p.locator("#chart-caption")).to_have_attribute("data-channel","arm_joint_position")
    p.screenshot(path=str(args.out/"ui-desktop.png"),full_page=True)
-   p.locator("#export-single").click();expect(p.locator("#export-dialog")).to_be_visible();assert p.locator("#export-mode option").nth(1).is_disabled();m=download(p);assert m["mode"]=="experience" and m["masked_scalar_cells"]>0
-   p.locator("#import-button").click();p.locator("#import-file").set_input_files(str(args.raw/"omx_pick_place_300_train_003.csv"));p.locator("#do-import").click();expect(p.locator("#metric-records")).to_have_text("6",timeout=20000);expect(p.locator("#detail-integrity")).to_contain_text("사용자 선언 / 열람 전용");p.locator("#export-single").click();assert p.locator("#export-mode option").nth(1).is_disabled();p.locator("#export-dialog button[value=cancel]").click()
+   p.locator("#export-single").click();expect(p.locator("#export-dialog")).to_be_visible();check_supervision_denied(p,url);m=download(p);assert m["mode"]=="experience" and m["masked_scalar_cells"]>0
+   p.locator("#import-button").click();p.locator("#import-file").set_input_files(str(args.raw/"omx_pick_place_300_train_003.csv"));p.locator("#do-import").click();expect(p.locator("#metric-records")).to_have_text("6",timeout=20000);expect(p.locator("#detail-integrity")).to_contain_text("사용자 선언 / 열람 전용");p.locator("#export-single").click();check_supervision_denied(p,url);p.locator("#export-dialog button[value=cancel]").click()
    mob=b.new_page(viewport={"width":390,"height":844},is_mobile=True,device_scale_factor=1);check_page(mob,url,errors);assert mob.evaluate("document.documentElement.scrollWidth <= window.innerWidth");mob.screenshot(path=str(args.out/"ui-mobile.png"),full_page=True);mob.close();p.close()
   with serve(args.actual) as url:
    p=b.new_page(viewport={"width":1440,"height":1040},accept_downloads=True);check_page(p,url,errors);expect(p.locator("#metric-records")).to_have_text(args.count);expect(p.locator("#metric-verified")).to_have_text(args.count)

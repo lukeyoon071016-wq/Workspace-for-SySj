@@ -17,7 +17,7 @@ from transfer_v06.evidence import (
     translate,
 )
 from transfer_v06.policy import SOURCE, TARGET, demonstrate, transfer
-from transfer_v06.simulator import HALF_HEIGHT, HOLD_STEPS, Scene, execute, score
+from transfer_v06.simulator import HALF_HEIGHT, HOLD_STEPS, Scene, _model, execute, mujoco, score
 
 
 def trajectory(hz=50):
@@ -28,6 +28,28 @@ def trajectory(hz=50):
         rows.append(Sample(t, point, point, True, True))
     obs = Observation((0.25, -0.10), (0.32, -0.10))
     return Episode("trace", COMMON, obs, Command(obs.start, obs.goal, 0.08, 0.2), tuple(rows))
+
+
+class TableContact(unittest.TestCase):
+    def test_upright_part_never_gets_a_false_deep_contact(self):
+        # On a plane, MuJoCo 3.17 drops this contact or reports it up to 7 mm too deep.
+        model = _model(TARGET, 0.08, 0.85)
+        data = mujoco.MjData(model)
+        pair = {model.geom("table").id, model.geom("part").id}
+        rng = np.random.default_rng(0)
+        for tilt in (1e-15, 3e-15, 1e-14, 1e-12):
+            for turn, spin in rng.uniform(0, 2 * np.pi, (200, 2)):
+                quat = np.zeros(4)
+                mujoco.mju_mulQuat(
+                    quat,
+                    np.array([1, tilt / 2 * np.cos(turn), tilt / 2 * np.sin(turn), 0]),
+                    np.array([np.cos(spin / 2), 0, 0, np.sin(spin / 2)]),
+                )
+                data.qpos[:] = [0, 0.4, 0.1, 0.03, 0.03, 0.3, 0, HALF_HEIGHT - 6.4e-6, *quat]
+                mujoco.mj_forward(model, data)
+                touching = [c.dist for c in data.contact if {c.geom1, c.geom2} == pair]
+                self.assertTrue(touching)
+                self.assertGreater(min(touching), -1e-5)
 
 
 class Translation(unittest.TestCase):

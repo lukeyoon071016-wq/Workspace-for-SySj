@@ -35,7 +35,7 @@ Windows에서는 가상환경의 `python.exe`로 같은 명령을 실행할 수 
 
 ## 2. 구현과 비교군
 
-1. [simulator.py](simulator.py): 직접 작성한 PPP(직교 3축)와 RPP(회전·반경·높이)의 위치 서보, 평행 그리퍼 두 손가락, 지름 36 mm·높이 50 mm인 원통과 평면 테이블. 물체에는 자유 관절을 두고 2 ms마다 접촉·마찰·중력을 적분한다. 제약으로 붙이거나 경로를 따라 물체 좌표를 재설정하지 않는다.
+1. [simulator.py](simulator.py): 직접 작성한 PPP(직교 3축)와 RPP(회전·반경·높이)의 위치 서보, 평행 그리퍼 두 손가락, 지름 36 mm·높이 50 mm인 원통과 윗면이 평평한 상자 테이블. 물체에는 자유 관절을 두고 2 ms마다 접촉·마찰·중력을 적분한다. 제약으로 붙이거나 경로를 따라 물체 좌표를 재설정하지 않는다.
 2. [evidence.py](evidence.py): PPP의 mm·ms·XYZ, RPP의 cm·s·(Y,−X,Z)를 작업대 m·s·XYZ로 바꾼다. 시연은 50 Hz, 위치 해상도 0.5 mm, 양쪽 모의 접촉 스위치 각각 0.1 N 초과로 기록한다. 운반 후보는 양쪽 접촉, 도구-물체 중심 거리 ≤12 mm, 0.25초 이상, 수평 순변위 ≥40 mm, 상승 ≥25 mm를 요구한다. 미관측값과 60 ms 초과 공백에서 구간을 끊는다. 원천 ID 및 시작·끝 표본(0부터, 양 끝 포함)과 시각을 보존한다.
 3. [policy.py](policy.py): A는 대상 명령, B는 같은 대상 명령과 원천의 정규화 명령, E는 같은 대상 명령과 재구성한 원천 예를 쓴다. E는 물체 사양 상한 120 g, 그리퍼 폭, 도달 범위와 높이를 확인한다. 원천의 집기 명령에 관측한 물체 순변위를 더해 놓기 위치를 구하고 관측한 상승량으로 높이를 정한다. 3차 보간의 최대 기울기와 RPP 회전 반경으로 권장 이동 시간을 계산한다. 부적합은 `INCOMPATIBLE`, 근거 부족은 `NEEDS_EVIDENCE`, 통과는 `SIMULATION_ONLY`다.
 4. [experiment.py](experiment.py): 시드마다 서로 다른 난수 스트림으로 훈련·검증·시험 장면을 만든다. 물체 시작점과 목표는 X 0.20–0.43 m, Y ±0.155 m, 이동 거리 ≥100 mm다. 시작점 관측에 축별 표준편차 1.2 mm의 정규 잡음을 더하고 XY 입력은 1 mm 단위로 표시한다. 질량과 마찰 조합은 [summary.json](reference/summary.json)의 `splits`에 `[스트림, 장면 수, [[kg, 마찰계수], …]]`로 기록한다. 각 조합을 순환 배정한다.
@@ -62,4 +62,4 @@ python -m unittest transfer_v06.test_transfer transfer_v06.test_experiment -v
 python -m unittest discover -s transfer_v06 -t . -v
 ```
 
-실제 파일까지 검사하려면 두 번째 명령 전에 PowerShell에서 `$env:BROWN_RAW=".brown-input"`과 `$env:BROWN_NORMALIZED=".brown-output"`을 설정한다. 다른 셸에서는 같은 이름의 환경 변수를 지정한다. 둘 중 하나라도 없으면 NAD 의존 시험 2건만 건너뛴다. `test_reproduction.py`는 시드별 판정·곡선, 검증 선택 시점, 평가 장면 수와 짝, NAD 근거, 손상한 사본의 거절을 확인한다. 서로 다른 연산 환경에서 물리 적분 결과가 달라질 경우 원본 곡선과 실패 사유를 비교한다.
+실제 파일까지 검사하려면 두 번째 명령 전에 PowerShell에서 `$env:BROWN_RAW=".brown-input"`과 `$env:BROWN_NORMALIZED=".brown-output"`을 설정한다. 다른 셸에서는 같은 이름의 환경 변수를 지정한다. 둘 중 하나라도 없으면 NAD 의존 시험 2건만 건너뛴다. `test_reproduction.py`는 시드별 판정·곡선, 검증 선택 시점, 평가 장면 수와 짝, NAD 근거, 손상한 사본의 거절을 확인한다. 장면별 성공 여부, 선택과 판정은 [기준](reference/outcomes.json)과 정확히 같아야 한다. 실패한 시행의 세부 유형만 연산 환경에 따라 달라질 수 있으며, 다르면 시험 출력에 표시한다([설계](DESIGN.md#기준-결과-이후의-변경--탁자-형상)).

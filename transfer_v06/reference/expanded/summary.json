@@ -126,7 +126,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0010001
+      "final_error_m": 0.0009991
     },
     {
       "scene": "pilot-0",
@@ -137,7 +137,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0009792
+      "final_error_m": 0.0009791
     },
     {
       "scene": "pilot-1",
@@ -148,7 +148,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0010002
+      "final_error_m": 0.0009996
     },
     {
       "scene": "pilot-1",
@@ -159,7 +159,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0002922
+      "final_error_m": 0.0002954
     }
   ],
   "criteria": {
@@ -328,11 +328,11 @@
         "E": {
           "seed": 601,
           "arm": "E",
-          "budget": 1,
+          "budget": 0,
           "validation_rate": 1.0,
           "max_minutes": 1.052033333,
           "status": "CONFIRMED",
-          "minutes": 0.048,
+          "minutes": 0.0,
           "test_rate": 1.0,
           "test_wilson95": [
             0.963007,
@@ -344,7 +344,7 @@
       },
       "savings_vs": {
         "A": {
-          "percent": 90.883768,
+          "percent": 100.0,
           "success_delta": 0.0,
           "passes": true
         },
@@ -788,7 +788,7 @@
       "reused_rollouts": 6000,
       "interventions": 0,
       "collisions": 0,
-      "drops": 2
+      "drops": 1
     },
     "test": {
       "scenes": 500,
