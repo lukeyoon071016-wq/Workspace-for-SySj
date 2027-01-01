@@ -12,17 +12,17 @@
 
 ## M0 재현 상태
 
-M0는 Windows 배포본에서 통과했다. 그러나 실행 환경에 따라 접촉 판정이 한두 장면 달라지는 현상이 남아 있으며 원인은 확인하지 못했다.
+M0는 Windows 배포본에서 통과했다. 실행 환경에 따라 일부 장면의 판정이 달라지는 원인은 [D1 조사](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/investigate/brown-d1/docs/v0.6/reports/20270101-d1-root-cause.md)에서 확인했다. 수정은 아직 적용하지 않았으므로 Windows CI의 재현 시험은 배정된 CPU에 따라 실패할 수 있다.
 
 | 실행 | SciPy | 결과 |
 |---|---|---|
 | [Windows 배포본 검수](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1911/docs/v0.6/reports/20270101-1911-win-x64.md), Intel i5-10400F | 1.18.1 | 초기·확장 모두 기준과 일치 |
 | [Linux 소스 재현](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1257/docs/v0.6/reports/20270101-1257-win-x64.md), AMD EPYC 9V74 | 1.17.0 | 초기 일치, 확장 검증 4행 불일치 |
-| [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096830430), `de73435` | 1.18.1 | 초기 불일치. 처음 달라진 행에서 24/24가 23/24로 바뀌고 낙하 1건 |
+| [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096830430), `de73435` | 1.18.1 | 초기 불일치. 처음 달라진 행에서 24/24가 23/24로 바뀌고 `unstable_or_not_released` 1건 |
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096884135), `0f81d20` | 1.18.1 | 초기 일치 |
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53133722801), `22bf1ce` | 1.18.1 | 초기 불일치. 첫 불일치 CI와 같은 행·같은 값 |
 
-세 Windows CI는 실행 이미지와 설치된 패키지 버전이 같고 실험 계산 코드도 바뀌지 않았다. 따라서 OS나 SciPy 버전만으로는 이 차이를 설명할 수 없다. 배정된 장비의 CPU에 따라 수치 연산 경로가 달라졌을 가능성이 있으나, CI 로그에 CPU 정보가 없어 확인하지 못했다.
+CPU에 따라 OpenBLAS의 연산 경로가 달라져 명령값의 끝자리가 바뀌고, MuJoCo 3.17.0의 평면–원통 접촉 계산이 이 차이를 가짜 충돌로 키운다. SciPy 버전은 원인이 아니다. 확장 기준에서 시드 601의 E가 신규 시연 1회를 더 쓴 것도 이 가짜 충돌 때문이다. 연구 판정 `INCONCLUSIVE`는 바뀌지 않는다.
 
 ## 본시험 기록
 
