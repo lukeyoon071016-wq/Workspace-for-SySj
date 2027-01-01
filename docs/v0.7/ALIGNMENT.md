@@ -20,8 +20,9 @@ M0는 Windows 배포본에서 통과했다. 그러나 실행 환경에 따라 �
 | [Linux 소스 재현](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1257/docs/v0.6/reports/20270101-1257-win-x64.md), AMD EPYC 9V74 | 1.17.0 | 초기 일치, 확장 검증 4행 불일치 |
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096830430), `de73435` | 1.18.1 | 초기 불일치. 처음 달라진 행에서 24/24가 23/24로 바뀌고 낙하 1건 |
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096884135), `0f81d20` | 1.18.1 | 초기 일치 |
+| [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53133722801), `22bf1ce` | 1.18.1 | 초기 불일치. 첫 불일치 CI와 같은 행·같은 값 |
 
-두 Windows CI는 실행 이미지와 설치된 패키지 버전이 같고 실험 계산 코드도 바뀌지 않았다. 따라서 OS나 SciPy 버전만으로는 이 차이를 설명할 수 없다. 배정된 장비의 CPU에 따라 수치 연산 경로가 달라졌을 가능성이 있으나, CI 로그에 CPU 정보가 없어 확인하지 못했다.
+세 Windows CI는 실행 이미지와 설치된 패키지 버전이 같고 실험 계산 코드도 바뀌지 않았다. 따라서 OS나 SciPy 버전만으로는 이 차이를 설명할 수 없다. 배정된 장비의 CPU에 따라 수치 연산 경로가 달라졌을 가능성이 있으나, CI 로그에 CPU 정보가 없어 확인하지 못했다.
 
 ## 본시험 기록
 
