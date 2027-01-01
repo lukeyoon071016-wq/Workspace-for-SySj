@@ -1,6 +1,5 @@
 """Short physics checks plus an optional audit of an existing full expanded run."""
 
-import csv
 import io
 import json
 import os
@@ -18,19 +17,10 @@ from transfer_v06 import experiment as exp
 from transfer_v06.__main__ import main
 from transfer_v06.evidence import GANTRY, POLAR, Command, Episode, Observation
 from transfer_v06.policy import generic_source
+from transfer_v06.test_reproduction import check_reproduction, read_csv, records
 
 PROFILE = exp.EXPANDED
 REFERENCE = Path(__file__).with_name("reference") / "expanded"
-
-
-def read_csv(path):
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-def records(path):
-    with path.open(encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
 
 
 def small_profile():
@@ -283,9 +273,4 @@ class ExpandedOutputs(unittest.TestCase):
     def test_full_run_against_reference(self):
         out = Path(os.environ["BROWN_EXPANDED_RUN"])
         self.check_run(out, PROFILE)
-        for file in ("curves.csv", "test_pairs.csv"):
-            self.assertEqual(read_csv(out / file), read_csv(REFERENCE / file))
-        self.assertEqual(
-            json.loads((out / "summary.json").read_bytes()),
-            json.loads((REFERENCE / "summary.json").read_bytes()),
-        )
+        check_reproduction(self, out, REFERENCE)

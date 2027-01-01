@@ -8,7 +8,7 @@
 
 Windows 패키지는 압축을 풀고 `Start-Brown.cmd`를 실행한다. [설치·빌드](BUILD.md) · [v0.5.2 무결성 및 이전 저장소](product_v05/STABILITY.md) · [확장 실험](transfer_v06/RESULTS.md)
 
-기존 작업대의 ‘전이 실험’에서 MuJoCo의 모의시연과 실험 결과를 비교하고 새 실험을 실행한다. 확장판의 독립 시드 5개에서 대상 시연만 사용한 A는 각 10회, 일반 정규화 B는 각 0회, Brown E는 0–1회가 필요했다. B가 이미 0초이므로 Brown 고유의 추가 절감률은 정의되지 않는다. 실제 NAD 픽앤플레이스 60건은 물리적 전이 근거가 부족하다.
+기존 작업대의 ‘전이 실험’에서 MuJoCo의 모의시연과 실험 결과를 비교하고 새 실험을 실행한다. 확장판의 독립 시드 5개에서 대상 시연만 사용한 A는 각 10회, 일반 정규화 B는 각 0회, Brown E도 각 0회가 필요했다. B가 이미 0초이므로 Brown 고유의 추가 절감률은 정의되지 않는다. 실제 NAD 픽앤플레이스 60건은 물리적 전이 근거가 부족하다.
 
 ```sh
 python -m pip install -r product_v05/requirements.txt -r transfer_v06/requirements.txt

@@ -64,7 +64,8 @@ def _model(device: Device, mass: float, friction: float):
         <geom solref=".006 1" solimp=".95 .99 .001" condim="4"/>
       </default>
       <worldbody>
-        <geom type="plane" name="table" size="1 1 .02"/>
+        <!-- Box, not plane: MuJoCo 3.17 plane-cylinder contacts can be false when the part is upright. -->
+        <geom type="box" name="table" size="1 1 .02" pos="0 0 -.02"/>
         <body gravcomp="1">
           <inertial mass=".2" pos="0 0 0" diaginertia=".002 .002 .002"/>
           <joint name="a" {first} range="{device.first_axis[0]} {device.first_axis[1]}"/>

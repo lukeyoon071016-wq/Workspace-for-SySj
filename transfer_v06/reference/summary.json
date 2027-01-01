@@ -124,7 +124,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0010001
+      "final_error_m": 0.0009991
     },
     {
       "scene": "pilot-0",
@@ -135,7 +135,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0009792
+      "final_error_m": 0.0009791
     },
     {
       "scene": "pilot-1",
@@ -146,7 +146,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0010002
+      "final_error_m": 0.0009996
     },
     {
       "scene": "pilot-1",
@@ -157,7 +157,7 @@
       "collision": false,
       "dropped": false,
       "lifted": true,
-      "final_error_m": 0.0002922
+      "final_error_m": 0.0002954
     }
   ],
   "criteria": {
