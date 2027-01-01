@@ -326,6 +326,26 @@ class Scenes(unittest.TestCase):
 
 
 class Pilot(unittest.TestCase):
+    def test_published_pilot_reproduces(self):
+        folder = Path(__file__).resolve().parents[1] / "docs/v0.7/workcell/pilot-700"
+        published = json.loads((folder / "summary.json").read_bytes())
+        self.assertEqual((published["status"], published["seed"]), ("PASSED", w.PILOT_SEED))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "again"
+            self.assertEqual(w.run(out)["status"], "PASSED")
+            runs = [[json.loads(x) for x in (p / "trials.jsonl").read_text(encoding="utf-8").splitlines()]
+                    for p in (folder, out)]
+            self.assertEqual(len(runs[0]), w.COUNT * len(w.TASKS))
+            for old, new in zip(*runs, strict=True):
+                self.assertEqual((old["task"], old["scene"]), (new["task"], new["scene"]))
+                self.assertEqual(old["motion"]["travel"], new["motion"]["travel"])
+                self.assertEqual(old["outcome"]["success"], new["outcome"]["success"])
+                # How a crash into the post ends is chaotic; a required task must match in full.
+                if old["outcome"]["success"]:
+                    self.assertAlmostEqual(old["outcome"]["final_error_m"], new["outcome"]["final_error_m"], 3)
+            for path in folder.glob("*.xml"):
+                self.assertEqual(path.read_text(encoding="utf-8"), (out / path.name).read_text(encoding="utf-8"))
+
     def test_small_run_keeps_every_trial_and_blocks_on_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "pilot"
