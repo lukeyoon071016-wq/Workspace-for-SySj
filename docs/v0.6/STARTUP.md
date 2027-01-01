@@ -11,6 +11,8 @@
 
 ## S01 · ZIP과 검수 환경 확인
 
+[v0.6.0-rc.1 사전 배포](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/tag/v0.6.0-rc.1)의 Assets에서 [Brown-Workbench-v0.6-win-x64.zip](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/releases/download/v0.6.0-rc.1/Brown-Workbench-v0.6-win-x64.zip)을 받는다. 필수 항목은 Windows x64에서만 검수할 수 있다.
+
 GitHub의 소스 ZIP과 Python을 동봉한 배포 ZIP은 다르다. 원본 배포본이 없으면 S01을 `BLOCKED`로 표시한다. 다른 빌드는 별도 검수 건으로 기록한다.
 
 | 원본 배포본 식별 항목 | 대조값 |
