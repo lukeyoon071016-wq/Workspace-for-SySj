@@ -1,0 +1,41 @@
+name: D1 investigation
+on:
+  push:
+    branches: [investigate/brown-d1]
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        scipy: ['1.18.1']
+        machine: [1, 2, 3, 4]
+        include:
+          - {os: ubuntu-latest, scipy: '1.17.0', machine: 1}
+          - {os: ubuntu-latest, scipy: '1.17.0', machine: 2}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r transfer_v06/requirements.txt scipy==${{ matrix.scipy }}
+      - name: Unchanged environment
+        run: python investigation/d1_probe.py probe/default --replay investigation/commands.jsonl.gz --profile legacy --profile expanded
+      - name: Same machine, OpenBLAS Haswell kernels
+        env:
+          OPENBLAS_CORETYPE: Haswell
+        run: python investigation/d1_probe.py probe/blas-haswell --profile legacy --profile expanded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d1-${{ matrix.os }}-${{ matrix.scipy }}-${{ matrix.machine }}
+          path: probe
+          retention-days: 14
