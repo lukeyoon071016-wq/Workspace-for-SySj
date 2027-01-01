@@ -21,6 +21,8 @@ def main():
     alignment = commands.add_parser("align", help="run the v0.7 M1 alignment study on synthetic recordings")
     alignment.add_argument("out", type=Path, help="new output directory")
     alignment.add_argument("--pilot", action="store_true", help="development seed, 20 cases per cell")
+    workcell = commands.add_parser("workcell", help="run the v0.7 M2 pilot: 6- and 7-axis arms, 10 scenes per task")
+    workcell.add_argument("out", type=Path, help="new output directory")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -31,6 +33,10 @@ def main():
             from .alignment_study import PILOT_SEED, run as run_alignment
 
             result = run_alignment(args.out, **({"seed": PILOT_SEED, "count": 20} if args.pilot else {}))
+        elif args.command == "workcell":
+            from .workcell import run as run_workcell
+
+            result = run_workcell(args.out)
         else:
             from .nad import audit_nad
 
@@ -40,6 +46,11 @@ def main():
     print(result["status"], args.out)
     if args.command == "audit":
         print(f"NAD replay: {result['verified_records']}, eligible: {result['eligible_episodes']}")
+    if args.command == "workcell":
+        for cell in result["cells"]:
+            print(f"{cell['task']}: {cell['successes']}/{cell['n']} succeeded, "
+                  f"{cell['violation_scenes']} with violations, expected {cell['expected']}")
+        return 0 if result["status"] == "PASSED" else 2
     for cell in result.get("cells", []):
         print(f"{cell['group']} {cell['format']}: {cell['status']}", *(
             f"{m} usable {cell[m]['normal_usable']}/{cell[m]['normal']}, "
