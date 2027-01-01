@@ -18,12 +18,19 @@ def main():
     audit.add_argument("normalized", type=Path)
     audit.add_argument("--raw", type=Path, required=True)
     audit.add_argument("--out", type=Path, required=True, help="new JSON file")
+    alignment = commands.add_parser("align", help="run the v0.7 M1 alignment study on synthetic recordings")
+    alignment.add_argument("out", type=Path, help="new output directory")
+    alignment.add_argument("--pilot", action="store_true", help="development seed, 20 cases per cell")
     args = parser.parse_args()
     try:
         if args.command == "run":
             from .experiment import run
 
             result = run(args.out, profile=args.profile)
+        elif args.command == "align":
+            from .alignment_study import PILOT_SEED, run as run_alignment
+
+            result = run_alignment(args.out, **({"seed": PILOT_SEED, "count": 20} if args.pilot else {}))
         else:
             from .nad import audit_nad
 
@@ -33,6 +40,11 @@ def main():
     print(result["status"], args.out)
     if args.command == "audit":
         print(f"NAD replay: {result['verified_records']}, eligible: {result['eligible_episodes']}")
+    for cell in result.get("cells", []):
+        print(f"{cell['group']} {cell['format']}: {cell['status']}", *(
+            f"{m} usable {cell[m]['normal_usable']}/{cell[m]['normal']}, "
+            f"wrongly accepted {cell[m]['wrongly_accepted']}/{cell[m]['refuse']}" for m in "BC"
+        ), sep=" | ")
     for row in result.get("results", []):
         print(
             f"seed {row['seed']} (new target demo minutes):",
