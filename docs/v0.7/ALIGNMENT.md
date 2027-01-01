@@ -12,7 +12,9 @@
 
 ## M0 재현 상태
 
-M0는 Windows 배포본에서 통과했다. 실행 환경에 따라 일부 장면의 판정이 달라지는 원인은 [D1 조사](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/investigate/brown-d1/docs/v0.6/reports/20270101-d1-root-cause.md)에서 확인했다. 수정은 아직 적용하지 않았으므로 Windows CI의 재현 시험은 배정된 CPU에 따라 실패할 수 있다.
+새 기준은 상자 탁자를 쓰는 v0.6 `3dd67ec`다. 개발 PC에서 만든 기준을 GitHub의 Windows·Linux 장비 6대에서 실행한 초기 6회, 확장 12회와 대조했고 장면별 성공 여부, 선택 예산, 판정이 모두 같았다. 새 배포본(rc.2)의 별도 검수는 아직 하지 않았다.
+
+아래 표는 평면 탁자를 쓴 이전 기준(rc.1)의 기록이다. 실행 환경에 따라 일부 장면의 판정이 달라지는 원인은 [D1 조사](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/investigate/brown-d1/docs/v0.6/reports/20270101-d1-root-cause.md)에서 확인하고 탁자 형상을 바꿔 해결했다.
 
 | 실행 | SciPy | 결과 |
 |---|---|---|
@@ -22,7 +24,7 @@ M0는 Windows 배포본에서 통과했다. 실행 환경에 따라 일부 장�
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096884135), `0f81d20` | 1.18.1 | 초기 일치 |
 | [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53133722801), `22bf1ce` | 1.18.1 | 초기 불일치. 첫 불일치 CI와 같은 행·같은 값 |
 
-CPU에 따라 OpenBLAS의 연산 경로가 달라져 명령값의 끝자리가 바뀌고, MuJoCo 3.17.0의 평면–원통 접촉 계산이 이 차이를 가짜 충돌로 키운다. SciPy 버전은 원인이 아니다. 확장 기준에서 시드 601의 E가 신규 시연 1회를 더 쓴 것도 이 가짜 충돌 때문이다. 연구 판정 `INCONCLUSIVE`는 바뀌지 않는다.
+CPU에 따라 OpenBLAS의 연산 경로가 달라져 명령값의 끝자리가 바뀌고, MuJoCo 3.17.0의 평면–원통 접촉 계산이 이 차이를 가짜 충돌로 키운다. SciPy 버전은 원인이 아니다. 이전 확장 기준에서 시드 601의 E가 신규 시연 1회를 더 쓴 것도 이 가짜 충돌 때문이며 새 기준에서는 0회다. 연구 판정 `INCONCLUSIVE`는 바뀌지 않았다.
 
 ## 본시험 기록
 
