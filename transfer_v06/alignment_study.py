@@ -14,7 +14,9 @@ from .alignment import align, normalize
 from .alignment_cases import FORMATS, GROUPS, LIMITS, make_case, score
 
 PILOT_SEED = 7
-STUDY_SEED = 7101
+# 7101 was opened with the first translator and ended BLOCKED: see docs/v0.7/ALIGNMENT.md.
+OPENED_SEEDS = (7101,)
+STUDY_SEED = 7102
 COUNT = 100
 SAMPLE_INTERVAL_MS = 20.0
 METHODS = {"B": normalize, "C": align}

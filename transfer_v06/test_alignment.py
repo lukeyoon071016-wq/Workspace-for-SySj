@@ -94,6 +94,23 @@ class HandWritten(unittest.TestCase):
         rec["channels"]["a"][1] = 0
         self.assertIn("left_contact:not_boolean", align(rec, ev)["reasons"])
 
+    def test_clock_that_jumped_between_pulses(self):
+        """Found by study seed 7101: the claimed bound was under 5 ms, the error was 10 and 15 ms."""
+        for fmt, index in (("ppp.mm.ms", 79), ("rpp.cm.s", 29)):
+            rec, ev, answer = alignment_cases.make_case(7101, "clock", fmt, False, index)
+            self.assertEqual(answer["kind"], "clock_step")
+            out = align(json.loads(json.dumps(rec)), json.loads(json.dumps(ev)))
+            self.assertEqual((out["status"], out["reasons"]), ("BLOCKED", ["pulses_contradict_one_clock"]))
+        for jump, status in ((0, "ALIGNED"), (0.002, "BLOCKED"), (0.02, "BLOCKED")):
+            rec, ev = written_by_hand()
+            ev["clock"].update(native=[0.01, 3.01, 6.01, 9.01 + jump], reference=[0, 3, 6, 9])
+            self.assertEqual(align(rec, ev)["status"], status)
+
+    def test_one_moved_fiducial_contradicts_the_frame(self):
+        rec, ev = written_by_hand()
+        ev["frame"]["table"][4][0] += 0.0005
+        self.assertEqual(align(rec, ev)["reasons"], ["fiducials_contradict_one_frame"])
+
     def test_each_evidence_link_is_required(self):
         def broken(change):
             rec, ev = written_by_hand()
@@ -190,7 +207,7 @@ class Study(unittest.TestCase):
         weaker = {k: {} for k in alignment.CHECKS}
         cases = [
             (dict(MAX_GAP_S=0.3), "clock", ("no_wrong_acceptance", "no_candidate_across_break")),
-            (dict(MAX_CLOCK_S=1.0), "clock", ("no_wrong_acceptance",)),
+            (dict(MAX_CLOCK_S=1.0, _agree=lambda *_: None), "clock", ("no_wrong_acceptance",)),
             (dict(MAX_POSITION_M=9.0, MAX_ROTATION_RAD=9.0), "coordinates", ("no_wrong_acceptance",)),
             (dict(CHECKS=weaker), "sensors", ("no_wrong_acceptance", "channels")),
             (dict(MAX_POSITION_M=0.0), "coordinates", ("normal_all_usable",)),

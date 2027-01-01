@@ -79,6 +79,16 @@ def _combination(points, target):
     return np.abs(weights)
 
 
+def _agree(residual, accuracy, reason):
+    """Least squares cannot leave a larger RMS than the true map does, which is at most accuracy.
+
+    A larger residual means one rigid frame or one linear clock did not produce these points,
+    so the error bounds below would not hold.
+    """
+    if np.sqrt(np.mean(residual**2)) > accuracy + 1e-9:
+        raise Refused(reason)
+
+
 def rigid_bounds(native, table, fit, accuracy):
     """Worst-case position error at the centroid and worst-case rotation error.
 
@@ -86,7 +96,9 @@ def rigid_bounds(native, table, fit, accuracy):
     is affine, so any affine combination of fiducials bounds it elsewhere.
     """
     R, a, b = fit
-    misfit = np.linalg.norm((native - a) @ R.T + b - table, axis=1) + accuracy
+    residual = np.linalg.norm((native - a) @ R.T + b - table, axis=1)
+    _agree(residual, accuracy, "fiducials_contradict_one_frame")
+    misfit = residual + accuracy
     axes = [_combination(native, np.r_[np.eye(3)[i], 0]) @ misfit for i in range(3)]
     return float(misfit.mean()), 2 * asin(min(1.0, float(np.linalg.norm(axes)) / (2 * sqrt(2))))
 
@@ -106,7 +118,9 @@ def clock_map(clock, native_s):
 
 
 def _clock_bound(native, reference, clock, accuracy, query):
-    misfit = np.abs(clock_map(clock, native) - reference) + accuracy
+    residual = np.abs(clock_map(clock, native) - reference)
+    _agree(residual, accuracy, "pulses_contradict_one_clock")
+    misfit = residual + accuracy
     return max(float(_combination(native[:, None], np.r_[q, 1]) @ misfit) for q in query)
 
 
