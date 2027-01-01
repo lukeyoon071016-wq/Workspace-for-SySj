@@ -8,7 +8,20 @@
 - 첫 본시험(시드 7101)은 `BLOCKED`였다. 차단 대상 600건 중 2건을 잘못 승인했다. 원인을 고친 뒤 새 시드로 다시 시험했고, 첫 결과는 그대로 보존한다.
 - **정확도는 B와 C가 같다.** 두 방법은 같은 교정 추정값과 변환식을 쓴다. C의 차이는 근거가 부족한 기록을 거절하는 데 있으며, 정밀도나 시연 시간을 개선했다는 뜻이 아니다.
 - 모든 입력은 합성 자료다. 실물 교정이나 물리적 재사용을 승인하지 않는다(`SYNTHETIC_ONLY`, `physical_reuse=BLOCKED`).
-- M0의 확장 실험 재현 차이(D1)는 아직 미해결이며 Windows 검수 결과를 기다린다. M1 구현은 그 판정과 별도로 진행했다. M1 통과가 M0 통과를 대신하지 않는다.
+- M1 통과는 M0 통과를 대신하지 않는다. M0는 아래에 따로 적는다.
+
+## M0 재현 상태
+
+M0는 Windows 배포본에서 통과했다. 그러나 실행 환경에 따라 접촉 판정이 한두 장면 달라지는 현상이 남아 있으며 원인은 확인하지 못했다.
+
+| 실행 | SciPy | 결과 |
+|---|---|---|
+| [Windows 배포본 검수](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1911/docs/v0.6/reports/20270101-1911-win-x64.md), Intel i5-10400F | 1.18.1 | 초기·확장 모두 기준과 일치 |
+| [Linux 소스 재현](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/blob/reports/brown-v06-20270101-1257/docs/v0.6/reports/20270101-1257-win-x64.md), AMD EPYC 9V74 | 1.17.0 | 초기 일치, 확장 검증 4행 불일치 |
+| [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096830430), `de73435` | 1.18.1 | 초기 불일치. 처음 달라진 행에서 24/24가 23/24로 바뀌고 낙하 1건 |
+| [Windows CI](https://github.com/lukeyoon071016-wq/Workspace-for-SySj/actions/runs/53096884135), `0f81d20` | 1.18.1 | 초기 일치 |
+
+두 Windows CI는 실행 이미지와 설치된 패키지 버전이 같고 실험 계산 코드도 바뀌지 않았다. 따라서 OS나 SciPy 버전만으로는 이 차이를 설명할 수 없다. 배정된 장비의 CPU에 따라 수치 연산 경로가 달라졌을 가능성이 있으나, CI 로그에 CPU 정보가 없어 확인하지 못했다.
 
 ## 본시험 기록
 
