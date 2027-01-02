@@ -80,8 +80,11 @@ def interpolated(arm: Arm, controls: np.ndarray) -> np.ndarray:
     return np.column_stack([np.interp(steps, knots, column[knots]) for column in controls.T])
 
 
-def execute(arm: Arm, scene: Scene, motion: Motion | None, slip: float, obstacle=None):
-    """Run one proposal. Refusals and missing proposals are failures, not violations."""
+def execute(arm: Arm, scene: Scene, motion: Motion | None, slip: float, obstacle=None, *, recorder=None):
+    """Run one proposal. Refusals and missing proposals are failures, not violations.
+
+    `recorder` receives the tool, cylinder and disc positions and both pad forces, nothing else.
+    """
     if motion is None:
         return Outcome(False, "no_proposal", 0)
     try:
@@ -104,6 +107,8 @@ def execute(arm: Arm, scene: Scene, motion: Motion | None, slip: float, obstacle
     lag = float(np.linalg.norm(sensors[1:, 3:6] - timed.tool[:-1], axis=1).max())
     base = w.Outcome(**{**asdict(base), "violations": base.violations, "tracking_m": round(lag, 6)})
     at = int(model.sensor("disc").adr[0])
+    if recorder:
+        recorder(np.column_stack([sensors[:, 3:6], sensors[:, :3], sensors[:, at : at + 3], sensors[:, 6:8]]))
     return judge(base, sensors[:, :3], sensors[:, at : at + 3], sensors[:, int(model.sensor("arm_disc").adr[0])])
 
 

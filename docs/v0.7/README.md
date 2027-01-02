@@ -1,6 +1,6 @@
 # Brown v0.7 개발 계획 — 물리적 제약이 달라질 때의 경험 전이
 
-상태: M0 [재현 통과](ALIGNMENT.md#m0-재현-상태), rc.2 배포본 검수 전 · M1 [합성 정렬 시험 통과](ALIGNMENT.md) · M2 [공통 작업 통과](WORKCELL.md), 주 비교 재설계: [첫 후보 부적합](PACE.md), [품목 과제 사전 기준 통과](ITEMS.md) · M3–M5 미착수 · 기준: v0.6 `3dd67ec` · 범위: 로컬 MuJoCo 모의실험
+상태: M0 [재현 통과](ALIGNMENT.md#m0-재현-상태), rc.2 배포본 검수 전 · M1 [합성 정렬 시험 통과](ALIGNMENT.md) · M2 [공통 작업 통과](WORKCELL.md), 주 비교 재설계: [첫 후보 부적합](PACE.md), [품목 과제 사전 기준 통과](ITEMS.md) · M3 [두 번째 실행에서 통과](EXPERIENCE.md), [M4 전 결정 필요](EXPERIENCE.md#m4-전에-결정할-것) · M4–M5 미착수 · 기준: v0.6 `3dd67ec` · 범위: 로컬 MuJoCo 모의실험
 
 [핵심 미션](../../BROWN_PROJECT_CORE.txt) · [기술 수정안 §2·§6](../../BROWN_PROJECT_TECHNICAL_REVISION.txt) · [v0.6 실측 결과](../../transfer_v06/RESULTS.md) · [v0.7 실험 계약](EXPERIMENT.md)
 

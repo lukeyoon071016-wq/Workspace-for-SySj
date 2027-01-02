@@ -23,6 +23,8 @@ def main():
     alignment.add_argument("--pilot", action="store_true", help="development seed, 20 cases per cell")
     workcell = commands.add_parser("workcell", help="run the v0.7 M2 pilot: 6- and 7-axis arms, 10 scenes per task")
     workcell.add_argument("out", type=Path, help="new output directory")
+    experience = commands.add_parser("experience", help="run the v0.7 M3 study: which source logs may teach the 7-axis arm")
+    experience.add_argument("out", type=Path, help="new output directory")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -37,6 +39,10 @@ def main():
             from .workcell import run as run_workcell
 
             result = run_workcell(args.out)
+        elif args.command == "experience":
+            from .experience_study import run as run_experience
+
+            result = run_experience(args.out)
         else:
             from .nad import audit_nad
 
@@ -46,6 +52,12 @@ def main():
     print(result["status"], args.out)
     if args.command == "audit":
         print(f"NAD replay: {result['verified_records']}, eligible: {result['eligible_episodes']}")
+    if args.command == "experience":
+        for hz, row in result["rates"].items():
+            print(f"{hz} Hz: kept {row['kept']}/{row['scorer_passed']} sound logs, "
+                  f"{row['wrongly_kept']}/{row['scorer_failed']} failed ones, carry F1 {row['carry']['f1']}")
+        print("gates:", result["gates"])
+        return 0 if result["status"] == "PASSED" else 2
     if args.command == "workcell":
         for cell in result["cells"]:
             print(f"{cell['task']}: {cell['successes']}/{cell['n']} succeeded, "

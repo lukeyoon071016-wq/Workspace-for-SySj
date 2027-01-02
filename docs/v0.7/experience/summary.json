@@ -1,0 +1,195 @@
+{
+  "schema": "brown.experience.v0.7-m3",
+  "scope": "SIMULATION_ONLY",
+  "physical_reuse": "BLOCKED",
+  "status": "PASSED",
+  "seeds": [
+    796,
+    797,
+    798,
+    799,
+    800
+  ],
+  "rates": {
+    "25": {
+      "scorer_passed": 120,
+      "kept": 112,
+      "scorer_failed": 80,
+      "wrongly_kept": 0,
+      "simple_rule_kept": 117,
+      "simple_rule_wrongly_kept": {
+        "carried": 0,
+        "carried_total": 40,
+        "empty": 40
+      },
+      "carry": {
+        "events": 160,
+        "found": 160,
+        "matched": 160,
+        "f1": 1.0,
+        "max_edge_error_s": 0.25
+      }
+    },
+    "50": {
+      "scorer_passed": 120,
+      "kept": 112,
+      "scorer_failed": 80,
+      "wrongly_kept": 0,
+      "simple_rule_kept": 116,
+      "simple_rule_wrongly_kept": {
+        "carried": 0,
+        "carried_total": 40,
+        "empty": 40
+      },
+      "carry": {
+        "events": 160,
+        "found": 160,
+        "matched": 160,
+        "f1": 1.0,
+        "max_edge_error_s": 0.23
+      }
+    },
+    "100": {
+      "scorer_passed": 120,
+      "kept": 112,
+      "scorer_failed": 80,
+      "wrongly_kept": 0,
+      "simple_rule_kept": 116,
+      "simple_rule_wrongly_kept": {
+        "carried": 0,
+        "carried_total": 40,
+        "empty": 40
+      },
+      "carry": {
+        "events": 160,
+        "found": 160,
+        "matched": 160,
+        "f1": 1.0,
+        "max_edge_error_s": 0.464
+      }
+    }
+  },
+  "defects": {
+    "gap_80ms_in_carry": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "recording_ends_before_release": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "recording_starts_after_grasp": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "disc_lost_for_one_sample": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "disc_never_recorded": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 0
+    },
+    "contact_lost_after_release": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "contact_never_recorded": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "time_runs_backwards": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "command_of_another_record": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "time_in_milliseconds": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "transition_of_another_record": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "gripper_too_narrow": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "payload_too_small": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "diameter_unknown": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "load_unknown": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "cargo_tolerance_unknown": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "search_budget_used_up": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    },
+    "gap_60ms_is_allowed": {
+      "as_expected": 112,
+      "other": 0,
+      "simple_rule_kept": 112
+    }
+  },
+  "verdicts": {
+    "ADAPTABLE": 112,
+    "PARTIAL": 48,
+    "INSUFFICIENT_EVIDENCE": 40
+  },
+  "reasons": {
+    "hits_post": 112,
+    "cargo_moved": 39,
+    "no_observed_carry": 40,
+    "cargo_move_within_measurement_error": 9
+  },
+  "min_clearance_mm": 32.62,
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": true,
+    "G5": true
+  },
+  "limits": {
+    "shift_error_m": 0.0014142135623730952,
+    "cargo_tolerance_m": 0.005,
+    "resolution_m": 0.0005
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "os": "Windows",
+    "mujoco": "3.17.0",
+    "numpy": "2.3.5",
+    "elapsed_s": 132.0
+  }
+}
