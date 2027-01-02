@@ -51,6 +51,7 @@ SAVING, MARGIN, CLOSE = 0.30, 0.05, 0.10
 CUTS = ("both",) * 4 + ("start",) * 2 + ("end",) * 6
 CUT_START, CUT_END = (0.10, 0.30), (0.20, 0.40)  # s after the approach / the retreat begins
 RESAMPLES = 10_000
+WORKERS = 5  # about 200 MB each; the results do not depend on it
 # Published upper bound for cylinder and disc: the heaviest test cylinder is 0.12 kg, the disc 0.01 kg.
 JOB = replace(TARGET, load=0.13)
 
@@ -440,7 +441,7 @@ def run(out: Path, *, dev=False):
         dump(out / "summary.json", summary)
         return summary
     print("pilot passed", flush=True)
-    with ProcessPoolExecutor(min(len(seeds), cpu_count() or 1)) as pool:
+    with ProcessPoolExecutor(min(len(seeds), WORKERS, cpu_count() or 1)) as pool:
         parts = list(pool.map(prepare, [(s, w.OBJECTS) for s in seeds]))
         validation = [r for p in parts for r in p["cells"]]
         selection = select(validation)
@@ -481,7 +482,7 @@ def run(out: Path, *, dev=False):
             ("records_marked_by_a_person", SOURCES if m == "PH" else 0, "records", "MEASURED"),
             ("mapping_review_and_setup", None, "person_h", "UNMEASURED_COST"),
             ("money", None, "currency", "UNMEASURED_COST"))])
-    dump(out / "runtime.json", {"elapsed_s": round(perf_counter() - began, 1), "workers": min(len(seeds), cpu_count() or 1),
+    dump(out / "runtime.json", {"elapsed_s": round(perf_counter() - began, 1), "workers": min(len(seeds), WORKERS, cpu_count() or 1),
                                 "seeds": [{"seed": s, **p["clock"], "test_s": round(e[3], 3)}
                                           for s, p, e in zip(seeds, parts, exams, strict=True)]})
     summary = {
