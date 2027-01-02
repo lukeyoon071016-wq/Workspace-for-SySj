@@ -95,7 +95,7 @@ A와의 비교는 각자 고른 예산, PH와의 비교는 EP가 고른 예산(0
 
 | 선택지 | 내용 | 판단 |
 |---|---|---|
-| 가 | M5로 넘어가 이 음성 결과를 Workbench와 보고서에 그대로 싣는다. | **권고.** v0.7의 완료 조건은 가설의 지지가 아니다. |
+| 가 | M5로 넘어가 이 음성 결과를 Workbench와 보고서에 그대로 싣는다. | **선택함. [완료](WORKBENCH.md).** v0.7의 완료 조건은 가설의 지지가 아니다. |
 | 나 | 재구성을 고쳐 새 시드로 다시 시험한다. 후보는 평균 속도 대신 품목별 가속도를 배우는 것, 기록이 없는 품목은 보류하는 것이다. | 별도 실험으로 분리한다. 과제가 가속도로 만들어졌으므로 맞아떨어지는 것이 당연하다는 비판에 먼저 답해야 한다. |
 | 다 | 1.4배 기준이나 5%p 기준을 완화한다. | 하지 않는다. 결과를 보고 기준을 바꾸는 것이다. |
 
@@ -107,4 +107,4 @@ python -m transfer_v06 transfer 새폴더 --dev    # 개발 시드
 python docs/v0.7/transfer/recompute.py docs/v0.7/transfer/main-701-710
 ```
 
-원자료는 [main-701-710](transfer/main-701-710)에 있다. `runs`는 장면별 실행, `validation_cells`와 `test_cells`는 방법·예산별 실행 목록, `training`은 학습 행, `source`는 원천 기록과 사용한 방법, `test_pairs.csv`는 대응된 장면 비교, `costs.csv`는 비용 원장이다. `.jsonl.gz`는 gzip으로 압축한 JSON Lines다.
+원자료는 [main-701-710](transfer/main-701-710)에 있다. `runs`는 장면별 실행, `validation_cells`와 `test_cells`는 방법·예산별 실행 목록, `training`은 학습 행, `source`는 원천 기록과 사용한 방법, `test_pairs.csv`는 대응된 장면 비교, `costs.csv`는 비용 원장이다. `logs`는 원천 기록의 표본 전체다. 본시험은 기록의 SHA-256만 저장했으므로 M5에서 [logs.py](transfer/logs.py)로 다시 만들었고, 320건의 해시가 모두 일치할 때만 저장했다. 판정과 나머지 파일은 바꾸지 않았다. `.jsonl.gz`는 gzip으로 압축한 JSON Lines다.

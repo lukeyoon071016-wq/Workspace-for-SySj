@@ -1,6 +1,7 @@
 """Local-only browser workbench. No remote requests or filesystem browsing."""
 import argparse,base64,json,os,pathlib,tempfile,urllib.parse
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import study
 from lab import Lab
 from core import Catalog,chart,checked_npz,normalize_pair,legacy,raw_csv,export,short,ROOT,load_preview,supervision_options,strict_json
 
@@ -37,13 +38,18 @@ def handler(catalog):
    def value(k,default=""):return q.get(k,[default])[0]
    try:
     if path=="/favicon.ico":self.send_bytes(204,b"","image/x-icon");return
-    if path in ("/","/app.js","/style.css","/lab","/lab.js","/lab.css"):
+    if path in ("/","/app.js","/style.css","/lab","/lab.js","/study.js","/lab.css"):
      name={"/":"index.html","/lab":"lab.html"}.get(path,path[1:])
      typ={".html":"text/html",".js":"text/javascript",".css":"text/css"}[pathlib.Path(name).suffix]
      self.send_bytes(200,(STATIC/name).read_bytes(),typ+"; charset=utf-8");return
     if path=="/api/lab/status":self.js(lab.status());return
     if path=="/api/lab/report":self.js(lab.report(value("id")));return
     if path=="/api/lab/example":self.js(lab.demo(value("id"),value("example")));return
+    if path=="/api/lab/scenes":
+     self.js(lab.scenes(value("id"),int(value("seed")),int(value("budget")),value("baseline")));return
+    if path=="/api/lab/alignment":
+     if value("expected") not in ("usable","refuse"):raise ValueError("unknown alignment case")
+     self.js(study.alignment(value("group"),value("format"),value("expected")=="usable",int(value("index","0"))));return
     if path=="/api/lab/download":
      self.send_bytes(200,lab.download(value("id")),"application/zip",
                      {"Content-Disposition":'attachment; filename="brown-simulation-report.zip"'});return
@@ -74,6 +80,9 @@ def handler(catalog):
     if path=="/api/lab/start":
      if set(d)!={"profile"}:raise ValueError("select a profile only")
      self.js(lab.start(d["profile"]),202);return
+    if path=="/api/lab/import":
+     if set(d)!={"data"}:raise ValueError("send one report ZIP")
+     self.js(lab.load_zip(decode(d["data"])),201);return
     if path=="/api/import":
      kind=d["kind"];b=decode(d["data"])
      if kind=="nad_csv":i,added=raw_csv(catalog,b,d["robot"],d["force_kind"],d.get("filename","data.csv"))
