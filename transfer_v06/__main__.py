@@ -25,6 +25,9 @@ def main():
     workcell.add_argument("out", type=Path, help="new output directory")
     experience = commands.add_parser("experience", help="run the v0.7 M3 study: which source logs may teach the 7-axis arm")
     experience.add_argument("out", type=Path, help="new output directory")
+    transfer = commands.add_parser("transfer", help="run the v0.7 M4 main study: seven ways of using old logs")
+    transfer.add_argument("out", type=Path, help="new output directory")
+    transfer.add_argument("--dev", action="store_true", help="development seeds instead of 701-710")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -43,6 +46,10 @@ def main():
             from .experience_study import run as run_experience
 
             result = run_experience(args.out)
+        elif args.command == "transfer":
+            from .transfer_study import run as run_transfer
+
+            result = run_transfer(args.out, dev=args.dev)
         else:
             from .nad import audit_nad
 
@@ -58,6 +65,17 @@ def main():
                   f"{row['wrongly_kept']}/{row['scorer_failed']} failed ones, carry F1 {row['carry']['f1']}")
         print("gates:", result["gates"])
         return 0 if result["status"] == "PASSED" else 2
+    if args.command == "transfer":
+        if result["status"] != "COMPLETED":
+            print("pilot:", result["pilot"])
+            return 2
+        for method, row in result["totals_s"].items():
+            needs = [n for n in result["needs"] if n["method"] == method]
+            print(f"{method}: {row['seconds']} s, confirmed {row['confirmed_seeds']}/{len(needs)}, budgets "
+                  + " ".join(f"{n['budget']}{'' if n['status'] == 'CONFIRMED' else '?'}" for n in needs))
+        print("hypothesis 1:", result["hypothesis_1"]["verdict"], "| hypothesis 2:", result["hypothesis_2"]["verdict"],
+              "| one-threshold rule passes too:", result["one_threshold_rule"]["passed"])
+        return 0
     if args.command == "workcell":
         for cell in result["cells"]:
             print(f"{cell['task']}: {cell['successes']}/{cell['n']} succeeded, "

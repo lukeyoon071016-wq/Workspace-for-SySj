@@ -48,11 +48,11 @@ def frictions(seed: int) -> list[float]:
     return np.exp(low + (high - low) * bands).tolist()
 
 
-def tasks(seed: int, stream: int, count: int) -> list[Task]:
+def tasks(seed: int, stream: int, count: int, *, objects=w.OBJECTS) -> list[Task]:
     """M2 scenes with items in shuffled blocks, so every eight tasks cover every item once."""
     rng = np.random.default_rng([seed, stream, 94])
     order = np.concatenate([rng.permutation(ITEMS) for _ in range(-(-count // ITEMS))])[:count]
-    return [Task(s, int(i)) for s, i in zip(w.scenes(seed, count, stream=stream), order, strict=True)]
+    return [Task(s, int(i)) for s, i in zip(w.scenes(seed, count, stream=stream, objects=objects), order, strict=True)]
 
 
 def fastest(arm: Arm, motion: Motion, slip: float) -> float:
@@ -67,16 +67,22 @@ def execute(arm: Arm, task: Task, motion: Motion | None, slips: list[float], obs
     return result
 
 
-def demonstrations(seed: int, arm: Arm, stream: int, count: int, *, obstacle=None, rushed=0) -> list[Demo]:
+def hurried(seed: int, stream: int, count: int, rushed: int) -> dict[int, float]:
+    """Position in the list -> pace of the demonstrations that go past the sliding limit."""
+    rng = np.random.default_rng([seed, stream, 95])
+    return {int(i): float(rng.uniform(*RUSHED_PACE)) for i in rng.choice(count, rushed, replace=False)}
+
+
+def demonstrations(seed: int, arm: Arm, stream: int, count: int, *, obstacle=None, rushed=0,
+                   draft=w.demonstrate) -> list[Demo]:
     """Operators know their item. `rushed` of them go past its sliding limit and are kept."""
     slips = frictions(seed)
     paces = c.paces(seed, stream, count)
-    rng = np.random.default_rng([seed, stream, 95])
-    for i in rng.choice(count, rushed, replace=False):
-        paces[i] = float(rng.uniform(*RUSHED_PACE))
+    for i, pace in hurried(seed, stream, count, rushed).items():
+        paces[i] = pace
     rows = []
     for task, pace in zip(tasks(seed, stream, count), paces, strict=True):
-        motion = c.demonstrate(arm, task.scene.observation, slips[task.item], pace, obstacle)
+        motion = c.demonstrate(arm, task.scene.observation, slips[task.item], pace, obstacle, draft)
         rows.append(Demo(task, motion, obstacle is not None, execute(arm, task, motion, slips, obstacle)))
     return rows
 
@@ -99,14 +105,14 @@ def fit(rows: list[Demo]) -> Ridge | None:
     return Ridge(alpha=0.01, solver="svd").fit(x, y)
 
 
-def propose(model: Ridge | None, task: Task, arm: Arm = SEVEN, obstacle=w.POST) -> Motion | None:
+def propose(model: Ridge | None, task: Task, arm: Arm = SEVEN, obstacle=w.POST, draft=w.demonstrate) -> Motion | None:
     """Predict, then take the shared route. It reads the observation and the label only."""
     if model is None:
         return None
     obs = task.scene.observation
     a, b, p, q, speed = model.predict([features(obs, task.item, obstacle is not None)])[0].tolist()
     seen = Observation((obs.start[0] + a, obs.start[1] + b), (obs.goal[0] + p, obs.goal[1] + q))
-    motion = w.demonstrate(arm, seen, obstacle)
+    motion = draft(arm, seen, obstacle)
     return c.with_time(arm, motion, min(c.length(motion) / exp(speed), 8.0))
 
 

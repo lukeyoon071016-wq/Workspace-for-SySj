@@ -28,7 +28,7 @@ class Found:
     motion: Motion | None  # timed at the arm's own limit
     reason: str  # "found", "no_path" or "PLANNER_TIMEOUT"
     candidate: int | None
-    refused: tuple[tuple[int, str], ...]  # candidate -> why
+    refused: tuple[tuple[int, str], ...]  # candidate -> why, among those that could have won
 
 
 def collision(arm: Arm, motion: Motion, obstacle) -> str | None:
@@ -89,15 +89,16 @@ def search(arm: Arm, pick: XY, place: XY, lift: float, obstacle=None, *, limit=L
         motion = Motion(tuple(pick), tuple(place), via, lift, 1.0)
         try:
             motion = replace(motion, travel=shortest_travel(arm, motion))
+            key = motion.travel, round(c.length(motion), 9), number
+            if best and key > best[0]:
+                continue  # cannot win, so its collisions do not matter
             reason = collision(arm, motion, obstacle)
         except Refusal as error:
             reason = str(error)
         if reason:
             refused.append((number, reason))
             continue
-        key = motion.travel, round(c.length(motion), 9), number
-        if best is None or key < best[0]:
-            best = key, motion
+        best = key, motion
     if best is None:
         return Found(None, "no_path", None, tuple(refused))
     return Found(best[1], "found", best[0][2], tuple(refused))
