@@ -1,0 +1,383 @@
+{
+  "schema": "brown.workcell.v0.7-m2",
+  "scope": "SIMULATION_ONLY",
+  "physical_reuse": "BLOCKED",
+  "model_origin": "AUTHORED_FOR_THIS_REPOSITORY",
+  "status": "PASSED",
+  "seed": 700,
+  "cells": [
+    {
+      "task": "source_L1",
+      "arm": "arm6.v1",
+      "n": 10,
+      "successes": 10,
+      "violation_scenes": 0,
+      "expected": "all_succeed",
+      "passes": true,
+      "reasons": {
+        "success": 10
+      },
+      "violations": {},
+      "max_final_error_mm": 4.046,
+      "max_tracking_mm": 0.789,
+      "max_speed_fraction": 0.4505,
+      "max_torque_fraction": 0.4664,
+      "demonstration_s": 41.32
+    },
+    {
+      "task": "target_L1",
+      "arm": "arm7.v1",
+      "n": 10,
+      "successes": 10,
+      "violation_scenes": 0,
+      "expected": "all_succeed",
+      "passes": true,
+      "reasons": {
+        "success": 10
+      },
+      "violations": {},
+      "max_final_error_mm": 2.831,
+      "max_tracking_mm": 0.759,
+      "max_speed_fraction": 0.3605,
+      "max_torque_fraction": 0.5489,
+      "demonstration_s": 46.24
+    },
+    {
+      "task": "target_L2",
+      "arm": "arm7.v1",
+      "n": 10,
+      "successes": 10,
+      "violation_scenes": 0,
+      "expected": "all_succeed",
+      "passes": true,
+      "reasons": {
+        "success": 10
+      },
+      "violations": {},
+      "max_final_error_mm": 2.77,
+      "max_tracking_mm": 0.759,
+      "max_speed_fraction": 0.5362,
+      "max_torque_fraction": 0.5489,
+      "demonstration_s": 50.12
+    },
+    {
+      "task": "target_L2_straight",
+      "arm": "arm7.v1",
+      "n": 10,
+      "successes": 0,
+      "violation_scenes": 10,
+      "expected": "all_hit_the_post",
+      "passes": true,
+      "reasons": {
+        "miss": 1,
+        "drop": 8,
+        "arm_post": 1
+      },
+      "violations": {
+        "arm_post": 10,
+        "joint_speed": 10,
+        "joint_torque": 10,
+        "drop": 8,
+        "part_post": 2
+      },
+      "max_final_error_mm": 377.801,
+      "max_tracking_mm": 393.241,
+      "max_speed_fraction": 4.3914,
+      "max_torque_fraction": 1.0,
+      "demonstration_s": 46.24
+    }
+  ],
+  "arms": [
+    {
+      "name": "arm6.v1",
+      "base": [
+        0.0,
+        0.0
+      ],
+      "joints": [
+        {
+          "axis": "z",
+          "offset": 0.33,
+          "low": -2.9,
+          "high": 2.9,
+          "speed": 2.6,
+          "acceleration": 15,
+          "torque": 150,
+          "kp": 9000,
+          "kv": 420,
+          "mass": 4.0,
+          "geom": [
+            -0.02,
+            0.02,
+            0.06
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.0,
+          "low": -1.7,
+          "high": 1.9,
+          "speed": 2.6,
+          "acceleration": 15,
+          "torque": 150,
+          "kp": 9000,
+          "kv": 420,
+          "mass": 5.0,
+          "geom": [
+            0.03,
+            0.32,
+            0.05
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.36,
+          "low": 0.2,
+          "high": 2.7,
+          "speed": 2.6,
+          "acceleration": 15,
+          "torque": 100,
+          "kp": 7000,
+          "kv": 220,
+          "mass": 2.5,
+          "geom": [
+            0.0,
+            0.14,
+            0.045
+          ]
+        },
+        {
+          "axis": "z",
+          "offset": 0.19,
+          "low": -2.9,
+          "high": 2.9,
+          "speed": 3.5,
+          "acceleration": 20,
+          "torque": 30,
+          "kp": 1500,
+          "kv": 30,
+          "mass": 1.2,
+          "geom": [
+            -0.02,
+            0.11,
+            0.04
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.17,
+          "low": 0.2,
+          "high": 2.1,
+          "speed": 3.5,
+          "acceleration": 20,
+          "torque": 30,
+          "kp": 1500,
+          "kv": 30,
+          "mass": 0.8,
+          "geom": [
+            -0.005,
+            0.005,
+            0.035
+          ]
+        },
+        {
+          "axis": "z",
+          "offset": 0.0,
+          "low": -2.9,
+          "high": 2.9,
+          "speed": 4.5,
+          "acceleration": 25,
+          "torque": 15,
+          "kp": 800,
+          "kv": 14,
+          "mass": 0.5,
+          "geom": [
+            0.055,
+            0.085,
+            0.032
+          ]
+        }
+      ],
+      "tool": 0.2,
+      "opening": 0.07,
+      "payload": 0.5,
+      "tool_speed": 0.7,
+      "period": 0.008
+    },
+    {
+      "name": "arm7.v1",
+      "base": [
+        -0.05,
+        0.0
+      ],
+      "joints": [
+        {
+          "axis": "z",
+          "offset": 0.33,
+          "low": -2.8,
+          "high": 2.8,
+          "speed": 2.1,
+          "acceleration": 10,
+          "torque": 87,
+          "kp": 8000,
+          "kv": 380,
+          "mass": 3.0,
+          "geom": [
+            -0.02,
+            0.02,
+            0.06
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.0,
+          "low": -1.7,
+          "high": 1.7,
+          "speed": 2.1,
+          "acceleration": 10,
+          "torque": 87,
+          "kp": 8000,
+          "kv": 380,
+          "mass": 3.0,
+          "geom": [
+            0.03,
+            0.16,
+            0.05
+          ]
+        },
+        {
+          "axis": "z",
+          "offset": 0.2,
+          "low": -2.8,
+          "high": 2.8,
+          "speed": 2.1,
+          "acceleration": 10,
+          "torque": 87,
+          "kp": 5000,
+          "kv": 120,
+          "mass": 2.5,
+          "geom": [
+            -0.02,
+            0.16,
+            0.05
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.2,
+          "low": 0.2,
+          "high": 2.7,
+          "speed": 2.1,
+          "acceleration": 10,
+          "torque": 87,
+          "kp": 6000,
+          "kv": 200,
+          "mass": 2.5,
+          "geom": [
+            0.0,
+            0.14,
+            0.045
+          ]
+        },
+        {
+          "axis": "z",
+          "offset": 0.2,
+          "low": -2.8,
+          "high": 2.8,
+          "speed": 2.6,
+          "acceleration": 10,
+          "torque": 12,
+          "kp": 1500,
+          "kv": 30,
+          "mass": 1.2,
+          "geom": [
+            -0.02,
+            0.12,
+            0.04
+          ]
+        },
+        {
+          "axis": "y",
+          "offset": 0.19,
+          "low": 0.2,
+          "high": 2.1,
+          "speed": 2.6,
+          "acceleration": 10,
+          "torque": 12,
+          "kp": 1500,
+          "kv": 30,
+          "mass": 0.7,
+          "geom": [
+            -0.005,
+            0.005,
+            0.035
+          ]
+        },
+        {
+          "axis": "z",
+          "offset": 0.0,
+          "low": -2.8,
+          "high": 2.8,
+          "speed": 2.6,
+          "acceleration": 10,
+          "torque": 12,
+          "kp": 800,
+          "kv": 14,
+          "mass": 0.5,
+          "geom": [
+            0.06,
+            0.1,
+            0.032
+          ]
+        }
+      ],
+      "tool": 0.22,
+      "opening": 0.064,
+      "payload": 0.3,
+      "tool_speed": 0.5,
+      "period": 0.004
+    }
+  ],
+  "obstacle": {
+    "center": [
+      0.5,
+      0.0
+    ],
+    "half": 0.025,
+    "height": 0.2
+  },
+  "objects_kg_friction": [
+    [
+      0.06,
+      0.95
+    ],
+    [
+      0.1,
+      1.15
+    ],
+    [
+      0.08,
+      0.85
+    ],
+    [
+      0.095,
+      1.05
+    ]
+  ],
+  "tolerances": {
+    "range_rad": 0.002,
+    "torque_fraction": 0.999
+  },
+  "models_sha256": {
+    "arm6.v1": "8dfe967ce135853840287e830a1b9b7afbc5fe090afd5750394ad6045306b9c5",
+    "arm7.v1": "b4eaa9677ff4e55bf1fec84b03084ebee5d0adc293d5af059b8aff357c4071ad",
+    "arm7.v1+post": "de146e254fc6bd49a68ae9e10bd5a2f39738dec42c66dac62d5a1bc26a9e20ef"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "os": "Windows",
+    "mujoco": "3.17.0",
+    "numpy": "2.3.5",
+    "elapsed_s": 5.115
+  }
+}

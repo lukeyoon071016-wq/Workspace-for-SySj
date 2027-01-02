@@ -1,0 +1,92 @@
+<mujoco>
+      <compiler angle="radian"/>
+      <option timestep="0.002" cone="elliptic" integrator="implicitfast" impratio="10"/>
+      <default><geom solref=".006 1" solimp=".95 .99 .001" condim="4"/></default>
+      <worldbody>
+        <geom type="box" name="table" size="1 1 .02" pos="0 0 -.02"/>
+        
+    <body name="base" pos="-0.05 0.0 0">
+      <geom name="pedestal" type="cylinder" size=".070 .120" pos="0 0 .120"/>
+      <body name="link1" pos="0 0 0.33" gravcomp="1">
+        <joint name="j1" type="hinge" axis="0 0 1"
+               range="-2.8 2.8" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-87 87"/>
+        <geom name="link1" type="capsule" fromto="0 0 -0.02 0 0 0.02" size="0.06" mass="3.0"/>
+      <body name="link2" pos="0 0 0.0" gravcomp="1">
+        <joint name="j2" type="hinge" axis="0 1 0"
+               range="-1.7 1.7" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-87 87"/>
+        <geom name="link2" type="capsule" fromto="0 0 0.03 0 0 0.16" size="0.05" mass="3.0"/>
+      <body name="link3" pos="0 0 0.2" gravcomp="1">
+        <joint name="j3" type="hinge" axis="0 0 1"
+               range="-2.8 2.8" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-87 87"/>
+        <geom name="link3" type="capsule" fromto="0 0 -0.02 0 0 0.16" size="0.05" mass="2.5"/>
+      <body name="link4" pos="0 0 0.2" gravcomp="1">
+        <joint name="j4" type="hinge" axis="0 1 0"
+               range="0.2 2.7" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-87 87"/>
+        <geom name="link4" type="capsule" fromto="0 0 0.0 0 0 0.14" size="0.045" mass="2.5"/>
+      <body name="link5" pos="0 0 0.2" gravcomp="1">
+        <joint name="j5" type="hinge" axis="0 0 1"
+               range="-2.8 2.8" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-12 12"/>
+        <geom name="link5" type="capsule" fromto="0 0 -0.02 0 0 0.12" size="0.04" mass="1.2"/>
+      <body name="link6" pos="0 0 0.19" gravcomp="1">
+        <joint name="j6" type="hinge" axis="0 1 0"
+               range="0.2 2.1" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-12 12"/>
+        <geom name="link6" type="capsule" fromto="0 0 -0.005 0 0 0.005" size="0.035" mass="0.7"/>
+      <body name="link7" pos="0 0 0.0" gravcomp="1">
+        <joint name="j7" type="hinge" axis="0 0 1"
+               range="-2.8 2.8" armature=".05" actuatorgravcomp="true"
+               actuatorfrcrange="-12 12"/>
+        <geom name="link7" type="capsule" fromto="0 0 0.06 0 0 0.1" size="0.032" mass="0.5"/>
+        <body pos="0 0.004 0.22" gravcomp="1">
+          <joint name="left" type="slide" axis="0 1 0" range=".004 0.032"/>
+          <geom name="left" type="box" size=".011 .004 .030" pos="0 0 -.009" mass=".035"/>
+          <site name="left" type="box" size=".012 .005 .031" pos="0 0 -.009"/>
+        </body>
+        <body pos="0 -0.004 0.22" gravcomp="1">
+          <joint name="right" type="slide" axis="0 -1 0" range=".004 0.032"/>
+          <geom name="right" type="box" size=".011 .004 .030" pos="0 0 -.009" mass=".035"/>
+          <site name="right" type="box" size=".012 .005 .031" pos="0 0 -.009"/>
+        </body>
+        <geom name="palm" type="box" size=".020 .046 .018" pos="0 0 0.16" mass=".25"/>
+        <site name="tool" pos="0 0 0.22"/>
+      </body>
+      </body>
+      </body>
+      </body>
+      </body>
+      </body>
+      </body>
+    </body>
+        <body name="part">
+          <freejoint/>
+          <geom type="cylinder" name="part" size="0.018 0.025" mass="0.06"
+                priority="1" friction="0.95 .004 .0001"/>
+        </body>
+      </worldbody>
+      <contact><exclude body1="link5" body2="link7"/></contact>
+      <actuator><position joint="j1" kp="8000" kv="380"/><position joint="j2" kp="8000" kv="380"/><position joint="j3" kp="5000" kv="120"/><position joint="j4" kp="6000" kv="200"/><position joint="j5" kp="1500" kv="30"/><position joint="j6" kp="1500" kv="30"/><position joint="j7" kp="800" kv="14"/><position joint="left" kp="1200" kv="12"/><position joint="right" kp="1200" kv="12"/></actuator>
+      <sensor>
+        <!-- The first 22 columns keep the v0.6 order, so its scorer is reused unchanged. -->
+        <framepos objtype="body" objname="part"/>
+        <framepos objtype="site" objname="tool"/>
+        <touch site="left"/>
+        <touch site="right"/>
+        <contact geom1="left" geom2="part" data="found"/>
+        <contact geom1="right" geom2="part" data="found"/>
+        <contact geom1="table" geom2="part" data="found"/>
+        <contact geom1="table" geom2="left" data="found"/>
+        <contact geom1="table" geom2="right" data="found"/>
+        <framezaxis objtype="body" objname="part"/>
+        <framelinvel objtype="body" objname="part"/>
+        <frameangvel objtype="body" objname="part"/>
+        <contact name="arm_table" subtree1="base" geom2="table" data="found"/>
+        <contact name="arm_part" subtree1="base" geom2="part" data="found"/>
+        <contact name="arm_self" subtree1="base" subtree2="base" data="found"/>
+        <jointpos name="q1" joint="j1"/><jointvel name="v1" joint="j1"/><jointactuatorfrc name="t1" joint="j1"/><jointpos name="q2" joint="j2"/><jointvel name="v2" joint="j2"/><jointactuatorfrc name="t2" joint="j2"/><jointpos name="q3" joint="j3"/><jointvel name="v3" joint="j3"/><jointactuatorfrc name="t3" joint="j3"/><jointpos name="q4" joint="j4"/><jointvel name="v4" joint="j4"/><jointactuatorfrc name="t4" joint="j4"/><jointpos name="q5" joint="j5"/><jointvel name="v5" joint="j5"/><jointactuatorfrc name="t5" joint="j5"/><jointpos name="q6" joint="j6"/><jointvel name="v6" joint="j6"/><jointactuatorfrc name="t6" joint="j6"/><jointpos name="q7" joint="j7"/><jointvel name="v7" joint="j7"/><jointactuatorfrc name="t7" joint="j7"/>
+      </sensor>
+    </mujoco>
