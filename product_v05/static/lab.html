@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전이 실험 · Brown Workbench</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/lab.css">
+  <script defer src="/lab.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-icon">B</span><div><strong>Brown</strong><small>Workbench</small></div></a>
+    <a href="/" class="secondary action">← 데이터 탐색</a>
+  </header>
+  <main class="workspace lab">
+    <section class="intro">
+      <div><div class="eyebrow">TRANSFER LAB / V0.6</div><h1>새 로봇에 필요한 시연</h1>
+        <p>직교형 PPP에서 회전형 RPP로 · 원통 집어 옮기기 · MuJoCo</p></div>
+      <div class="gate"><span>실험 범위</span><strong>시뮬레이션 전용</strong><small>실제 로봇 제어 및 현장 비용 절감 미검증</small></div>
+    </section>
+    <div class="tools">
+      <label>결과 선택<select id="runs"></select></label>
+      <label>새 실험<select id="profile"><option value="expanded">확장 · A–E · 5시드</option><option value="legacy">초기 · A/B/E · 3시드</option></select></label>
+      <button id="start" class="primary">로컬 실험 실행</button>
+      <a class="secondary action" id="report">보고서 ZIP</a><button id="print" class="secondary">인쇄 / PDF</button>
+    </div>
+    <p role="status" id="job">이 컴퓨터에서 실행합니다. 실험이 끝날 때까지 서버 창을 열어 두십시오.</p>
+    <p id="error" role="alert" hidden></p>
+    <div id="data" hidden>
+      <section class="metrics">
+        <div class="metric"><span>판정</span><strong id="verdict"></strong><small id="source"></small></div>
+        <div class="metric"><span>시험 규모</span><strong id="size"></strong><small>독립 시드 × 조건별 시험 장면</small></div>
+        <div class="metric"><span>신규 시연 · E 대 A</span><strong id="savingA"></strong><small>시드별 모의 시연 시간 절감률</small></div>
+        <div class="metric"><span>추가 절감 · E 대 B</span><strong id="savingB"></strong><small id="why"></small></div>
+      </section>
+      <section class="box">
+        <div class="row"><h2>비교군별 시험 결과</h2><label>시드 <select id="seed"></select></label></div>
+        <p id="criteria"></p>
+        <div class="table-wrap"><table><thead><tr><th>학습 방식</th><th>신규 시연</th><th>모의 시연 시간</th><th>성공률</th><th>95% 구간</th><th>위반</th><th>판정</th></tr></thead><tbody id="arms"></tbody></table></div>
+        <p>검증에서 먼저 선택한 시연 횟수로 시험한 결과입니다. 아래 표는 선택되지 않은 조건의 실패까지 포함합니다.</p>
+        <details open><summary>신규 시연 횟수별 시험 성공률</summary>
+          <div class="table-wrap"><table><thead id="budgets"></thead><tbody id="curve"></tbody></table></div>
+        </details>
+        <p id="safety" class="block-note"></p>
+      </section>
+      <section class="box">
+        <div class="row"><h2>경험 탐색 · 원본과 변환 결과</h2><label>시연 <select id="example"></select></label></div>
+        <p id="mapping"></p>
+        <div class="plot"><canvas id="trace" width="960" height="220" aria-label="도구와 물체 높이 및 운반 구간"></canvas></div>
+        <div class="legend-row"><span>도구 높이</span><span>물체 높이</span><span>운반 후보 구간</span></div>
+        <label class="scrub">표본 <input type="range" id="sample" min="0" max="0" value="0"><output id="point"></output></label>
+        <div class="table-wrap"><table><thead><tr><th>채널</th><th>원래 규격</th><th>작업대 기준 · SI</th></tr></thead><tbody id="translation"></tbody></table></div>
+        <div class="pair"><div><h3>물리 상태 변화</h3><p id="event"></p></div><div><h3>대상 로봇 적용 가능성</h3><p id="transfer"></p></div></div>
+        <details><summary>출처와 독립 채점</summary><p id="evidence"></p></details>
+      </section>
+      <section class="box"><h2>처리 시간과 비용</h2>
+        <p id="timing"></p><p id="cost"></p>
+        <p>실제 기록은 데이터 탐색에서 확인합니다. 물체 위치·양쪽 접촉·독립 결과가 없는 NAD 기록은 이 모의실험의 학습 입력으로 사용하지 않습니다.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

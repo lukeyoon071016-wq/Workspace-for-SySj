@@ -5,5 +5,10 @@
 .brown-contact-input/
 .brown-contact-output/
 .brown-observability-input/
+.brown-v06*/
+.brown-v06*.json
 __pycache__/
 *.pyc
+.venv/
+Runtime/
+.brown-ui/

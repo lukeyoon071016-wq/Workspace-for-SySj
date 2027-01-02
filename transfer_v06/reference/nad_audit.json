@@ -1,0 +1,1000 @@
+{
+  "schema": "brown.nad.transfer_audit.v0.6",
+  "status": "NEEDS_EVIDENCE",
+  "registry_sha256": "e80f489bdf187734a97c64423ceafc42227b749ddedc6e52dd78b157009a8903",
+  "physical_reuse": "BLOCKED",
+  "eligible_episodes": 0,
+  "verified_records": 60,
+  "robots": {
+    "omx": {
+      "records": 30,
+      "splits": {
+        "test": 3,
+        "train": 24,
+        "validation": 3
+      },
+      "rows": 23183,
+      "recorded_minutes": 6.5974
+    },
+    "so101": {
+      "records": 30,
+      "splits": {
+        "test": 3,
+        "train": 24,
+        "validation": 3
+      },
+      "rows": 16578,
+      "recorded_minutes": 4.430166
+    }
+  },
+  "missing": {
+    "object_trajectory": 60,
+    "bilateral_contact": 60,
+    "independent_outcome": 60,
+    "table_frame": 60
+  },
+  "policy_success": null,
+  "demonstration_savings": null,
+  "records": [
+    {
+      "id": "omx_pick_place_200_test_001",
+      "sha256": "e4c716ac129bc6c6c9a343d0e3cdf585d99627bc6beea0a2065318c11e4406e4",
+      "robot": "omx",
+      "split": "test",
+      "rows": 697,
+      "duration_s": 11.913358449935911,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_001",
+      "sha256": "54f2cf0c74a8cab6e2b03ff5fe49811ee3d6e2789b65e2cd3ff64db2a96412c9",
+      "robot": "omx",
+      "split": "train",
+      "rows": 634,
+      "duration_s": 10.81335163116455,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_002",
+      "sha256": "fc84a9c622d20bf081fd5d3dd2ea58a11f53ee66650787a6dc6eff3509d8aaad",
+      "robot": "omx",
+      "split": "train",
+      "rows": 683,
+      "duration_s": 11.73010182380677,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_003",
+      "sha256": "bcd1a797bb2b2307d2405c6fe13fe2065a02ed803270e028120a6eda0b8919f9",
+      "robot": "omx",
+      "split": "train",
+      "rows": 751,
+      "duration_s": 12.851382017135627,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_004",
+      "sha256": "c40d033cb8b7233ac42931bfc71eea1d14a61e5ff98cb05affe6b7dc1588eeff",
+      "robot": "omx",
+      "split": "train",
+      "rows": 801,
+      "duration_s": 13.652246475219728,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_005",
+      "sha256": "d1d3ef6711bcee25076ebf6ac020eadf8b6007cecdf7d7a5372c35b91ec618ec",
+      "robot": "omx",
+      "split": "train",
+      "rows": 715,
+      "duration_s": 12.169329166412354,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_006",
+      "sha256": "3fdd0c6b4f43bbd6c765bf90342acf52cce2af4210090c40e3e45151879a6f03",
+      "robot": "omx",
+      "split": "train",
+      "rows": 756,
+      "duration_s": 12.900318145751951,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_007",
+      "sha256": "9588c6d9f626fa7e6f39c51eaef8959ec8a2b8eea3cca417114623b448af538a",
+      "robot": "omx",
+      "split": "train",
+      "rows": 711,
+      "duration_s": 12.106280326843263,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_train_008",
+      "sha256": "59d6abadae21782f7395c7d75edf3f8483a7640e041ea422f64a0be900c4060f",
+      "robot": "omx",
+      "split": "train",
+      "rows": 711,
+      "duration_s": 12.106304883956906,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_200_validation_001",
+      "sha256": "a0639a12949dc7a9d1c4e8006a96ea5761323c687dab648444c573595ac9ab15",
+      "robot": "omx",
+      "split": "validation",
+      "rows": 876,
+      "duration_s": 14.91613507270813,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_test_001",
+      "sha256": "1656d77850f3dc88b29ded43eb76f5ab7dbd6962c798fd36e26c29328ac3cc5a",
+      "robot": "omx",
+      "split": "test",
+      "rows": 756,
+      "duration_s": 12.87618470191956,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_001",
+      "sha256": "07bf9079ee9711c112f7efed2d5db09a823703a760349a34c681be8ca7c80d55",
+      "robot": "omx",
+      "split": "train",
+      "rows": 768,
+      "duration_s": 13.139262676239014,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_002",
+      "sha256": "b931596d7a77c042766f210f0ce60f52ebc207d28eb686949b1192abec2ede23",
+      "robot": "omx",
+      "split": "train",
+      "rows": 772,
+      "duration_s": 13.156328916549684,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_003",
+      "sha256": "68736d3dedfa56af8ca8f7ddd8d9b211ef480da8dbdf0044ee14ed5ce72d1ac2",
+      "robot": "omx",
+      "split": "train",
+      "rows": 751,
+      "duration_s": 12.851068973541256,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_004",
+      "sha256": "6864bc28b873f069454b1061ab776e5aec8d574aaabf6ecbec0a6480a5ce7bcc",
+      "robot": "omx",
+      "split": "train",
+      "rows": 760,
+      "duration_s": 12.934122323989868,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_005",
+      "sha256": "125b4770cff13632cec14c96eb9b1d12812ccb1d0b945e49e260ec7ece346e4b",
+      "robot": "omx",
+      "split": "train",
+      "rows": 795,
+      "duration_s": 13.537288665771484,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_006",
+      "sha256": "9844359a0d51c90856d7f8f27660143c6a3539fb8b98858defc0a97aef4532d2",
+      "robot": "omx",
+      "split": "train",
+      "rows": 828,
+      "duration_s": 14.101130723953244,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_007",
+      "sha256": "08177c80a90d23cc2da041b84e3f16638920d770282adf6c79c3b641e65f4142",
+      "robot": "omx",
+      "split": "train",
+      "rows": 721,
+      "duration_s": 12.298308372497566,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_train_008",
+      "sha256": "d2aa124471c80ba58b43c7d6adcac545458d8cea7e19821e920539d1ced93b62",
+      "robot": "omx",
+      "split": "train",
+      "rows": 745,
+      "duration_s": 12.781219244003296,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_300_validation_001",
+      "sha256": "3712d847687dfe7653ddce9a24f78797da9429f9e85e152e8bdf2cc56b437231",
+      "robot": "omx",
+      "split": "validation",
+      "rows": 778,
+      "duration_s": 13.360254526138306,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_test_001",
+      "sha256": "c97bf3c79ceef2dd42b82c57ec86d8f96eb9a293af9fe2acd9a0231e048ff007",
+      "robot": "omx",
+      "split": "test",
+      "rows": 789,
+      "duration_s": 13.530206441879267,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_001",
+      "sha256": "90b6e00b3b6af78a9c84308a2f23f567db0688fcec94ae5fcb3b1f4890ad0a4b",
+      "robot": "omx",
+      "split": "train",
+      "rows": 769,
+      "duration_s": 13.092196226119995,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_002",
+      "sha256": "002082ca5c43d0156f68c7dec5253eb9234444073a89b1d324de6096cf5164c0",
+      "robot": "omx",
+      "split": "train",
+      "rows": 816,
+      "duration_s": 13.911195755004886,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_003",
+      "sha256": "84cc63fe984eb83f128fc1c8b40b645a90098120366f8b0ff52e3c32ff042086",
+      "robot": "omx",
+      "split": "train",
+      "rows": 836,
+      "duration_s": 14.29410982131958,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_004",
+      "sha256": "7d9a271261e063b07729c88025a85688d7d3007c0bc78f1d31fb6f725f701e81",
+      "robot": "omx",
+      "split": "train",
+      "rows": 832,
+      "duration_s": 14.174237966537476,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_005",
+      "sha256": "aa6fce93f9165b55ae6c26cf7d0f2177d5065f285e59b9a0325e65f66ba5f41e",
+      "robot": "omx",
+      "split": "train",
+      "rows": 818,
+      "duration_s": 14.061172723770142,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_006",
+      "sha256": "9febc25cd52c402ab1e939e86caaeb84225ab797c68e60a041a0805581e71016",
+      "robot": "omx",
+      "split": "train",
+      "rows": 798,
+      "duration_s": 13.60133004188538,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_007",
+      "sha256": "bd0e0d188b2a0763e9e28328caba8cddd9e30470482e0ec9fe2e22274a28d90e",
+      "robot": "omx",
+      "split": "train",
+      "rows": 766,
+      "duration_s": 13.058277368545532,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_train_008",
+      "sha256": "1b628d3ec77de4faa966ac5b7518ee332ebfe94dc753203cc406ed6af3670398",
+      "robot": "omx",
+      "split": "train",
+      "rows": 887,
+      "duration_s": 15.111152172088625,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "omx_pick_place_400_validation_001",
+      "sha256": "1e0fb27a149d8b4ccc79887f707ba7260ce5f52da0965b22a872fadaaecb5e45",
+      "robot": "omx",
+      "split": "validation",
+      "rows": 863,
+      "duration_s": 14.816170930862423,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_test_001",
+      "sha256": "4bbc8273324df931a8057f6e259bf016bb9151abe38d7360229dc25e5193080f",
+      "robot": "so101",
+      "split": "test",
+      "rows": 524,
+      "duration_s": 8.402830123901367,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_001",
+      "sha256": "6c9046e44743758cf138ad009d9d5772830a52bdbaf671f6b771a0d8256ec1e9",
+      "robot": "so101",
+      "split": "train",
+      "rows": 526,
+      "duration_s": 8.433435916900635,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_002",
+      "sha256": "18e81a37d972d6816f1c73b7a7c7903e659ddbbf56b516046446b9ff71e7772c",
+      "robot": "so101",
+      "split": "train",
+      "rows": 559,
+      "duration_s": 8.962510585784912,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_003",
+      "sha256": "3faa0f53bbc8b6946d6520908a67f98b139c43968169916e631886e6d9997901",
+      "robot": "so101",
+      "split": "train",
+      "rows": 489,
+      "duration_s": 7.838246822357178,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_004",
+      "sha256": "d8621525fed84c94030ea695b1e704e155e031696f288de5ff664805a830f7aa",
+      "robot": "so101",
+      "split": "train",
+      "rows": 509,
+      "duration_s": 8.158232927322388,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_005",
+      "sha256": "bb3ab634485f280679f628cc9c7a7574b29515775b9c141ff61c57a4e8f009ba",
+      "robot": "so101",
+      "split": "train",
+      "rows": 482,
+      "duration_s": 7.724059343338013,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_006",
+      "sha256": "9cc4d060911bbdf356cfce246232ed6a28eeba45a78647d785ab00cfe154d3d7",
+      "robot": "so101",
+      "split": "train",
+      "rows": 602,
+      "duration_s": 9.654342412948608,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_007",
+      "sha256": "624cf67d447a2cfe3dc94c192148f987772d89e68b5f0f5452631f052fd478d8",
+      "robot": "so101",
+      "split": "train",
+      "rows": 525,
+      "duration_s": 8.41723108291626,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_train_008",
+      "sha256": "5600d5a823c4e217d6f541731bd9afe2e2e8615572d5ccd1ac6fd403307f6bc5",
+      "robot": "so101",
+      "split": "train",
+      "rows": 557,
+      "duration_s": 8.934350967407227,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_200_validation_001",
+      "sha256": "335e2b4e398d6cb2b64fe0309f8f793d52666f588d7f12a77f1ffd3418a6151b",
+      "robot": "so101",
+      "split": "validation",
+      "rows": 527,
+      "duration_s": 8.450244426727295,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_test_001",
+      "sha256": "c1c9f417614f703943de54b28eb0296adc63eea36164f23012b538ae7ea177a6",
+      "robot": "so101",
+      "split": "test",
+      "rows": 539,
+      "duration_s": 8.640196084976196,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_001",
+      "sha256": "ef4ef7ed70523bf4a24816ec238c4d488cf26d7c473d9e3231c9413064d0ce4e",
+      "robot": "so101",
+      "split": "train",
+      "rows": 572,
+      "duration_s": 9.168761730194092,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_002",
+      "sha256": "9bce88b0dba427f0cfdf159bdf876573bcd064f1749193aa7dc32fdcf10183cc",
+      "robot": "so101",
+      "split": "train",
+      "rows": 618,
+      "duration_s": 9.91044306755066,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_003",
+      "sha256": "c161ccb9852d5f43945967554f2455310bf7407aea05db391a680c44b6635ef7",
+      "robot": "so101",
+      "split": "train",
+      "rows": 564,
+      "duration_s": 9.042436599731445,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_004",
+      "sha256": "5c171b9ebd4dce90bb53a0a7435d0884edc57c211f9f449b0281be2ded140914",
+      "robot": "so101",
+      "split": "train",
+      "rows": 553,
+      "duration_s": 8.866417169570923,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_005",
+      "sha256": "2e9658e3bb36fe9a58e040069f8df265402334589039a807b4481acca170e9f3",
+      "robot": "so101",
+      "split": "train",
+      "rows": 554,
+      "duration_s": 8.882330894470215,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_006",
+      "sha256": "575e63fe01ba6c71d5fe7cf97ffec1b143643cb8abdfbbb28d56aa9a667d87d4",
+      "robot": "so101",
+      "split": "train",
+      "rows": 526,
+      "duration_s": 8.432575941085815,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_007",
+      "sha256": "a5cca13a80ba810f4be7d65c7c9256f16c11b54b49a24316cb815b4a4d842c8d",
+      "robot": "so101",
+      "split": "train",
+      "rows": 504,
+      "duration_s": 8.081339359283447,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_train_008",
+      "sha256": "468f8780fe616c8508f4f4b1fb9572e1914fcabfae194ee5a52608b9e749df1d",
+      "robot": "so101",
+      "split": "train",
+      "rows": 609,
+      "duration_s": 9.765810489654541,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_300_validation_001",
+      "sha256": "131782718303769744eb3e326bf3be0ba37e37f851447cadc21974ec2880d08c",
+      "robot": "so101",
+      "split": "validation",
+      "rows": 514,
+      "duration_s": 8.238175868988037,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_test_001",
+      "sha256": "b6b8a437ae25197817919a09165e3483496ca25c155993325e71b12835979873",
+      "robot": "so101",
+      "split": "test",
+      "rows": 529,
+      "duration_s": 8.489290237426758,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_001",
+      "sha256": "ba1d99abf701682a245b715d4cc5bdf29350b60dfaf09483f13a0aba813b07cf",
+      "robot": "so101",
+      "split": "train",
+      "rows": 592,
+      "duration_s": 9.4945068359375,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_002",
+      "sha256": "a2d242fce424cd00173735d71b52f1008ee9a0b91e0314d27497cbb9037e9f9b",
+      "robot": "so101",
+      "split": "train",
+      "rows": 593,
+      "duration_s": 9.511269330978394,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_003",
+      "sha256": "bc07afcbb431edbeb26ba4358189d1bd13e9035d5e492df1407564105ca8c57a",
+      "robot": "so101",
+      "split": "train",
+      "rows": 582,
+      "duration_s": 9.331343412399292,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_004",
+      "sha256": "117bd04dcc5b91673243c75088d93e00d98e8e962350c2f25dbcfe199cadff14",
+      "robot": "so101",
+      "split": "train",
+      "rows": 569,
+      "duration_s": 9.12407898902893,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_005",
+      "sha256": "8b61b70929a74d148f71f23aa6d0871c7582e4f040125774763b978384472e94",
+      "robot": "so101",
+      "split": "train",
+      "rows": 560,
+      "duration_s": 8.978410720825195,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_006",
+      "sha256": "f348b337145ab444fd4a9fea71935736581cff265207df0c020fe914d0a24b75",
+      "robot": "so101",
+      "split": "train",
+      "rows": 566,
+      "duration_s": 9.071306467056274,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_007",
+      "sha256": "1931e3c4e30f114cc7b0aa3bae5a2c3a02f2280b5f3231f53c0d995f6d46adf5",
+      "robot": "so101",
+      "split": "train",
+      "rows": 563,
+      "duration_s": 9.026442289352417,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_train_008",
+      "sha256": "5c636767bc7d4ad0987d61323b94f20259ffe2e7b82cefb0d724d25fe1e1fa9b",
+      "robot": "so101",
+      "split": "train",
+      "rows": 598,
+      "duration_s": 9.58939814567566,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    },
+    {
+      "id": "so101_pick_place_400_validation_001",
+      "sha256": "6dd2c76655e1d37d88a66de80838b7991e9173223a6f10096cd3d835da4af6b3",
+      "robot": "so101",
+      "split": "validation",
+      "rows": 573,
+      "duration_s": 9.189948081970215,
+      "missing": [
+        "object_trajectory",
+        "bilateral_contact",
+        "independent_outcome",
+        "table_frame"
+      ],
+      "qualification": "verified_replay",
+      "transfer": "NEEDS_EVIDENCE"
+    }
+  ]
+}
