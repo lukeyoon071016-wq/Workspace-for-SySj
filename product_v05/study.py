@@ -74,6 +74,21 @@ def record(row):
     return log
 
 
+def same(a, b):
+    """Equal, except that floats may differ by rounding.
+
+    The linear algebra library picks its kernel by CPU. That moves the peak acceleration by
+    about 3e-14, so an exact comparison would refuse a good report on another computer.
+    """
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(map(same, a, b))
+    if isinstance(a, float) and isinstance(b, float):
+        return abs(a-b) <= 1e-9
+    return type(a) is type(b) and a == b
+
+
 def fingerprint(folder):
     paths = [folder/n for n in FILES]+[ledger_path(folder, n) for n in LEDGERS]
     return tuple((p.name, p.stat().st_size, p.stat().st_mtime_ns) for p in paths)
@@ -141,7 +156,7 @@ def example(folder, key):
         raise ValueError("unknown example")
     row, seen, decision = (data[n][key] for n in ("logs", "transitions", "decisions"))
     again = json.loads(json.dumps(asdict(observe(record(row)))))
-    if again != {k: v for k, v in seen.items() if k != "seed"}:
+    if not same(again, {k: v for k, v in seen.items() if k != "seed"}):
         raise ValueError("stored transition no longer follows from the log")
     lessons = [r for r in data["training"] if r["record"] == key and r["method"] != "target"]
     rebuilt = [r for r in lessons if r["method"] == "EP"]

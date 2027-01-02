@@ -135,6 +135,22 @@ class LabTests(unittest.TestCase):
             self.assertEqual("EP" in used, verdict in ("REUSABLE", "ADAPTABLE"))
             self.assertEqual(d["proposal"] is None, "EP" not in used)
 
+    def test_trace_tolerates_rounding_only(self):
+        data = study.load(study.REFERENCE)
+        key, seen = next((k, v) for k, v in data["transitions"].items() if v["peak_acceleration"])
+        for change, good in (({"peak_acceleration": seen["peak_acceleration"]+3.3e-14}, True),
+                             ({"peak_acceleration": seen["peak_acceleration"]+1e-6}, False),
+                             ({"peak_acceleration": None}, False), ({"peak_acceleration": float("nan")}, False),
+                             ({"stages": seen["stages"] | {"carry": [seen["stages"]["carry"][0]+1, seen["stages"]["carry"][1]]}}, False),
+                             ({"problems": ["cargo_unobserved"]}, False)):
+            edited = data | {"transitions": data["transitions"] | {key: seen | change}}
+            with self.subTest(change), patch("study.load", return_value=edited):
+                if good:
+                    self.assertEqual(study.example(study.REFERENCE, key)["id"], key)
+                else:
+                    with self.assertRaises(ValueError):
+                        study.example(study.REFERENCE, key)
+
     def test_study_scene_comparison_keeps_failures(self):
         d = self.lab.scenes("adaptive", 701, 0, "PH")
         self.assertEqual(sum(d["count"].values()), 104)
