@@ -1,0 +1,367 @@
+{
+ "recording": "2025-01-13-11-52-19",
+ "compressed": 330972865,
+ "crc32": "ff39f44a",
+ "sha256": "6af1d88f3199e9a7e74fb46ceebccb69282cecb490e4d31ba4936da813cdf9cb",
+ "duration_s": 237.9,
+ "streams": {
+  "pose": {
+   "samples": 134407,
+   "median_step_ms": 1.663,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  },
+  "joint_positions": {
+   "samples": 231417,
+   "median_step_ms": 0.996,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  }
+ },
+ "segments": [
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 1.867,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove USB.",
+   "counts": true,
+   "duration_s": 6.883,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place USB.",
+   "counts": true,
+   "duration_s": 4.714,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove D-SUB.",
+   "counts": true,
+   "duration_s": 4.033,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove D-SUB.",
+   "counts": true,
+   "duration_s": 5.9,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place D-SUB.",
+   "counts": true,
+   "duration_s": 3.9,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove bolt 4.",
+   "counts": true,
+   "duration_s": 6.417,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove bolt 4.",
+   "counts": true,
+   "duration_s": 11.35,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place bolt 4.",
+   "counts": true,
+   "duration_s": 8.233,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove Ethernet.",
+   "counts": true,
+   "duration_s": 8.6,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place Ethernet.",
+   "counts": true,
+   "duration_s": 3.033,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 2.",
+   "counts": true,
+   "duration_s": 6.817,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 2.",
+   "counts": true,
+   "duration_s": 3.95,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 1.",
+   "counts": true,
+   "duration_s": 5.633,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 1.",
+   "counts": true,
+   "duration_s": 3.5,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 2.",
+   "counts": true,
+   "duration_s": 5.95,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 2.",
+   "counts": true,
+   "duration_s": 3.433,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 4.",
+   "counts": true,
+   "duration_s": 6.783,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 4.",
+   "counts": true,
+   "duration_s": 3.733,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 1.",
+   "counts": true,
+   "duration_s": 8.033,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 1.",
+   "counts": true,
+   "duration_s": 4.117,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 4.",
+   "counts": true,
+   "duration_s": 7.55,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 4.",
+   "counts": true,
+   "duration_s": 4.767,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove BNC.",
+   "counts": true,
+   "duration_s": 12.15,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place BNC.",
+   "counts": true,
+   "duration_s": 4.166,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove waterproof.",
+   "counts": true,
+   "duration_s": 9.7,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place waterproof.",
+   "counts": true,
+   "duration_s": 4.1,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 3.",
+   "counts": true,
+   "duration_s": 15.0,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 3.",
+   "counts": true,
+   "duration_s": 6.317,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 3.",
+   "counts": true,
+   "duration_s": 7.25,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 3.",
+   "counts": true,
+   "duration_s": 3.983,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove large gear.",
+   "counts": true,
+   "duration_s": 9.717,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place large gear.",
+   "counts": true,
+   "duration_s": 5.534,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove medium gear.",
+   "counts": true,
+   "duration_s": 7.333,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place medium gear.",
+   "counts": true,
+   "duration_s": 5.15,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove small gear.",
+   "counts": true,
+   "duration_s": 8.667,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place small gear.",
+   "counts": true,
+   "duration_s": 7.2,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 1.8,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  }
+ ]
+}
