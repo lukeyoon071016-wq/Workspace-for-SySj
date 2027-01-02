@@ -1,0 +1,349 @@
+{
+ "recording": "2025-01-11-14-54-27",
+ "compressed": 333881704,
+ "crc32": "7e7256ac",
+ "sha256": "c69f56f4127a7bb349a8868d131f8902b9e391ac272580e49c285c81a297bdab",
+ "duration_s": 268.94,
+ "streams": {
+  "pose": {
+   "samples": 154489,
+   "median_step_ms": 1.646,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  },
+  "joint_positions": {
+   "samples": 261133,
+   "median_step_ms": 0.996,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  }
+ },
+ "segments": [
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 2.45,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove D-SUB.",
+   "counts": true,
+   "duration_s": 7.847,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place D-SUB.",
+   "counts": true,
+   "duration_s": 3.433,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove bolt 4.",
+   "counts": true,
+   "duration_s": 10.1,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place bolt 4.",
+   "counts": true,
+   "duration_s": 4.817,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove small gear.",
+   "counts": true,
+   "duration_s": 30.35,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place small gear.",
+   "counts": true,
+   "duration_s": 4.3,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove medium gear.",
+   "counts": true,
+   "duration_s": 6.266,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place medium gear.",
+   "counts": true,
+   "duration_s": 2.95,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove large gear.",
+   "counts": true,
+   "duration_s": 11.867,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place large gear.",
+   "counts": true,
+   "duration_s": 3.983,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 2.",
+   "counts": true,
+   "duration_s": 10.333,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 2.",
+   "counts": true,
+   "duration_s": 5.067,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 1.",
+   "counts": true,
+   "duration_s": 7.367,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 1.",
+   "counts": true,
+   "duration_s": 3.7,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 2.",
+   "counts": true,
+   "duration_s": 4.933,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 2.",
+   "counts": true,
+   "duration_s": 5.65,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 2.",
+   "counts": true,
+   "duration_s": 3.6,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 4.",
+   "counts": true,
+   "duration_s": 6.067,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 4.",
+   "counts": true,
+   "duration_s": 4.483,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove USB.",
+   "counts": true,
+   "duration_s": 7.833,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place USB.",
+   "counts": true,
+   "duration_s": 3.333,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove BNC.",
+   "counts": true,
+   "duration_s": 15.05,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place BNC.",
+   "counts": true,
+   "duration_s": 5.683,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove square peg 1.",
+   "counts": true,
+   "duration_s": 9.467,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 1.",
+   "counts": true,
+   "duration_s": 6.05,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place square peg 1.",
+   "counts": true,
+   "duration_s": 4.933,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove round peg 4.",
+   "counts": true,
+   "duration_s": 8.4,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place round peg 4.",
+   "counts": true,
+   "duration_s": 4.85,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove Ethernet.",
+   "counts": true,
+   "duration_s": 11.867,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove Ethernet.",
+   "counts": true,
+   "duration_s": 6.25,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove Ethernet.",
+   "counts": true,
+   "duration_s": 5.617,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove Ethernet.",
+   "counts": true,
+   "duration_s": 5.717,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place Ethernet.",
+   "counts": true,
+   "duration_s": 4.116,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Remove waterproof.",
+   "counts": true,
+   "duration_s": 26.383,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 3.232,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  }
+ ]
+}

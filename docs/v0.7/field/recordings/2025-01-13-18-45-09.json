@@ -1,0 +1,430 @@
+{
+ "recording": "2025-01-13-18-45-09",
+ "compressed": 678822635,
+ "crc32": "a7ae7c26",
+ "sha256": "70b285dcfc9e3aa16a580b322eaaeca967cfdfde7f71a25bc05f60e2959457e8",
+ "duration_s": 488.37,
+ "streams": {
+  "pose": {
+   "samples": 277438,
+   "median_step_ms": 1.676,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  },
+  "joint_positions": {
+   "samples": 475526,
+   "median_step_ms": 0.996,
+   "gaps_ms": [],
+   "clock_faults": 0,
+   "lost_cells": 0
+  }
+ },
+ "segments": [
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 2.75,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick BNC.",
+   "counts": true,
+   "duration_s": 6.435,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick BNC.",
+   "counts": true,
+   "duration_s": 4.717,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert BNC.",
+   "counts": true,
+   "duration_s": 32.364,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick D-SUB.",
+   "counts": true,
+   "duration_s": 6.8,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert D-SUB.",
+   "counts": true,
+   "duration_s": 25.319,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick waterproof.",
+   "counts": true,
+   "duration_s": 6.15,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert waterproof.",
+   "counts": true,
+   "duration_s": 19.85,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick USB.",
+   "counts": true,
+   "duration_s": 8.001,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert USB.",
+   "counts": true,
+   "duration_s": 7.333,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Place USB.",
+   "counts": true,
+   "duration_s": 9.267,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick USB.",
+   "counts": true,
+   "duration_s": 6.95,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick USB.",
+   "counts": true,
+   "duration_s": 6.467,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert USB.",
+   "counts": true,
+   "duration_s": 30.717,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick medium gear.",
+   "counts": true,
+   "duration_s": 8.629,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert medium gear.",
+   "counts": true,
+   "duration_s": 8.871,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick large gear.",
+   "counts": true,
+   "duration_s": 11.383,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert large gear.",
+   "counts": true,
+   "duration_s": 24.2,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick small gear.",
+   "counts": true,
+   "duration_s": 6.717,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert small gear.",
+   "counts": true,
+   "duration_s": 24.666,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick Ethernet.",
+   "counts": true,
+   "duration_s": 9.417,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert Ethernet.",
+   "counts": true,
+   "duration_s": 9.916,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick bolt 4.",
+   "counts": true,
+   "duration_s": 7.647,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert bolt 4.",
+   "counts": true,
+   "duration_s": 15.183,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 1.",
+   "counts": true,
+   "duration_s": 6.966,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert square peg 1.",
+   "counts": true,
+   "duration_s": 18.15,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 2.",
+   "counts": true,
+   "duration_s": 6.75,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert square peg 2.",
+   "counts": true,
+   "duration_s": 12.25,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 2.",
+   "counts": true,
+   "duration_s": 4.067,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert square peg 2.",
+   "counts": true,
+   "duration_s": 13.85,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick round peg 2.",
+   "counts": true,
+   "duration_s": 7.25,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 2.",
+   "counts": true,
+   "duration_s": 9.098,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 2.",
+   "counts": true,
+   "duration_s": 7.119,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick round peg 1.",
+   "counts": true,
+   "duration_s": 9.167,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 1.",
+   "counts": true,
+   "duration_s": 16.367,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 1.",
+   "counts": true,
+   "duration_s": 5.85,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick round peg 3.",
+   "counts": true,
+   "duration_s": 8.5,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 3.",
+   "counts": true,
+   "duration_s": 8.066,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 4.",
+   "counts": true,
+   "duration_s": 8.067,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert square peg 4.",
+   "counts": true,
+   "duration_s": 10.534,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 3.",
+   "counts": true,
+   "duration_s": 7.433,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert square peg 3.",
+   "counts": true,
+   "duration_s": 9.75,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Pick square peg 4.",
+   "counts": true,
+   "duration_s": 7.093,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "Insert round peg 4.",
+   "counts": true,
+   "duration_s": 10.05,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  },
+  {
+   "text": "No action.",
+   "counts": false,
+   "duration_s": 1.5,
+   "gaps": {
+    "pose": [],
+    "joint_positions": []
+   }
+  }
+ ]
+}
