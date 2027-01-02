@@ -1,8 +1,10 @@
 """The eight-item task: item draw, pace window, label handling and information limits."""
 
+import json
 import unittest
 from collections import Counter
 from dataclasses import replace
+from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
@@ -108,6 +110,28 @@ class Learner(unittest.TestCase):
         self.assertEqual(t.propose(t.fit(wrong), hidden), before)
         moved = replace(task, scene=replace(task.scene, observation=Observation((0.5, 0.2), (0.5, -0.2))))
         self.assertNotEqual(t.propose(t.fit(rows), moved), before)
+
+
+class Published(unittest.TestCase):
+    def test_probe_table_follows_from_its_cells(self):
+        path = Path(__file__).resolve().parents[1] / "docs/v0.7/workcell/items.json"
+        report = json.loads(path.read_bytes())
+        self.assertFalse(report["brown_method_run"])
+        self.assertTrue(all(report["gates"].values()))
+        for i, seed in enumerate(report["seeds"]):
+            self.assertNotIn(seed["seed"], range(701, 711))
+            np.testing.assert_allclose(seed["frictions"], t.frictions(seed["seed"]), atol=1e-5)
+            for cell in seed["cells"]:
+                self.assertEqual(cell["n"], sum(cell["reasons"].values()))
+                self.assertEqual(cell["successes"], sum(cell["successes_by_item"]))
+                good = cell["successes"] >= 0.9 * cell["n"] and cell["violation_scenes"] == 0
+                self.assertEqual(cell["passes"], good)
+            for method, needs in report["needs"].items():
+                passed = [x["demos"] for x in seed["cells"] if x["method"] == method and x["passes"]]
+                self.assertEqual(needs[i], min(passed, default=None))
+                if passed:
+                    spent = sum(seed["log"]["target_s"][: needs[i]])
+                    self.assertAlmostEqual(report["seconds"][method][i], spent, 2)
 
 
 if __name__ == "__main__":
