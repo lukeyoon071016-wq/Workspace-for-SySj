@@ -23,6 +23,10 @@ python launch.py
 
 [해결한 것과 남은 것](docs/v0.7/README.md#v07에서-해결한-것과-남은-것) · [본시험 결과와 원인](docs/v0.7/TRANSFER.md) · [화면과 보고서](docs/v0.7/WORKBENCH.md) · [개발 순서와 완료 조건](docs/v0.7/README.md) · [비교 실험과 비용 판정 기준](docs/v0.7/EXPERIMENT.md) · [정렬 시험 결과](docs/v0.7/ALIGNMENT.md)
 
+### v0.8 방향 · 움직임이 아니라 한계를 옮긴다
+
+실패한 기록까지 써서 어디까지 안전한지를 찾아 새 로봇에 옮기는 [방향 제안](docs/v0.8/README.md)이다. 구현과 실험은 시작하지 않았다.
+
 ### 프로젝트 문서와 이전 버전
 
 - [핵심 미션](BROWN_PROJECT_CORE.txt)
