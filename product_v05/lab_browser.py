@@ -8,6 +8,48 @@ from playwright.sync_api import sync_playwright, expect
 from test_ui import serve
 
 
+def study_view(p, out, width):
+    """v0.7: negative verdict, reasons, trace from log to decision, ZIP opened again."""
+    expect(p.locator("#align-values tr")).to_have_count(3, timeout=60000)
+    for name in ("#h1-verdict", "#h2-verdict"):
+        expect(p.locator(name)).to_have_text("미지지")
+    expect(p.locator("#ep-lost")).to_contain_text("701")
+    expect(p.locator("#totals tr")).to_have_count(7)
+    expect(p.locator("#totals tr").last).to_contain_text("0초 이상")
+    expect(p.locator("#conditions")).to_contain_text("미충족")
+    expect(p.locator("#pair-why")).to_contain_text("너무 느림 12건")
+    expect(p.locator("#levels")).to_contain_text("NOT_RUN")
+    expect(p.locator("#study-costs")).to_contain_text("측정하지 않음")
+    expect(p.locator("#stages button[aria-pressed=true]")).to_have_text("운반 · 변경")
+    expect(p.locator("#stage-why")).to_contain_text("원래 경로가 기둥에 부딪힘")
+    p.locator("#stages button").first.click()
+    expect(p.locator("#stage-why")).to_contain_text("유지")
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.screenshot(path=str(out/f"study-{width}.png"), full_page=True)
+    refused = p.locator("#trace-id option", has_text="불가").or_(p.locator("#trace-id option", has_text="부족")).or_(
+        p.locator("#trace-id option", has_text="일부만")).first.get_attribute("value")
+    p.select_option("#trace-id", refused)
+    expect(p.locator("#trace-changed")).to_contain_text("새 경로를 만들지 않았습니다")
+    p.locator("#trace-sample").press("Home")
+    expect(p.locator("#trace-point")).to_contain_text("0 /")
+    p.select_option("#study-seed", "708")
+    expect(p.locator("#conditions")).to_contain_text("산출 안 함 (미확인 방법 있음)")
+    p.select_option("#study-seed", "702")
+    expect(p.locator("#conditions")).to_contain_text("산출 불가 (PH 0초)")
+    p.select_option("#align-case", "clock|rpp.cm.s|refuse")
+    expect(p.locator("#align-status")).to_contain_text("차단")
+    with p.expect_download() as value:
+        p.locator("#report").click()
+    saved = out/f"study-{width}.zip"
+    value.value.save_as(saved)
+    p.set_input_files("#open-report", str(saved))
+    expect(p.locator("#job")).to_contain_text("보고서를 열었습니다" if width == 1440 else "저장된 보고서", timeout=60000)
+    expect(p.locator("#runs option:checked")).to_contain_text("가져온 보고서")
+    expect(p.locator("#trace-log")).to_contain_text("SHA-256", timeout=30000)
+    expect(p.locator("#h1-verdict")).to_have_text("미지지")
+    expect(p.locator("#error")).to_be_hidden()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--chromium")
@@ -25,6 +67,9 @@ def main():
             p.goto(url)
             expect(p.locator("#metric-records")).to_have_text("5")
             p.locator("#lab-link").click()
+            study_view(p, args.out, width)
+            p.select_option("#runs", "expanded")
+            expect(p.locator("#study")).to_be_hidden()
             expect(p.locator("#mapping")).to_contain_text("ppp.mm.ms", timeout=20000)
             expect(p.locator("#savingB")).to_have_text("산출 불가")
             expect(p.locator("#arms tr")).to_have_count(5)

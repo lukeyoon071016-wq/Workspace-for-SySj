@@ -1,4 +1,4 @@
-# Brown Workbench v0.6 — 로컬 피지컬 AI 데이터 변환 작업대
+# Brown Workbench v0.7 — 로컬 피지컬 AI 데이터 변환 작업대
 
 [통합 실행](../BUILD.md) · [전이 실험](../transfer_v06/README.md). 기존 데이터 카탈로그와 실험은 같은 로컬 서버를 사용한다. 실험 결과와 모의 시연은 실제 학습 승인 기록에 섞이지 않는다.
 

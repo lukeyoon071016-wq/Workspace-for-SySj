@@ -1,12 +1,12 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const names = {A:"대상 시연만", B:"일반 정규화", C:"Translator", D:"+ Abstractor", E:"+ Transfer"};
-const labels = {reference:"초기 기준 결과", expanded:"확장 기준 결과"};
+const labels = {adaptive:"v0.7 본시험 · 결과", expanded:"v0.6 확장 · 결과", reference:"v0.6 초기 · 결과"};
 const verdict = {INCONCLUSIVE:"판단 보류", NOT_SUPPORTED:"미지지", SUPPORTED_IN_SIMULATION:"모의실험 지지"};
 const pct = n => n == null ? "—" : `${+(n*100).toFixed(2)}%`;
 const seconds = n => n == null ? "—" : `${+n.toFixed(3)}초`;
 const text = (id, s) => { $(id).textContent = s; };
-let report, demo, revision=0, demoRequest=0, watched=null;
+let report, demo, revision=0, demoRequest=0, watched=null, imported=[];
 function error(e) {
   $("error").hidden=false;
   text("error",e.message);
@@ -122,13 +122,18 @@ async function showDemo() {
 async function load() {
   const serial=++revision, id=$("runs").value;
   ++demoRequest; demo=null;
-  $("data").hidden=true;$("error").hidden=true;$("report").removeAttribute("href");
+  $("data").hidden=true;$("study").hidden=true;$("error").hidden=true;$("report").removeAttribute("href");
+  text("task","저장된 장면별 원장에서 판정을 다시 계산해 확인하는 중입니다.");
   const data=await request("/api/lab/report?id="+encodeURIComponent(id));
   if(serial!==revision)return;
+  const isStudy=data.kind==="study";
+  text("edition",isStudy?"V0.7":"V0.6");
+  text("task",isStudy?"6축 로봇의 기록을 7축 로봇으로 · 기둥을 피해 품목 8개 옮기기 · MuJoCo":"직교형 PPP에서 회전형 RPP로 · 원통 집어 옮기기 · MuJoCo");
+  if(isStudy) return showStudy(data,id);
   report=data;
   const s=data.summary,r=data.runtime,c=s.criteria;
   text("verdict",verdict[s.status]||s.status);
-  text("source",labels[id]||"이 컴퓨터에서 실행한 결과");
+  text("source",labels[id]||(imported.includes(id)?"가져온 보고서":"이 컴퓨터에서 실행한 결과"));
   text("size",`${s.seeds.length} × ${s.splits.test[1]}`);
   text("savingA",saving("A"));text("savingB",saving("B"));
   text("why",s.results.some(x=>x.savings_vs.B.reason==="ZERO_BASELINE_TIME")?"일반 정규화 시연 시간이 0초인 시드 포함":"신규 대상 시연 시간 기준");
@@ -140,7 +145,8 @@ async function load() {
   comparison();await showDemo();
 }
 async function status() {
-  const {job,runs}=await request("/api/lab/status");
+  const {job,runs,imported:opened}=await request("/api/lab/status");
+  imported=opened;
   const running=job?.state==="running";
   $("start").disabled=running;
   if(job) {
@@ -148,7 +154,7 @@ async function status() {
       job.state==="failed"?`실험 중단 · ${job.error}`:`실험 완료 · ${job.id}`);
   }
   if (!$("runs").value || (job?.state==="complete" && watched===job.id)) {
-    options("runs",runs,v=>labels[v]||v);
+    options("runs",runs,runLabel);
     if(job?.state==="complete")$("runs").value=job.id;
     watched=null; await load();
   }
@@ -157,6 +163,27 @@ async function status() {
     setTimeout(()=>status().catch(error),3000);
   }
 }
+function runLabel(v) {
+  return labels[v]||(imported.includes(v)?"가져온 보고서 · ":"실행 · ")+v;
+}
+$("open-report").onchange=async()=>{
+  const file=$("open-report").files[0];
+  if(!file)return;
+  $("error").hidden=true;
+  try {
+    if(file.size>25*1024*1024) throw Error("보고서 ZIP이 25 MB를 넘습니다.");
+    text("job",`${file.name} 확인 중 · 파일 해시와 판정을 다시 계산합니다.`);
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    let raw="";
+    for(let i=0;i<bytes.length;i+=32768) raw+=String.fromCharCode(...bytes.subarray(i,i+32768));
+    const r=await request("/api/lab/import",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:btoa(raw)})});
+    const s=await request("/api/lab/status");
+    imported=s.imported;options("runs",s.runs,runLabel);$("runs").value=r.id;
+    await load();
+    text("job",`${file.name} · ${r.added?"보고서를 열었습니다.":"이미 저장된 보고서입니다."}`);
+  } catch(e) { text("job","보고서를 열지 못했습니다.");error(e); }
+  finally { $("open-report").value=""; }
+};
 $("start").onclick=async()=>{
   $("start").disabled=true;
   try {

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/lab.css">
   <script defer src="/lab.js"></script>
+  <script defer src="/study.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -15,18 +16,88 @@
   </header>
   <main class="workspace lab">
     <section class="intro">
-      <div><div class="eyebrow">TRANSFER LAB / V0.6</div><h1>새 로봇에 필요한 시연</h1>
-        <p>직교형 PPP에서 회전형 RPP로 · 원통 집어 옮기기 · MuJoCo</p></div>
+      <div><div class="eyebrow">TRANSFER LAB / <span id="edition">V0.7</span></div><h1>새 로봇에 필요한 시연</h1>
+        <p id="task"></p></div>
       <div class="gate"><span>실험 범위</span><strong>시뮬레이션 전용</strong><small>실제 로봇 제어 및 현장 비용 절감 미검증</small></div>
     </section>
     <div class="tools">
       <label>결과 선택<select id="runs"></select></label>
-      <label>새 실험<select id="profile"><option value="expanded">확장 · A–E · 5시드</option><option value="legacy">초기 · A/B/E · 3시드</option></select></label>
+      <label>새 실험<select id="profile"><option value="adaptive">v0.7 본시험 재현 · 7방법 · 10시드 · 2시간 이상</option><option value="expanded">v0.6 확장 · A–E · 5시드</option><option value="legacy">v0.6 초기 · A/B/E · 3시드</option></select></label>
       <button id="start" class="primary">로컬 실험 실행</button>
       <a class="secondary action" id="report">보고서 ZIP</a><button id="print" class="secondary">인쇄 / PDF</button>
+      <label class="secondary action" for="open-report">보고서 열기</label><input type="file" id="open-report" class="file" accept=".zip,application/zip">
     </div>
     <p role="status" id="job">이 컴퓨터에서 실행합니다. 실험이 끝날 때까지 서버 창을 열어 두십시오.</p>
     <p id="error" role="alert" hidden></p>
+    <div id="study" hidden>
+      <p id="practice" class="block-note" hidden>개발 시드로 돌린 연습 결과입니다. 본시험 판정으로 쓰지 않습니다.</p>
+      <section class="metrics">
+        <div class="metric"><span>가설 1 · 기존 기록의 가치</span><strong id="h1-verdict"></strong><small>모든 시드에서 시연 시간 30% 이상 절감</small></div>
+        <div class="metric"><span>가설 2 · 검수 없이 쓰는 가치</span><strong id="h2-verdict"></strong><small>사람이 고른 기록과 비슷한 성능</small></div>
+        <div class="metric"><span>Brown이 목표를 확인한 시드</span><strong id="ep-confirmed"></strong><small id="ep-lost"></small></div>
+        <div class="metric"><span>시험 규모</span><strong id="study-size"></strong><small>독립 시드 × 조건별 시험 장면</small></div>
+      </section>
+      <section class="box">
+        <h2>방법별 결과 · 전체 시드</h2>
+        <p id="study-rules"></p>
+        <div class="table-wrap"><table><thead><tr><th>기존 기록을 쓰는 방법</th><th>확인한 시드</th><th>신규 시연 시간</th><th>사람이 확인한 기록</th><th>위반 · 전 예산 시험</th></tr></thead><tbody id="totals"></tbody></table></div>
+        <p id="brown-claim" class="block-note"></p>
+      </section>
+      <section class="box">
+        <div class="row"><h2>시드별 결과</h2><label>시드 <select id="study-seed"></select></label></div>
+        <div class="table-wrap"><table><thead><tr><th>방법</th><th>원천 기록</th><th>신규 시연</th><th>모의 시연 시간</th><th>시험 성공</th><th>95% 구간</th><th>위반 장면</th><th>판정</th></tr></thead><tbody id="needs"></tbody></table></div>
+        <h3>판정 조건</h3>
+        <div class="table-wrap"><table class="fold"><thead><tr><th>조건</th><th>이 시드의 값</th><th>결과</th></tr></thead><tbody id="conditions"></tbody></table></div>
+        <details open><summary>신규 시연 횟수별 시험 성공 장면</summary>
+          <div class="table-wrap"><table><thead id="study-budgets"></thead><tbody id="study-curve"></tbody></table></div>
+          <p>색 테두리는 검증에서 고른 횟수입니다. 고르지 않은 조건의 실패와 위반도 함께 표시합니다.</p>
+        </details>
+      </section>
+      <section class="box">
+        <div class="row"><h2>같은 장면 비교</h2><div class="row"><label>신규 시연 <select id="pair-budget"></select></label><label>상대 <select id="pair-baseline"></select></label></div></div>
+        <p id="pair-count"></p><p id="pair-why"></p>
+        <div class="table-wrap short"><table><thead><tr><th>장면</th><th>품목</th><th>EP · Brown 전체</th><th>상대</th></tr></thead><tbody id="pairs"></tbody></table></div>
+      </section>
+      <section class="box">
+        <div class="row"><h2>경험 추적 · 원천 기록에서 판정까지</h2><label>원천 기록 <select id="trace-id"></select></label></div>
+        <p id="trace-log"></p>
+        <div class="stages" id="stages" role="group" aria-label="구간 선택"></div>
+        <p id="stage-why" aria-live="polite"></p>
+        <div class="plot"><canvas id="trace-map" class="map" width="960" height="320" aria-label="위에서 본 원천 경로와 대상 로봇용 제안 경로"></canvas></div>
+        <div class="legend-row map-legend"><span>원천 도구 경로 · 선택 구간</span><span>대상 로봇용 제안 경로</span><span>기둥 · 대상 작업대에만 있음</span></div>
+        <div class="plot"><canvas id="trace-height" class="height" width="960" height="170" aria-label="도구와 원통 높이"></canvas></div>
+        <div class="legend-row"><span>도구 높이</span><span>원통 높이</span><span>선택 구간</span></div>
+        <label class="scrub">표본 <input type="range" id="trace-sample" min="0" max="0" value="0"><output id="trace-point"></output></label>
+        <div class="pair">
+          <div><h3>관측한 상태 변화</h3><p id="trace-seen"></p></div>
+          <div><h3>판정 · <span id="trace-decision"></span></h3><p id="trace-reasons"></p></div>
+          <div><h3>재구성</h3><p id="trace-changed"></p></div>
+          <div><h3>학습에 쓴 방법</h3><p id="trace-used"></p></div>
+        </div>
+        <div class="table-wrap"><table class="fold"><thead><tr><th>검토한 한계</th><th>값</th><th>한계</th></tr></thead><tbody id="trace-checks"></tbody></table></div>
+        <details><summary>선택한 표본의 값과 독립 채점</summary>
+          <div class="table-wrap"><table><tbody id="trace-values"></tbody></table></div>
+          <p id="trace-score"></p>
+        </details>
+      </section>
+      <section class="box">
+        <div class="row"><h2>규격 정렬 근거 · 합성 시험</h2><label>예시 <select id="align-case"></select></label></div>
+        <p id="align-status"></p>
+        <div class="table-wrap"><table><thead><tr><th>같은 표본</th><th>원래 값</th><th>공통 단위</th><th>누적 오차 상한</th><th>허용</th></tr></thead><tbody id="align-values"></tbody></table></div>
+        <p id="align-evidence"></p>
+        <details><summary>시험군별 결과 · B 일반 변환, C Translator</summary>
+          <div class="table-wrap"><table><thead><tr><th>시험군</th><th>B 정상 사용</th><th>B 잘못 승인</th><th>C 정상 사용</th><th>C 잘못 승인</th></tr></thead><tbody id="align-cells"></tbody></table></div>
+        </details>
+      </section>
+      <section class="box"><h2>실험 범위</h2>
+        <div class="table-wrap"><table class="fold"><thead><tr><th>단계</th><th>상태</th></tr></thead><tbody id="levels"></tbody></table></div>
+        <p>실물 적용은 차단되어 있습니다. 이 화면은 로봇에 명령을 보내지 않습니다.</p>
+      </section>
+      <section class="box"><h2>비용 원장</h2>
+        <div class="table-wrap"><table><thead><tr><th>항목</th><th>A</th><th>PR</th><th>PT</th><th>PH</th><th>EP</th></tr></thead><tbody id="study-costs"></tbody></table></div>
+        <p id="study-time"></p><p id="study-versions"></p>
+      </section>
+    </div>
     <div id="data" hidden>
       <section class="metrics">
         <div class="metric"><span>판정</span><strong id="verdict"></strong><small id="source"></small></div>

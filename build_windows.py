@@ -9,7 +9,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-NAME = "Brown-Workbench-v0.6-win-x64"
+NAME = "Brown-Workbench-v0.7-win-x64"
 
 
 def copy_runtime(source, dest):
@@ -47,7 +47,8 @@ def main():
         python = runtime/"python.exe"
         test = ("import sys; assert sys.version_info[:2] == (3,12) and sys.maxsize>2**32;"
                 "import launch; from product_v05.lab import Lab;"
-                "assert len(Lab('.').report('expanded')['curves'])==300")
+                "assert len(Lab('.').report('expanded')['curves'])==300;"
+                "assert Lab('.').report('adaptive')['summary']['hypothesis_1']['verdict']=='NOT_SUPPORTED'")
         subprocess.run([python, "-E", "-s", "-B", "-c", test], cwd=work, check=True)
         subprocess.run([python, "-E", "-s", "-B", "-m", "unittest",
                         "transfer_v06.test_transfer", "transfer_v06.test_experiment"], cwd=work, check=True)

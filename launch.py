@@ -24,7 +24,7 @@ def main():
         load_preview(store, HERE / "product_v05/demo/previews.json")
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler(store)) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Brown Workbench v0.6: {url}\nData: {store.root.resolve()}\nCtrl+C to stop.", flush=True)
+        print(f"Brown Workbench v0.7: {url}\nData: {store.root.resolve()}\nCtrl+C to stop.", flush=True)
         if not args.no_browser:
             webbrowser.open(url)
         try:

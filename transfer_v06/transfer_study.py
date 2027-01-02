@@ -251,6 +251,7 @@ def prepare(job):
     training += [{"seed": seed, "method": "target", "record": d.task.scene.id, "item": d.task.item, "post": d.post,
                   **asdict(d.motion)} for d in hidden]
     return {"record": record, "cells": cells, "runs": runs, "scenes": scenes, "clock": clock, "training": training,
+            "logs": [{"seed": seed, "sha256": log.digest(), **asdict(log)} for log in logs],
             "transitions": [{"seed": seed, **asdict(s)} for s in seen],
             "decisions": [{"seed": seed, **asdict(d)} for d in decisions], "taught": taught, "target": hidden}
 
@@ -463,7 +464,7 @@ def run(out: Path, *, dev=False):
     lines(out / "runs.jsonl", [r for p in parts for r in p["runs"]] + exam_runs)
     lines(out / "scenes.jsonl", [r for p in parts for r in p["scenes"]] + [r for e in exams for r in e[2]])
     lines(out / "source.jsonl", [p["record"] for p in parts])
-    for name in ("transitions", "decisions"):
+    for name in ("logs", "transitions", "decisions"):
         lines(out / f"{name}.jsonl", [r for p in parts for r in p[name]])
     target_s = {p["record"]["seed"]: p["record"]["target_s"] for p in parts}
     needs = confirm(selection, test, target_s)
