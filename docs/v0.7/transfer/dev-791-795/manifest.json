@@ -1,0 +1,391 @@
+{
+ "schema": "brown.transfer.v0.7-m4",
+ "scope": "SIMULATION_ONLY",
+ "physical_reuse": "BLOCKED",
+ "purpose": "DEVELOPMENT",
+ "seeds": [
+  791,
+  792,
+  793,
+  794,
+  795
+ ],
+ "pilot_seed": 790,
+ "methods": [
+  "A",
+  "PR",
+  "PA",
+  "PT",
+  "PH",
+  "ES",
+  "EP"
+ ],
+ "budgets": [
+  0,
+  1,
+  2,
+  4,
+  8,
+  16,
+  24,
+  32
+ ],
+ "scenes_per_split": 104,
+ "streams": {
+  "source": 11,
+  "target": 13,
+  "validation": 14,
+  "test": 12
+ },
+ "objects_kg_friction": {
+  "validation": [
+   [
+    0.06,
+    0.95
+   ],
+   [
+    0.1,
+    1.15
+   ],
+   [
+    0.08,
+    0.85
+   ],
+   [
+    0.095,
+    1.05
+   ]
+  ],
+  "test": [
+   [
+    0.06,
+    0.95
+   ],
+   [
+    0.1,
+    1.15
+   ],
+   [
+    0.08,
+    0.85
+   ],
+   [
+    0.095,
+    1.05
+   ]
+  ]
+ },
+ "rules": {
+  "success": 0.9,
+  "violations": 0,
+  "saving": 0.3,
+  "margin": 0.05,
+  "close_to_PH": 0.1
+ },
+ "source": {
+  "logs": 32,
+  "rushed": 10,
+  "rushed_pace": [
+   1.1,
+   1.5
+  ],
+  "cut": {
+   "both": 4,
+   "start": 2,
+   "end": 6
+  },
+  "cut_start_s": [
+   0.1,
+   0.3
+  ],
+  "cut_end_s": [
+   0.2,
+   0.4
+  ]
+ },
+ "arms": [
+  {
+   "name": "arm6.v1",
+   "base": [
+    0.0,
+    0.0
+   ],
+   "joints": [
+    {
+     "axis": "z",
+     "offset": 0.33,
+     "low": -2.9,
+     "high": 2.9,
+     "speed": 2.6,
+     "acceleration": 15,
+     "torque": 150,
+     "kp": 9000,
+     "kv": 420,
+     "mass": 4.0,
+     "geom": [
+      -0.02,
+      0.02,
+      0.06
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.0,
+     "low": -1.7,
+     "high": 1.9,
+     "speed": 2.6,
+     "acceleration": 15,
+     "torque": 150,
+     "kp": 9000,
+     "kv": 420,
+     "mass": 5.0,
+     "geom": [
+      0.03,
+      0.32,
+      0.05
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.36,
+     "low": 0.2,
+     "high": 2.7,
+     "speed": 2.6,
+     "acceleration": 15,
+     "torque": 100,
+     "kp": 7000,
+     "kv": 220,
+     "mass": 2.5,
+     "geom": [
+      0.0,
+      0.14,
+      0.045
+     ]
+    },
+    {
+     "axis": "z",
+     "offset": 0.19,
+     "low": -2.9,
+     "high": 2.9,
+     "speed": 3.5,
+     "acceleration": 20,
+     "torque": 30,
+     "kp": 1500,
+     "kv": 30,
+     "mass": 1.2,
+     "geom": [
+      -0.02,
+      0.11,
+      0.04
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.17,
+     "low": 0.2,
+     "high": 2.1,
+     "speed": 3.5,
+     "acceleration": 20,
+     "torque": 30,
+     "kp": 1500,
+     "kv": 30,
+     "mass": 0.8,
+     "geom": [
+      -0.005,
+      0.005,
+      0.035
+     ]
+    },
+    {
+     "axis": "z",
+     "offset": 0.0,
+     "low": -2.9,
+     "high": 2.9,
+     "speed": 4.5,
+     "acceleration": 25,
+     "torque": 15,
+     "kp": 800,
+     "kv": 14,
+     "mass": 0.5,
+     "geom": [
+      0.055,
+      0.085,
+      0.032
+     ]
+    }
+   ],
+   "tool": 0.2,
+   "opening": 0.07,
+   "payload": 0.5,
+   "tool_speed": 0.7,
+   "period": 0.008
+  },
+  {
+   "name": "arm7.v1",
+   "base": [
+    -0.05,
+    0.0
+   ],
+   "joints": [
+    {
+     "axis": "z",
+     "offset": 0.33,
+     "low": -2.8,
+     "high": 2.8,
+     "speed": 2.1,
+     "acceleration": 10,
+     "torque": 87,
+     "kp": 8000,
+     "kv": 380,
+     "mass": 3.0,
+     "geom": [
+      -0.02,
+      0.02,
+      0.06
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.0,
+     "low": -1.7,
+     "high": 1.7,
+     "speed": 2.1,
+     "acceleration": 10,
+     "torque": 87,
+     "kp": 8000,
+     "kv": 380,
+     "mass": 3.0,
+     "geom": [
+      0.03,
+      0.16,
+      0.05
+     ]
+    },
+    {
+     "axis": "z",
+     "offset": 0.2,
+     "low": -2.8,
+     "high": 2.8,
+     "speed": 2.1,
+     "acceleration": 10,
+     "torque": 87,
+     "kp": 5000,
+     "kv": 120,
+     "mass": 2.5,
+     "geom": [
+      -0.02,
+      0.16,
+      0.05
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.2,
+     "low": 0.2,
+     "high": 2.7,
+     "speed": 2.1,
+     "acceleration": 10,
+     "torque": 87,
+     "kp": 6000,
+     "kv": 200,
+     "mass": 2.5,
+     "geom": [
+      0.0,
+      0.14,
+      0.045
+     ]
+    },
+    {
+     "axis": "z",
+     "offset": 0.2,
+     "low": -2.8,
+     "high": 2.8,
+     "speed": 2.6,
+     "acceleration": 10,
+     "torque": 12,
+     "kp": 1500,
+     "kv": 30,
+     "mass": 1.2,
+     "geom": [
+      -0.02,
+      0.12,
+      0.04
+     ]
+    },
+    {
+     "axis": "y",
+     "offset": 0.19,
+     "low": 0.2,
+     "high": 2.1,
+     "speed": 2.6,
+     "acceleration": 10,
+     "torque": 12,
+     "kp": 1500,
+     "kv": 30,
+     "mass": 0.7,
+     "geom": [
+      -0.005,
+      0.005,
+      0.035
+     ]
+    },
+    {
+     "axis": "z",
+     "offset": 0.0,
+     "low": -2.8,
+     "high": 2.8,
+     "speed": 2.6,
+     "acceleration": 10,
+     "torque": 12,
+     "kp": 800,
+     "kv": 14,
+     "mass": 0.5,
+     "geom": [
+      0.06,
+      0.1,
+      0.032
+     ]
+    }
+   ],
+   "tool": 0.22,
+   "opening": 0.064,
+   "payload": 0.3,
+   "tool_speed": 0.5,
+   "period": 0.004
+  }
+ ],
+ "obstacle": {
+  "center": [
+   0.5,
+   0.0
+  ],
+  "half": 0.025,
+  "height": 0.2
+ },
+ "code_sha256": {
+  "__init__.py": "3790efcec1b394eb35e974839a23104eb5739ec48ebf8e528878a74bfb716731",
+  "__main__.py": "3f532f39bb4a1c92cf6ac28b94168096cbe3ce9f45a5350f26e0e71c771298d6",
+  "alignment.py": "e6cb537da58006e1174e6547618f64997cd84a1012a63b34279bd7ac6769558e",
+  "alignment_cases.py": "5147219f145b94f3dfbf24ce31ab659085268795aa86ef170becbd876668837c",
+  "alignment_study.py": "b6265f38fe79f48274b0b0738927a808cc59f10de917f1818cb43faed842c738",
+  "arms.py": "c0e60cbd216d1928c2675cc423fa9cbaa24f5cb21710c7831c7bd75efe85b5dd",
+  "cargo.py": "05c275fdea27a5b836d04f059b6cb229437b865195dc613d98339e0ab74e5c58",
+  "evidence.py": "9637af0f570ba2a05b54ccb868522fc50d43b0790b982c02650920de1c8b310c",
+  "experience.py": "bc4a399ce5e175f1c4561a37de8b1a372aeb32498593a2794fe251d8a5a54627",
+  "experience_study.py": "083bd38f3b40d8833e2ae673d6af16ab3ed18bf41f54b88d10b7b0a20997d03f",
+  "experiment.py": "56c13ab76331321ed25c66189de331a4a146a94c68a174a54f8bdf1bb5b1711f",
+  "items.py": "24f3c3eba7d9ab8a7b97ea35394355cf0968473cbff9763062dbfce87041193e",
+  "nad.py": "430d709541b3265d35d871907fa5f43f45f639e08f9e79028b5289e6531b8828",
+  "planner.py": "7e283485e7212198daaee2a3d13d0682221cfa6df7d34dd60838c616f742c5e1",
+  "policy.py": "f0016096fc861a394114b86b3fcbce403a4963290f5e7e806c606b8162c855b0",
+  "simulator.py": "a56e94ea54565597b4a742e34495bb463f280f076ab770b15152652cce7476cf",
+  "transfer_study.py": "6fd01f9545ef9198f5899c48b96d8c9be0c018cd615ad3540aa59a3cd9b65d84",
+  "workcell.py": "a05b8017ee0de3027c3c014a4b51e332cb1e1fdf2a5a21db49f23af1b500b80e"
+ },
+ "versions": {
+  "python": "3.12.16",
+  "os": "Windows",
+  "mujoco": "3.17.0",
+  "numpy": "2.3.5"
+ }
+}

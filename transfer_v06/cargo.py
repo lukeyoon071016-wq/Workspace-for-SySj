@@ -138,9 +138,10 @@ def hidden_slip(seed: int) -> float:
     return float(np.random.default_rng([seed, 90]).uniform(*FRICTION))
 
 
-def demonstrate(arm: Arm, obs: Observation, slip: float, pace: float, obstacle=None) -> Motion:
-    """The M2 demonstrator, slowed to `pace` of the acceleration at which the disc starts to slide."""
-    motion = w.demonstrate(arm, obs, obstacle)
+def demonstrate(arm: Arm, obs: Observation, slip: float, pace: float, obstacle=None, draft=w.demonstrate) -> Motion:
+    """A demonstrator on the route of `draft`, slowed to `pace` of the acceleration at which
+    the disc starts to slide."""
+    motion = draft(arm, obs, obstacle)
     return with_time(arm, motion, np.sqrt(unit_acceleration(motion) / (pace * slip * G)))
 
 

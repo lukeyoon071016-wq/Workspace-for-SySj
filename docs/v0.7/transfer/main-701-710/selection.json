@@ -1,0 +1,427 @@
+{
+ "manifest_sha256": "78d23dbca328f257a38f4f6ece5f8533b96bdedc1f506541a8bb333abd00e76d",
+ "validation_sha256": "af2c3af22b1df5f7c0d9ce09855299b397862abad12804baae64c62c38bd2b6b",
+ "training_sha256": "0308f21d836c78f89a29ab1ee54a2539af541427dd41befcc8ccd6ec65b167a6",
+ "selected": [
+  {
+   "seed": 701,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "PA",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "PR",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 701,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "PA",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "PR",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 702,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "A",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 703,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "ES",
+   "budget": 1,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "PH",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 704,
+   "method": "PT",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "A",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "PA",
+   "budget": 1,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "PR",
+   "budget": 1,
+   "reason": null
+  },
+  {
+   "seed": 705,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "A",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "PA",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "PR",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 706,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 707,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "A",
+   "budget": 32,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "PA",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "PR",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 708,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "PA",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "PR",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 709,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "A",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "PA",
+   "budget": 4,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "PH",
+   "budget": 2,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "PR",
+   "budget": 4,
+   "reason": null
+  },
+  {
+   "seed": 710,
+   "method": "PT",
+   "budget": 2,
+   "reason": null
+  }
+ ]
+}
