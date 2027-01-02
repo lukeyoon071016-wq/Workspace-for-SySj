@@ -58,7 +58,7 @@ class Observing(unittest.TestCase):
             self.assertAlmostEqual(seen.rise, 0.085, 3)
             self.assertLess(seen.cargo_shift, x.SHIFT_ERROR)
             true = 10 / 3**0.5 * 0.36 / 2.4**2
-            # Rounding noise matters more at 25 Hz; the command check allows 20%.
+            # Reported only; decisions do not use this noisy estimate.
             self.assertLess(abs(seen.peak_acceleration / true - 1), 0.15 if hz == 25 else 0.1)
 
     def test_types_cannot_hold_an_outcome(self):
@@ -131,13 +131,25 @@ class Deciding(unittest.TestCase):
                 names.add(name)
         self.assertEqual(len(names), 17)
 
+    def test_command_is_checked_against_positions_at_every_rate(self):
+        slow = replace(LINE, travel=5.0)  # where differentiated positions misled the first version
+        for hz in (25, 50, 100):
+            for motion in (LINE, slow):
+                log = written(motion=motion, hz=hz)
+                self.assertEqual(decide(log).verdict, "REUSABLE")
+                for travel in (0.9 * motion.travel, 1.1 * motion.travel, 9.0):
+                    wrong = replace(log, command=replace(motion, travel=travel))
+                    self.assertEqual(decide(wrong).reasons, ("command_contradicts_observation",))
+                shifted = replace(motion, place=(0.5, 0.19))
+                self.assertEqual(decide(replace(log, command=shifted)).reasons, ("command_contradicts_observation",))
+
     def test_adapted_motion_keeps_the_demonstrated_acceleration(self):
         log = written()
-        seen, result = x.observe(log), decide(log, TARGET)
+        result = decide(log, TARGET)
         self.assertEqual(result.changed, ("carry_route", "carry_time"))
         self.assertEqual((result.motion.pick, result.motion.place), (LINE.pick, LINE.place))
         pace = c.unit_acceleration(result.motion) / result.motion.travel**2
-        self.assertLessEqual(pace, seen.peak_acceleration + 1e-9)
+        self.assertLessEqual(pace, c.unit_acceleration(LINE) / LINE.travel**2 + 1e-9)
         self.assertEqual(log, written())  # the source record is never edited
 
 

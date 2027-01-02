@@ -15,7 +15,7 @@ import numpy as np
 from . import cargo as c
 from . import planner
 from .alignment import MAX_GAP_S
-from .arms import Arm, Motion
+from .arms import Arm, CubicSpline, Motion, route, smooth
 from .evidence import COMMON, XY, XYZ, Episode, Sample, carry
 from .simulator import DT, HALF_HEIGHT
 
@@ -26,7 +26,6 @@ STILL_S = 0.25
 STILL_M = 0.002
 GOAL_M = 0.010
 COMMAND_M = 0.005  # recorded command against observed motion
-COMMAND_PACE = 0.20
 SMOOTH_S = 0.30  # window of the local cubic fit that gives acceleration
 STAGES = ("before", "lift", "carry", "lower", "after")
 
@@ -203,15 +202,22 @@ def observe(log: Record) -> Transition:
 
 
 def corroborated(log: Record, seen: Transition) -> bool:
-    """Does the logged command describe the motion that was observed?"""
+    """Does the logged command describe the motion that was observed?
+
+    Positions are compared directly. Differentiating 0.5 mm steps twice reads slow carries
+    as up to 28% faster than they were at 25 Hz, so acceleration is not used here.
+    """
     cmd = log.command
-    asked = cmd.place[0] - cmd.pick[0], cmd.place[1] - cmd.pick[1]
-    pick = np.median(_array(log.tool)[seen.stages["lift"][0] : seen.stages["lift"][0] + 3, :2], axis=0)
-    pace = c.unit_acceleration(cmd) / cmd.travel**2
-    return bool(
-        dist(asked, seen.delta) <= COMMAND_M and dist(pick, cmd.pick) <= COMMAND_M
-        and abs(seen.peak_acceleration - pace) <= COMMAND_PACE * pace
-    )
+    first, last = seen.stages["lift"][0], seen.stages["lower"][1]
+    time, tool = np.array(log.time[first : last + 1]), _array(log.tool[first : last + 1])[:, :2]
+    starts = np.arange(time[0], time[-1] - cmd.travel + 1e-9, 0.01)
+    if not len(starts):
+        return False
+    path = route(cmd)
+    curve = CubicSpline(np.linspace(0, 1, len(path)), path)
+    progress = np.clip((time - starts[:, None]) / cmd.travel, 0, 1)
+    miss = np.linalg.norm(curve(smooth(progress)[0]) - tool, axis=2).max(axis=1)
+    return bool(miss.min() <= COMMAND_M)
 
 
 def decide(log: Record, seen: Transition, target: Target, *, limit=planner.LIMIT) -> Decision:
@@ -268,12 +274,14 @@ def decide(log: Record, seen: Transition, target: Target, *, limit=planner.LIMIT
     if found.motion is None:
         return verdict("INSUFFICIENT_EVIDENCE", found.reason, blocked, needs=("feasible_route",), checks=checks)
     # Keep the constraint the source demonstrated: the disc stayed on at this acceleration.
-    calm = float(np.sqrt(c.unit_acceleration(found.motion) / seen.peak_acceleration))
+    # It comes from the command, which the observed positions have confirmed.
+    shown = c.unit_acceleration(log.command) / log.command.travel**2
+    calm = float(np.sqrt(c.unit_acceleration(found.motion) / shown))
     motion = replace(found.motion, travel=max(c.grid(calm), found.motion.travel))
     again = planner.check(arm, motion, target.obstacle)
     if again:
         return verdict("INSUFFICIENT_EVIDENCE", again, blocked, needs=("feasible_route",), checks=checks)
     changed = ("carry_route",) * (found.candidate > 0) + ("carry_time",)
-    checks["peak_acceleration_m_s2"] = [c.unit_acceleration(motion) / motion.travel**2, seen.peak_acceleration]
+    checks["peak_acceleration_m_s2"] = [c.unit_acceleration(motion) / motion.travel**2, shown]
     return verdict("ADAPTABLE", blocked, kept=("before", "lift", "lower", "after"), changed=changed,
                    checks=checks, motion=motion)

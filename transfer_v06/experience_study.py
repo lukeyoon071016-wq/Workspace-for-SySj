@@ -3,7 +3,8 @@
 `experience` reads the recorded log and the published target facts. The labels used to
 grade it come from the scorer at every physics step and are joined afterwards by record id.
 
-Gates, fixed before seeds 791-795 were run:
+Gates, fixed before the first run on seeds 791-795. That run missed G2 at 25 Hz (107 of 119),
+so the command check was corrected and seeds 796-800 were opened once with the same gates:
 
     G1  no record the scorer failed becomes a training row, at 25, 50 or 100 Hz
     G2  at least 90% of the records the scorer passed become training rows, at every rate
@@ -33,7 +34,7 @@ from . import workcell as w
 from .arms import SEVEN, SIX, route
 from .simulator import DT, mujoco
 
-SEEDS = tuple(range(791, 796))
+SEEDS = tuple(range(796, 801))
 RATES = (25, 50, 100)
 EMPTY = 8  # grasps per seed that miss the cylinder on purpose
 TARGET = x.Target(SEVEN, w.POST)
