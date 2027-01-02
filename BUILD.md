@@ -11,6 +11,8 @@
 
 기존 저장소 이전은 [안정화 안내](product_v05/STABILITY.md)를 참조한다. 실물 데이터와 모의 시연은 분리한다. `experiments` 아래 완료 표식이 없는 실행은 결과로 노출되지 않는다. 실패한 실행은 같은 디렉터리의 `console.log`에서 확인한다. Windows에서 DLL 오류가 나면 Microsoft Visual C++ 2015–2022 x64 런타임을 확인한다.
 
+다른 PC에서 배포본을 검수할 때는 [v0.7 시동 체크리스트](docs/v0.7/STARTUP.md)를 따른다.
+
 ## 소스에서 실행
 
 Windows에서 Python 3.12와 `py` 런처를 설치한 경우 `Start-Brown.cmd`가 프로젝트 전용 `.venv`를 만들고 의존성을 설치한다. 소스판의 설치에는 네트워크가 필요하다. 다른 환경은 아래처럼 실행한다.
