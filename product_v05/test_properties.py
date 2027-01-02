@@ -52,6 +52,16 @@ def mutations(j,a,seed):
   else:d["episode_id"]+="wrong"
   yield name,d,v
 class ReplayProperties(unittest.TestCase):
+ def test_missing_archive_and_unregistered_metadata(self):
+  j,a=fixture(self.raw,self.specs[0]);m,a=core.normalize_pair(j,a)
+  bad=copy.deepcopy(m);bad["source_metadata"]["certified_success"]=True
+  with self.assertRaises(ValueError):self.c.register(bad,a,source_root=self.raw)
+  i,_=self.c.register(m,a,source_root=self.raw)
+  self.assertEqual(self.c.stats()["replay_verified"],1)
+  (self.c.root/"records"/(i+".npz")).unlink()
+  self.assertFalse(core.supervision_options([self.c.get(i)[0]])["eligible"])
+  self.assertEqual(self.c.stats()["replay_verified"],0)
+  self.assertEqual(self.c.page("",{},0,1)["items"][0]["qualification"]["qualification"],"inspection_only")
  @classmethod
  def setUpClass(cls):
   cls.tmp=tempfile.TemporaryDirectory();cls.raw=pathlib.Path(cls.tmp.name)/"raw";cls.raw.mkdir();cls.specs=[nad_source(cls.raw,i) for i in range(18)];p=cls.raw/"registry.json";p.write_text(json.dumps(cls.specs));cls.patcher=patch.object(qualification,"REGISTRY",p);cls.patcher.start();qualification.registry.cache_clear();cls.addClassCleanup(cls.tmp.cleanup);cls.addClassCleanup(qualification.registry.cache_clear);cls.addClassCleanup(cls.patcher.stop)
@@ -59,7 +69,7 @@ class ReplayProperties(unittest.TestCase):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.p=pathlib.Path(self.tmp.name);self.c=core.Catalog(self.p/"db")
  def test_P17_replay_corrupt_fields_rejected_across_robots_splits_masks(self):
   for seed,s in enumerate(self.specs):
-   j,a=fixture(self.raw,s);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],s["split"]);p=self.p/"ok.zip";core.export(self.c,[i],p,"command_supervision",F,T);man,t,_=unpack(p)
+   j,a=fixture(self.raw,s);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],s["split"]);p=self.p/f"ok-{seed}.zip";core.export(self.c,[i],p,"command_supervision",F,T);man,t,_=unpack(p)
    rows=list(csv.DictReader(io.StringIO((self.raw/s["file"]).read_text())));ff=j["channels"][F]["fields"];tf=j["channels"][T]["fields"];ok=[r for r in rows if all(r[k]!="" for k in ff+tf)]
    self.assertEqual(man["rows"]+man["excluded_rows"],len(rows));self.assertEqual(t["source_row"].to_pylist(),[k+2 for k,r in enumerate(rows) if all(r[f]!="" for f in ff+tf)]);np.testing.assert_allclose(t["observation"].to_pylist(),[[float(r[k]) for k in ff] for r in ok],rtol=1e-12,atol=1e-12);np.testing.assert_allclose(t["target"].to_pylist(),[[float(r[k]) for k in tf] for r in ok],rtol=1e-12,atol=1e-12);self.assertEqual(set(t["split"].to_pylist()),{s["split"]})
    for name,jj,av in mutations(j,a,seed):
@@ -94,7 +104,7 @@ class ReplayProperties(unittest.TestCase):
    for wrong in {"payload","measured","missing"}-{kind}:
     with self.assertRaises(ValueError):core.raw_csv(self.c,raw,robot,wrong,"raw.csv")
    i,_=core.raw_csv(self.c,raw,robot,kind,"raw.csv");self.assertEqual(self.c.get(i)[0]["qualification"]["qualification"],"inspection_only")
-   p=self.p/"experience.zip";core.export(self.c,[i],p);_,t,_=unpack(p);self.assertEqual(set(t["role"].to_pylist()),{"unverified"});self.assertEqual(set(t["role_status"].to_pylist()),{"unverified_declaration"})
+   p=self.p/f"experience-{i}.zip";core.export(self.c,[i],p);_,t,_=unpack(p);self.assertEqual(set(t["role"].to_pylist()),{"unverified"});self.assertEqual(set(t["role_status"].to_pylist()),{"unverified_declaration"})
    with self.assertRaises(ValueError):core.export(self.c,[i],self.p/"deny.zip","command_supervision",F,T)
    j,a=fixture(self.raw,s);name="unknown_"+s["file"];new=raw+b"\n";j["source"].update(file=name,source_path=name,sha256=core.sha(new));(self.raw/name).write_bytes(new);m,v=core.normalize_pair(j,a,source_root=self.raw);i,_=self.c.register(m,v,source_root=self.raw);self.assertEqual(self.c.get(i)[0]["split"],"unassigned");self.assertFalse(core.supervision_options([self.c.get(i)[0]])["eligible"])
  def test_P21_mixed_or_unqualified_batch(self):
@@ -111,6 +121,27 @@ def generated(seed,n=None,w=None):
  m=dict(schema=core.SCHEMA,source_schema="generated-fixture",dataset="property-fixture",robot=("omx","franka","piper")[seed%3],scope="preview",source_episode=f"fixture_{seed:03d}",source_sha256=None,source_path=None,source_integrity="preview_excerpt",lineage_kind="synthetic_row",recording_group=f"group_{seed%5}",task=f"task_{seed%4}",channels={"observed":dict(role="measured",unit="rad",frame="fixture",fields=list(map(str,range(w))),width=w)},source_label=None,candidates=[],truth={"physical_reuse":"blocked"},source_metadata={})
  return m,{"time_s":np.cumsum(r.uniform(.01,.2,n)),"source_row":np.cumsum(r.integers(1,4,n)).astype(np.int64),"observed__value":v,"observed__valid":mask}
 class CatalogProperties(unittest.TestCase):
+ def test_storage_boundaries(self):
+  import sqlite3
+  m,a=generated(0);m["source_integrity"]="source_bytes_checked"
+  with self.c.db() as db:db.execute("CREATE TRIGGER fail BEFORE INSERT ON records BEGIN SELECT RAISE(ABORT,'fail'); END")
+  with self.assertRaises(sqlite3.IntegrityError):self.c.register(m,a)
+  self.assertFalse(list((self.c.root/"records").iterdir()))
+  with self.c.db() as db:db.execute("DROP TRIGGER fail")
+  i,_=self.c.register(m,a)
+  self.assertEqual(self.c.stats()["source_checked"],0)
+  for path in ("records/"+i+".npz","catalog.sqlite","observability.json"):
+   with self.assertRaises(ValueError):core.export(self.c,[i],self.c.root/path)
+  self.c.get(i,True)
+ def test_export_schema(self):
+  for case in ("time","row","frame","fraction","flag"):
+   m,a=generated(0,2)
+   if case=="time":a["time_s"]=np.array([2**53,2**53+1])
+   if case=="row":a["source_row"]=np.array([2**63,2**63+1],dtype=np.uint64)
+   if case=="frame":m["channels"]["observed"]["frame"]=3
+   if case=="fraction":m["candidates"]=[dict(start_sample=.5,end_sample=1)]
+   if case=="flag":m["candidates"]=[dict(start_sample=0,end_sample=1,validity=dict(executable="true"))]
+   with self.subTest(case=case),self.assertRaises(ValueError):self.c.register(m,a)
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=pathlib.Path(self.tmp.name);self.c=core.Catalog(self.root/"한글")
  def test_P22_invalid_shape_mask_clock_arrays(self):
@@ -169,7 +200,7 @@ class CatalogProperties(unittest.TestCase):
    self.assertEqual(got,want)
  def test_P26_experience_export_nulls_and_role(self):
   for seed in range(18):
-   m,a=generated(seed);i,_=self.c.register(m,a);p=self.root/"x.zip";ref=core.export(self.c,[i,i],p);d,t,meta=unpack(p);self.assertEqual(d,ref);self.assertEqual(d["record_count"],1);self.assertEqual(d["rows_per_split"],{"unassigned":len(a["time_s"])});self.assertEqual(d["masked_scalar_cells"],int((~a["observed__valid"]).sum()))
+   m,a=generated(seed);i,_=self.c.register(m,a);p=self.root/f"x-{seed}.zip";ref=core.export(self.c,[i,i],p);d,t,meta=unpack(p);self.assertEqual(d,ref);self.assertEqual(d["record_count"],1);self.assertEqual(d["rows_per_split"],{"unassigned":len(a["time_s"])});self.assertEqual(d["masked_scalar_cells"],int((~a["observed__valid"]).sum()))
    for k,row in enumerate(t.to_pylist()):
     self.assertEqual(row["role"],"unverified");self.assertEqual(row["declared_role"],"measured");self.assertEqual(row["valid"],a["observed__valid"][k].tolist());self.assertEqual(row["values"],[float(v) if ok else None for v,ok in zip(a["observed__value"][k],a["observed__valid"][k])])
    self.assertEqual(meta[0]["qualification"]["qualification"],"inspection_only")

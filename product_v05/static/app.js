@@ -36,7 +36,12 @@ async function selectRecord(id){
  for(const c of m.candidates){const tr=el("tr"),delta=c.delta||{},summary=Object.entries(delta).map(([k,v])=>k+": "+(typeof v==="number"?v.toPrecision(4):String(v))).join(" · ");tr.append(el("td",c.start_sample+"–"+c.end_sample),el("td",c.kind||c.status||"candidate"),el("td",summary||"물체 효과 미관측"));cand.append(tr)}
  $("quality-summary").textContent=fmt(m.quality.masked_cells)+"개 셀 마스킹";fillSelect($("channel"),Object.keys(m.channels).map(k=>[k,k]));const dl=$("source-details");dl.replaceChildren();
  const details=[["원본 경로",m.source_path||"없음"],["SHA-256",m.source_sha256||"미확인"],["원본 규격",m.source_schema],["라이선스",m.license||"미확인"],["데이터 그룹",m.recording_group],["원본 분할",m.source_split||"unassigned"],["학습 적격성",isQualified(m)?"재변환 검증 (매핑 검증, 물리적 실행 미인증)":"열람 전용"],["결과 라벨",m.source_label?String(m.source_label.value)+" (원본 주석)":"미관측"]];
+ details.unshift(["증거 수준",m.evidence_level||"CLAIMED"],["저장 파일",m.archive_status||"미확인"]);
+ if(m.contact_replay==="matched")$("detail-integrity").textContent="접촉 자료 재변환 일치 / 열람 전용";
+ if(m.contact_replay==="quarantined")$("detail-integrity").textContent="격리 · CLI에서 원본을 지정해 다시 가져오십시오";
+ if(["missing","corrupt","unreadable"].includes(m.archive_status))$("detail-integrity").textContent="저장 파일 누락 또는 손상 · 내보내기 차단";
  for(const [k,v] of details){dl.append(el("dt",k),el("dd",String(v)))}$("blocked-note").textContent="물리적 기술 전이: BLOCKED · 접촉 상태, 물체 변화 및 실행 가능성은 독립 검증되지 않았습니다.";
+ if(["missing","corrupt","unreadable"].includes(m.archive_status)){$("chart-caption").textContent="저장 파일을 확인하십시오";const canvas=$("signal-chart");canvas.getContext("2d").clearRect(0,0,canvas.width,canvas.height);$("chart-legend").replaceChildren();stateSelection();return}
  $("chart-start").value=0;$("chart-end").value=m.quality.samples;stateSelection();await updateChart();
 }
 async function updateChart(){

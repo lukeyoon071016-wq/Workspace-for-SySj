@@ -39,6 +39,7 @@ def pinned_spec(m):
 def matches_source(m,s):
  if not s:return False
  sm=m.get("source_metadata") or {}
+ if s["robot"]!="aloha" and sm!=s:return False
  if any(sm.get(k)!=s.get(k) for k in SOURCE_KEYS):return False
  dataset="aloha" if s["robot"]=="aloha" else "NAD"
  eid=str(m.get("source_episode"))

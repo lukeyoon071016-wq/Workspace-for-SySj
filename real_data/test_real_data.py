@@ -56,6 +56,11 @@ class Semantics(unittest.TestCase):
     def test_bad_clock_rejected(self):
         for t in ([0,0],[1,0],[0,float("nan")],[]):
             with self.subTest(t=t),self.assertRaises(ValueError):strict_time(t)
+    def test_C08_elapsed_clock_precision(self):
+        for t in ([-1e16,0.,1.],[-1e308,1e308],[2**53+1,2**53+2],[0,1+2j]):
+            with self.subTest(t=t),self.assertRaises(ValueError):strict_time(t)
+        for offset in (0.,1e6,1e12):
+            np.testing.assert_array_equal(strict_time(offset+np.arange(10)/8),np.arange(10)/8)
     def test_gap_not_a_skill(self):
         e=layout([2,3,4,5]);e["time_s"]=np.array([0.,.1,1.,1.1])
         add(e,"arm_joint_position",[[0],[1],[2],[3]],["a"],"measured","rad")
