@@ -23,6 +23,7 @@ found here and it is placed in the stream or streams in which it was found.
 """
 
 import hashlib
+import io
 import json
 import random
 import sys
@@ -38,6 +39,7 @@ from observability_v04 import rangezip  # noqa: E402
 
 SEEN = ("2025-01-09-19-14-15", "2025-01-13-19-04-46")
 SAMPLE, SEED, GAP_S = 8, 0, 0.060
+BLOCK = 16 * 1024 * 1024  # one range request; the archive allows 1000 requests per window
 STREAMS = ("pose", "joint_positions")
 
 
@@ -69,11 +71,11 @@ def fetch(entry, folder):
     name = Path(entry["name"]).stem
     done, tmp = folder / f"{name}.json", folder / f"{name}.h5"
     if not done.exists():
-        remote = rangezip.RangeFile(cap=entry["compressed"] + 16 * 1024 * 1024)
+        remote = rangezip.RangeFile(cap=entry["compressed"] + 4 * BLOCK)
         digest = hashlib.sha256()
         try:
             # Reading a member to its end makes zipfile verify its CRC.
-            with zipfile.ZipFile(remote) as z, z.open(entry["name"]) as src, tmp.open("wb") as f:
+            with zipfile.ZipFile(io.BufferedReader(remote, BLOCK)) as z, z.open(entry["name"]) as src, tmp.open("wb") as f:
                 while block := src.read(8 * 1024 * 1024):
                     digest.update(block)
                     f.write(block)
