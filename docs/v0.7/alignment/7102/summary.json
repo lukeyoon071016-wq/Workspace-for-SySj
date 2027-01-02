@@ -1,0 +1,992 @@
+{
+  "schema": "brown.alignment.v0.7-m1",
+  "scope": "SYNTHETIC_ONLY",
+  "physical_reuse": "BLOCKED",
+  "seed": 7102,
+  "count": 100,
+  "role": "study",
+  "status": "PASSED",
+  "limits": {
+    "position_m": 0.002,
+    "rotation_deg": 1.0,
+    "clock_s": 0.005,
+    "force_fraction": 0.05,
+    "gap_ms": 60,
+    "transition_ms": 20.0
+  },
+  "inputs_sha256": "6cec09f21237b50398a20042ac7a0d806309e1b580a3e07daf1af98003ccda22",
+  "cells": [
+    {
+      "group": "coordinates",
+      "format": "ppp.mm.ms",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "collinear_fiducials",
+          "expired_frame",
+          "expired_mount",
+          "imprecise_fiducials",
+          "mirrored_frame",
+          "mount_changed",
+          "unregistered_frame",
+          "wrong_length_unit"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.155703125355646,
+            "p95": 0.20344986162749915,
+            "max": 0.21709854334616357
+          },
+          "object_mm": {
+            "mean": 0.09926375314031263,
+            "p95": 0.1068222603497821,
+            "max": 0.11440236809005792
+          },
+          "rotation_deg": {
+            "mean": 0.05767586691536398,
+            "p95": 0.06997623942499458,
+            "max": 0.07360162759499021
+          },
+          "pulse_ms": {
+            "mean": 0.2986629356926507,
+            "p95": 0.4515530023695646,
+            "max": 0.5648403458913265
+          },
+          "sample_clock_ms": {
+            "mean": 0.07875504059519756,
+            "p95": 0.18550859221058147,
+            "max": 0.20763573344595443
+          },
+          "transition_ms": {
+            "mean": 8.085053991812359,
+            "p95": 9.787910648088882,
+            "max": 10.115985020433982
+          },
+          "force_fraction": {
+            "mean": 0.009886583585568732,
+            "p95": 0.010017130079377315,
+            "max": 0.010041120575033041
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.155703125355646,
+            "p95": 0.20344986162749915,
+            "max": 0.21709854334616357
+          },
+          "object_mm": {
+            "mean": 0.09926375314031263,
+            "p95": 0.1068222603497821,
+            "max": 0.11440236809005792
+          },
+          "rotation_deg": {
+            "mean": 0.05767586691536398,
+            "p95": 0.06997623942499458,
+            "max": 0.07360162759499021
+          },
+          "pulse_ms": {
+            "mean": 0.2986629356926507,
+            "p95": 0.4515530023695646,
+            "max": 0.5648403458913265
+          },
+          "sample_clock_ms": {
+            "mean": 0.07875504059519756,
+            "p95": 0.18550859221058147,
+            "max": 0.20763573344595443
+          },
+          "transition_ms": {
+            "mean": 8.085053991812359,
+            "p95": 9.787910648088882,
+            "max": 10.115985020433982
+          },
+          "force_fraction": {
+            "mean": 0.009886583585568732,
+            "p95": 0.010017130079377315,
+            "max": 0.010041120575033041
+          },
+          "bound_position_mm": {
+            "mean": 0.5416197607403224,
+            "p95": 0.5688721933187398,
+            "max": 0.5988887516423242
+          },
+          "bound_rotation_deg": {
+            "mean": 0.13228312930588684,
+            "p95": 0.13596955345136355,
+            "max": 0.13760446832276219
+          },
+          "bound_clock_ms": {
+            "mean": 0.6107459619639137,
+            "p95": 0.6663111558250232,
+            "max": 0.721514119516762
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    },
+    {
+      "group": "coordinates",
+      "format": "rpp.cm.s",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "collinear_fiducials",
+          "expired_frame",
+          "expired_mount",
+          "imprecise_fiducials",
+          "mirrored_frame",
+          "mount_changed",
+          "unregistered_frame",
+          "wrong_length_unit"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16067126273982457,
+            "p95": 0.19987309520681854,
+            "max": 0.21044717474542124
+          },
+          "object_mm": {
+            "mean": 0.0996342843241557,
+            "p95": 0.1078991591758648,
+            "max": 0.12185527310592176
+          },
+          "rotation_deg": {
+            "mean": 0.057311943176402966,
+            "p95": 0.06925402760585443,
+            "max": 0.07206360075514405
+          },
+          "pulse_ms": {
+            "mean": 0.2978073892966471,
+            "p95": 0.5084963320705072,
+            "max": 0.567600830308379
+          },
+          "sample_clock_ms": {
+            "mean": 0.07939032277768376,
+            "p95": 0.17056257870109448,
+            "max": 0.230126212429127
+          },
+          "transition_ms": {
+            "mean": 7.911438104502366,
+            "p95": 9.817227896132863,
+            "max": 9.940977542811424
+          },
+          "force_fraction": {
+            "mean": 0.009899295973708084,
+            "p95": 0.009992422720913122,
+            "max": 0.00999890139477201
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16067126273982457,
+            "p95": 0.19987309520681854,
+            "max": 0.21044717474542124
+          },
+          "object_mm": {
+            "mean": 0.0996342843241557,
+            "p95": 0.1078991591758648,
+            "max": 0.12185527310592176
+          },
+          "rotation_deg": {
+            "mean": 0.057311943176402966,
+            "p95": 0.06925402760585443,
+            "max": 0.07206360075514405
+          },
+          "pulse_ms": {
+            "mean": 0.2978073892966471,
+            "p95": 0.5084963320705072,
+            "max": 0.567600830308379
+          },
+          "sample_clock_ms": {
+            "mean": 0.07939032277768376,
+            "p95": 0.17056257870109448,
+            "max": 0.230126212429127
+          },
+          "transition_ms": {
+            "mean": 7.911438104502366,
+            "p95": 9.817227896132863,
+            "max": 9.940977542811424
+          },
+          "force_fraction": {
+            "mean": 0.009899295973708084,
+            "p95": 0.009992422720913122,
+            "max": 0.00999890139477201
+          },
+          "bound_position_mm": {
+            "mean": 0.5409788047726012,
+            "p95": 0.5722527350475499,
+            "max": 0.5913559461935697
+          },
+          "bound_rotation_deg": {
+            "mean": 0.13272213909832808,
+            "p95": 0.137228328270836,
+            "max": 0.13832417618302792
+          },
+          "bound_clock_ms": {
+            "mean": 0.6108479295089964,
+            "p95": 0.6847881654244342,
+            "max": 0.7653443451393723
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    },
+    {
+      "group": "clock",
+      "format": "ppp.mm.ms",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "backwards",
+          "clock_step",
+          "duplicate",
+          "gap_60_1_ms",
+          "gap_80_to_220_ms",
+          "other_clock",
+          "pulses_end_early",
+          "reset"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16073517745576887,
+            "p95": 0.2097753100786053,
+            "max": 0.25503651761089624
+          },
+          "object_mm": {
+            "mean": 0.10024581044682174,
+            "p95": 0.11067626142337916,
+            "max": 0.11495001949483835
+          },
+          "rotation_deg": {
+            "mean": 0.05834839191543281,
+            "p95": 0.07089882855546828,
+            "max": 0.0728573875492793
+          },
+          "pulse_ms": {
+            "mean": 0.30411654785647,
+            "p95": 0.44607674922030327,
+            "max": 0.4956351461924413
+          },
+          "sample_clock_ms": {
+            "mean": 0.07197470641159498,
+            "p95": 0.1657040937068643,
+            "max": 0.21387292760266519
+          },
+          "transition_ms": {
+            "mean": 7.961415370299534,
+            "p95": 9.91922089728341,
+            "max": 10.048025715988729
+          },
+          "force_fraction": {
+            "mean": 0.009895566490243831,
+            "p95": 0.010002432072839015,
+            "max": 0.01003792451619646
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16073517745576887,
+            "p95": 0.2097753100786053,
+            "max": 0.25503651761089624
+          },
+          "object_mm": {
+            "mean": 0.10024581044682174,
+            "p95": 0.11067626142337916,
+            "max": 0.11495001949483835
+          },
+          "rotation_deg": {
+            "mean": 0.05834839191543281,
+            "p95": 0.07089882855546828,
+            "max": 0.0728573875492793
+          },
+          "pulse_ms": {
+            "mean": 0.30411654785647,
+            "p95": 0.44607674922030327,
+            "max": 0.4956351461924413
+          },
+          "sample_clock_ms": {
+            "mean": 0.07197470641159498,
+            "p95": 0.1657040937068643,
+            "max": 0.21387292760266519
+          },
+          "transition_ms": {
+            "mean": 7.961415370299534,
+            "p95": 9.91922089728341,
+            "max": 10.048025715988729
+          },
+          "force_fraction": {
+            "mean": 0.009895566490243831,
+            "p95": 0.010002432072839015,
+            "max": 0.01003792451619646
+          },
+          "bound_position_mm": {
+            "mean": 0.5393327928255344,
+            "p95": 0.5646566037022528,
+            "max": 0.5854760253364648
+          },
+          "bound_rotation_deg": {
+            "mean": 0.13165701346433223,
+            "p95": 0.135624458684959,
+            "max": 0.1397142734376804
+          },
+          "bound_clock_ms": {
+            "mean": 0.616881032349646,
+            "p95": 0.6869177226635436,
+            "max": 0.7502711565174116
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    },
+    {
+      "group": "clock",
+      "format": "rpp.cm.s",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "backwards",
+          "clock_step",
+          "duplicate",
+          "gap_60_1_ms",
+          "gap_80_to_220_ms",
+          "other_clock",
+          "pulses_end_early",
+          "reset"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16264361386340678,
+            "p95": 0.20371473894667336,
+            "max": 0.23611646262750663
+          },
+          "object_mm": {
+            "mean": 0.09977727455156678,
+            "p95": 0.10943251371520578,
+            "max": 0.11966473883301848
+          },
+          "rotation_deg": {
+            "mean": 0.05706243319254892,
+            "p95": 0.06769945277654109,
+            "max": 0.07342657525723559
+          },
+          "pulse_ms": {
+            "mean": 0.29419093408665553,
+            "p95": 0.47211111488731916,
+            "max": 0.5262967165151622
+          },
+          "sample_clock_ms": {
+            "mean": 0.06712329908552306,
+            "p95": 0.16372554441446138,
+            "max": 0.19452989329238335
+          },
+          "transition_ms": {
+            "mean": 8.245459910893372,
+            "p95": 9.867518529321373,
+            "max": 10.07138750902925
+          },
+          "force_fraction": {
+            "mean": 0.009901889744038448,
+            "p95": 0.009994023389532298,
+            "max": 0.009999882363571773
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16264361386340678,
+            "p95": 0.20371473894667336,
+            "max": 0.23611646262750663
+          },
+          "object_mm": {
+            "mean": 0.09977727455156678,
+            "p95": 0.10943251371520578,
+            "max": 0.11966473883301848
+          },
+          "rotation_deg": {
+            "mean": 0.05706243319254892,
+            "p95": 0.06769945277654109,
+            "max": 0.07342657525723559
+          },
+          "pulse_ms": {
+            "mean": 0.29419093408665553,
+            "p95": 0.47211111488731916,
+            "max": 0.5262967165151622
+          },
+          "sample_clock_ms": {
+            "mean": 0.06712329908552306,
+            "p95": 0.16372554441446138,
+            "max": 0.19452989329238335
+          },
+          "transition_ms": {
+            "mean": 8.245459910893372,
+            "p95": 9.867518529321373,
+            "max": 10.07138750902925
+          },
+          "force_fraction": {
+            "mean": 0.009901889744038448,
+            "p95": 0.009994023389532298,
+            "max": 0.009999882363571773
+          },
+          "bound_position_mm": {
+            "mean": 0.5378297325997267,
+            "p95": 0.5656839736802425,
+            "max": 0.5778237923466799
+          },
+          "bound_rotation_deg": {
+            "mean": 0.1311733199516637,
+            "p95": 0.13584859887974832,
+            "max": 0.13799313498589608
+          },
+          "bound_clock_ms": {
+            "mean": 0.6113505242171694,
+            "p95": 0.6933706928838801,
+            "max": 0.7583119531095786
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    },
+    {
+      "group": "sensors",
+      "format": "ppp.mm.ms",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "calibration_expired",
+          "check_missing",
+          "command_labelled",
+          "command_mislabelled",
+          "missing_samples",
+          "swapped_undocumented",
+          "wrist_labelled",
+          "wrist_mislabelled"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 90,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.15640797908079146,
+            "p95": 0.20329096901467136,
+            "max": 0.21930635800403728
+          },
+          "object_mm": {
+            "mean": 0.10018912395747856,
+            "p95": 0.11118767602178822,
+            "max": 0.1190661380584128
+          },
+          "rotation_deg": {
+            "mean": 0.057437562257331355,
+            "p95": 0.06720947591231959,
+            "max": 0.07075651915415668
+          },
+          "pulse_ms": {
+            "mean": 0.2745772636518762,
+            "p95": 0.4574225042379254,
+            "max": 0.4994501070854085
+          },
+          "sample_clock_ms": {
+            "mean": 0.07537944923932116,
+            "p95": 0.17352333025364428,
+            "max": 0.24926645683365223
+          },
+          "transition_ms": {
+            "mean": 7.723963780751859,
+            "p95": 9.915795177448672,
+            "max": 10.050962623417092
+          },
+          "force_fraction": {
+            "mean": 0.009903497164332168,
+            "p95": 0.01015976357264843,
+            "max": 0.010591932414695138
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": false,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.15640797908079146,
+            "p95": 0.20329096901467136,
+            "max": 0.21930635800403728
+          },
+          "object_mm": {
+            "mean": 0.10018912395747856,
+            "p95": 0.11118767602178822,
+            "max": 0.1190661380584128
+          },
+          "rotation_deg": {
+            "mean": 0.057437562257331355,
+            "p95": 0.06720947591231959,
+            "max": 0.07075651915415668
+          },
+          "pulse_ms": {
+            "mean": 0.2745772636518762,
+            "p95": 0.4574225042379254,
+            "max": 0.4994501070854085
+          },
+          "sample_clock_ms": {
+            "mean": 0.07537944923932116,
+            "p95": 0.17352333025364428,
+            "max": 0.24926645683365223
+          },
+          "transition_ms": {
+            "mean": 7.723963780751859,
+            "p95": 9.915795177448672,
+            "max": 10.050962623417092
+          },
+          "force_fraction": {
+            "mean": 0.009903497164332168,
+            "p95": 0.01015976357264843,
+            "max": 0.010591932414695138
+          },
+          "bound_position_mm": {
+            "mean": 0.5365834890704793,
+            "p95": 0.5613243704675978,
+            "max": 0.5747150547261012
+          },
+          "bound_rotation_deg": {
+            "mean": 0.13116032051444818,
+            "p95": 0.1355402822974366,
+            "max": 0.13756527972436142
+          },
+          "bound_clock_ms": {
+            "mean": 0.619185344048027,
+            "p95": 0.6861586021213176,
+            "max": 0.7551791880741838
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    },
+    {
+      "group": "sensors",
+      "format": "rpp.cm.s",
+      "status": "PASSED",
+      "B": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 80,
+        "wrongly_accepted_kinds": [
+          "calibration_expired",
+          "check_missing",
+          "command_labelled",
+          "command_mislabelled",
+          "missing_samples",
+          "swapped_undocumented",
+          "wrist_labelled",
+          "wrist_mislabelled"
+        ],
+        "candidates_normal": 0,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 90,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16261165026213942,
+            "p95": 0.20905699026916885,
+            "max": 0.2146323379173078
+          },
+          "object_mm": {
+            "mean": 0.10007529866181358,
+            "p95": 0.1096712339941171,
+            "max": 0.11314508454532725
+          },
+          "rotation_deg": {
+            "mean": 0.057670975494507726,
+            "p95": 0.06992450146384163,
+            "max": 0.07109764714543951
+          },
+          "pulse_ms": {
+            "mean": 0.28813663048541827,
+            "p95": 0.44069592566202687,
+            "max": 0.4947227794787068
+          },
+          "sample_clock_ms": {
+            "mean": 0.06506872048532841,
+            "p95": 0.16536465247121157,
+            "max": 0.19703300532825097
+          },
+          "transition_ms": {
+            "mean": 7.915955959694258,
+            "p95": 9.912534826728248,
+            "max": 10.062789704704755
+          },
+          "force_fraction": {
+            "mean": 0.009937252035824623,
+            "p95": 0.01019712950234837,
+            "max": 0.010578227157540745
+          },
+          "bound_position_mm": null,
+          "bound_rotation_deg": null,
+          "bound_clock_ms": null
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": false,
+          "no_wrong_acceptance": false,
+          "no_candidate_across_break": true,
+          "channels": false,
+          "no_unsourced_rows": true
+        }
+      },
+      "C": {
+        "normal": 100,
+        "normal_usable": 100,
+        "refuse": 100,
+        "wrongly_accepted": 0,
+        "wrongly_accepted_kinds": [],
+        "candidates_normal": 100,
+        "candidates_across_break": 0,
+        "channels_wrongly_passed": 0,
+        "channels_wrongly_refused": 0,
+        "contact_mismatches": 0,
+        "bound_violations": 0,
+        "unsourced_rows": 0,
+        "errors": {
+          "position_mm": {
+            "mean": 0.16261165026213942,
+            "p95": 0.20905699026916885,
+            "max": 0.2146323379173078
+          },
+          "object_mm": {
+            "mean": 0.10007529866181358,
+            "p95": 0.1096712339941171,
+            "max": 0.11314508454532725
+          },
+          "rotation_deg": {
+            "mean": 0.057670975494507726,
+            "p95": 0.06992450146384163,
+            "max": 0.07109764714543951
+          },
+          "pulse_ms": {
+            "mean": 0.28813663048541827,
+            "p95": 0.44069592566202687,
+            "max": 0.4947227794787068
+          },
+          "sample_clock_ms": {
+            "mean": 0.06506872048532841,
+            "p95": 0.16536465247121157,
+            "max": 0.19703300532825097
+          },
+          "transition_ms": {
+            "mean": 7.915955959694258,
+            "p95": 9.912534826728248,
+            "max": 10.062789704704755
+          },
+          "force_fraction": {
+            "mean": 0.009937252035824623,
+            "p95": 0.01019712950234837,
+            "max": 0.010578227157540745
+          },
+          "bound_position_mm": {
+            "mean": 0.5380075449581373,
+            "p95": 0.5663606159162742,
+            "max": 0.589951970080179
+          },
+          "bound_rotation_deg": {
+            "mean": 0.131569252848169,
+            "p95": 0.13582392195808973,
+            "max": 0.13987087093776043
+          },
+          "bound_clock_ms": {
+            "mean": 0.6150959872188526,
+            "p95": 0.6909417498242675,
+            "max": 0.7507486974755612
+          }
+        },
+        "checks": {
+          "complete": true,
+          "normal_all_usable": true,
+          "position": true,
+          "rotation": true,
+          "clock": true,
+          "contact": true,
+          "force": true,
+          "error_bounds": true,
+          "no_wrong_acceptance": true,
+          "no_candidate_across_break": true,
+          "channels": true,
+          "no_unsourced_rows": true
+        }
+      }
+    }
+  ]
+}

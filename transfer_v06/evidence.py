@@ -116,7 +116,7 @@ class Carry:
     status: str = "observed_candidate_only"
 
 
-def carry(log: Episode) -> Carry | None:
+def carry(log: Episode, *, max_gap=0.060000001) -> Carry | None:
     """First continuous bilateral hold with tool proximity, lift and displacement."""
     if log.mapping != COMMON:
         raise ValueError("translate first")
@@ -138,7 +138,7 @@ def carry(log: Episode) -> Carry | None:
             and row.tool_xyz is not None
             and dist(row.object_xyz, row.tool_xyz) <= 0.012
         )
-        if start is not None and (not supported or row.time - log.samples[i - 1].time > 0.060000001):
+        if start is not None and (not supported or row.time - log.samples[i - 1].time > max_gap):
             found = candidate(start, i - 1)
             if found:
                 return found
