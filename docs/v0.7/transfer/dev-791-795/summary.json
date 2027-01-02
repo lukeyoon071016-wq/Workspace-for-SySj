@@ -1,0 +1,559 @@
+{
+ "schema": "brown.transfer.v0.7-m4",
+ "scope": "SIMULATION_ONLY",
+ "physical_reuse": "BLOCKED",
+ "purpose": "DEVELOPMENT",
+ "status": "COMPLETED",
+ "selection_sha256": "f9e441ac4be2f6cb677a3367317fc6988cd1b978a41eee07702b10c5d951d3fa",
+ "pilot": {
+  "seed": 790,
+  "source_careful": {
+   "n": 22,
+   "successes": 22,
+   "violations": 0,
+   "reasons": {
+    "success": 22
+   }
+  },
+  "target": {
+   "n": 32,
+   "successes": 32,
+   "violations": 0,
+   "reasons": {
+    "success": 32
+   }
+  },
+  "passed": true
+ },
+ "decisions_made": 58240,
+ "physics_runs": 23524,
+ "needs": [
+  {
+   "seed": 791,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.12,
+   "lower_bound_s": 91.12,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "PA",
+   "status": "NOT_CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": null,
+   "lower_bound_s": 45.44,
+   "test_successes": 101,
+   "test_violations": 1,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "PR",
+   "status": "NOT_CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": null,
+   "lower_bound_s": 45.44,
+   "test_successes": 101,
+   "test_violations": 1,
+   "n": 104
+  },
+  {
+   "seed": 791,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "A",
+   "status": "NOT_CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": null,
+   "lower_bound_s": 90.66,
+   "test_successes": 92,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 90.66,
+   "lower_bound_s": 90.66,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 98,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 90.66,
+   "lower_bound_s": 90.66,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 792,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "A",
+   "status": "NOT_CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": null,
+   "lower_bound_s": 139.96,
+   "test_successes": 93,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "PA",
+   "status": "NOT_CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": null,
+   "lower_bound_s": 46.74,
+   "test_successes": 97,
+   "test_violations": 1,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "PR",
+   "status": "NOT_CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": null,
+   "lower_bound_s": 46.74,
+   "test_successes": 97,
+   "test_violations": 1,
+   "n": 104
+  },
+  {
+   "seed": 793,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 138.78,
+   "lower_bound_s": 138.78,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 4,
+   "last_tried": 4,
+   "seconds": 22.14,
+   "lower_bound_s": 22.14,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 45.94,
+   "lower_bound_s": 45.94,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 45.94,
+   "lower_bound_s": 45.94,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 794,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 45.94,
+   "lower_bound_s": 45.94,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 138.54,
+   "lower_bound_s": 138.54,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 46.12,
+   "lower_bound_s": 46.12,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 46.12,
+   "lower_bound_s": 46.12,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 795,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  }
+ ],
+ "totals_s": {
+  "A": {
+   "seconds": 599.06,
+   "confirmed_seeds": 3
+  },
+  "PR": {
+   "seconds": 228.96,
+   "confirmed_seeds": 3
+  },
+  "PA": {
+   "seconds": 228.96,
+   "confirmed_seeds": 3
+  },
+  "PT": {
+   "seconds": 45.94,
+   "confirmed_seeds": 5
+  },
+  "PH": {
+   "seconds": 45.94,
+   "confirmed_seeds": 5
+  },
+  "ES": {
+   "seconds": 45.94,
+   "confirmed_seeds": 5
+  },
+  "EP": {
+   "seconds": 22.14,
+   "confirmed_seeds": 5
+  }
+ },
+ "ep_confirmed_on_every_seed": true,
+ "hypothesis_1": {
+  "per_seed": [
+   {
+    "seed": 791,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": 0.0
+   },
+   {
+    "seed": 792,
+    "saving_vs_A": 1.0,
+    "baseline": "LOWER_BOUND",
+    "success_difference": 0.1154
+   },
+   {
+    "seed": 793,
+    "saving_vs_A": 1.0,
+    "baseline": "LOWER_BOUND",
+    "success_difference": 0.0673
+   },
+   {
+    "seed": 794,
+    "saving_vs_A": 0.8405,
+    "baseline": "MEASURED",
+    "success_difference": -0.0385
+   },
+   {
+    "seed": 795,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": 0.0769
+   }
+  ],
+  "saving_vs_A_ci95": [
+   0.8972,
+   1.0
+  ],
+  "saving_vs_A": 0.963,
+  "verdict": "SUPPORTED_IN_SIMULATION"
+ },
+ "hypothesis_2": {
+  "confirmed_on_every_seed": true,
+  "saving_vs_PR": 0.9033,
+  "saving_vs_PR_ci95": [
+   0.2799,
+   1.0
+  ],
+  "extra_vs_PH_s": -23.8,
+  "allowed_extra_s": 59.906,
+  "extra_vs_PH_ci95_s": [
+   -71.4,
+   0.0
+  ],
+  "seeds_worse_than_PH": [],
+  "passed": true,
+  "human_marks_used": 0,
+  "verdict": "SUPPORTED_IN_SIMULATION"
+ },
+ "one_threshold_rule": {
+  "confirmed_on_every_seed": true,
+  "saving_vs_PR": 0.7994,
+  "saving_vs_PR_ci95": [
+   -0.4941,
+   1.0
+  ],
+  "extra_vs_PH_s": 0.0,
+  "allowed_extra_s": 59.906,
+  "extra_vs_PH_ci95_s": [
+   0.0,
+   0.0
+  ],
+  "seeds_worse_than_PH": [],
+  "passed": true
+ },
+ "brown_specific_claim": false,
+ "cost_verdict": "UNMEASURED_COST"
+}

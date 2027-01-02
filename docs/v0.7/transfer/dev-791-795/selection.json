@@ -1,0 +1,217 @@
+{
+ "manifest_sha256": "fc3252f11d5b21a3c4588a331dd27e325a2c4e39c641957b86672f60b22c7226",
+ "validation_sha256": "54685e1f73ab7fe0744e938f5ce8839aa37ed569e60f9ebb907bf49ba1cd52a6",
+ "training_sha256": "043124b4f39655a7273382de1813a9cc0d91601cfbeec20c8c2e471b1b8ba5f6",
+ "selected": [
+  {
+   "seed": 791,
+   "method": "A",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 791,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "A",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "PA",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "PR",
+   "budget": 16,
+   "reason": null
+  },
+  {
+   "seed": 792,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 793,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "EP",
+   "budget": 4,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "ES",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "PA",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "PH",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "PR",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 794,
+   "method": "PT",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "A",
+   "budget": 24,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "EP",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "ES",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "PA",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "PH",
+   "budget": 0,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "PR",
+   "budget": 8,
+   "reason": null
+  },
+  {
+   "seed": 795,
+   "method": "PT",
+   "budget": 0,
+   "reason": null
+  }
+ ]
+}
