@@ -1,0 +1,96 @@
+{
+ "elapsed_s": 6921.2,
+ "workers": 5,
+ "seeds": [
+  {
+   "seed": 701,
+   "demonstrate_and_record_s": 111.745,
+   "brown_observe_s": 0.779,
+   "brown_decide_and_reconstruct_s": 55.504,
+   "select_rows_s": 0.062,
+   "validation_s": 2001.354,
+   "test_s": 1162.065
+  },
+  {
+   "seed": 702,
+   "demonstrate_and_record_s": 112.248,
+   "brown_observe_s": 0.75,
+   "brown_decide_and_reconstruct_s": 55.555,
+   "select_rows_s": 0.067,
+   "validation_s": 2043.933,
+   "test_s": 1207.662
+  },
+  {
+   "seed": 703,
+   "demonstrate_and_record_s": 111.603,
+   "brown_observe_s": 0.75,
+   "brown_decide_and_reconstruct_s": 53.91,
+   "select_rows_s": 0.068,
+   "validation_s": 1792.075,
+   "test_s": 1076.567
+  },
+  {
+   "seed": 704,
+   "demonstrate_and_record_s": 113.415,
+   "brown_observe_s": 0.821,
+   "brown_decide_and_reconstruct_s": 58.658,
+   "select_rows_s": 0.059,
+   "validation_s": 2010.311,
+   "test_s": 1183.73
+  },
+  {
+   "seed": 705,
+   "demonstrate_and_record_s": 111.988,
+   "brown_observe_s": 0.85,
+   "brown_decide_and_reconstruct_s": 53.464,
+   "select_rows_s": 0.068,
+   "validation_s": 1650.88,
+   "test_s": 1039.512
+  },
+  {
+   "seed": 706,
+   "demonstrate_and_record_s": 108.682,
+   "brown_observe_s": 0.816,
+   "brown_decide_and_reconstruct_s": 53.463,
+   "select_rows_s": 0.042,
+   "validation_s": 2166.47,
+   "test_s": 1330.072
+  },
+  {
+   "seed": 707,
+   "demonstrate_and_record_s": 109.158,
+   "brown_observe_s": 0.859,
+   "brown_decide_and_reconstruct_s": 51.847,
+   "select_rows_s": 0.069,
+   "validation_s": 2011.103,
+   "test_s": 1189.384
+  },
+  {
+   "seed": 708,
+   "demonstrate_and_record_s": 109.977,
+   "brown_observe_s": 0.854,
+   "brown_decide_and_reconstruct_s": 51.92,
+   "select_rows_s": 0.059,
+   "validation_s": 1789.798,
+   "test_s": 1036.109
+  },
+  {
+   "seed": 709,
+   "demonstrate_and_record_s": 112.095,
+   "brown_observe_s": 0.915,
+   "brown_decide_and_reconstruct_s": 54.92,
+   "select_rows_s": 0.068,
+   "validation_s": 1913.914,
+   "test_s": 1197.448
+  },
+  {
+   "seed": 710,
+   "demonstrate_and_record_s": 112.591,
+   "brown_observe_s": 0.866,
+   "brown_decide_and_reconstruct_s": 57.212,
+   "select_rows_s": 0.053,
+   "validation_s": 1963.268,
+   "test_s": 1286.858
+  }
+ ]
+}

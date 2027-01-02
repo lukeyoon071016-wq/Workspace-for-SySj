@@ -1,0 +1,980 @@
+{
+ "schema": "brown.transfer.v0.7-m4",
+ "scope": "SIMULATION_ONLY",
+ "physical_reuse": "BLOCKED",
+ "purpose": "MAIN_STUDY",
+ "status": "COMPLETED",
+ "selection_sha256": "4d2a981de4aa60138aa38b5a1e0bc6a17d3757e00723480bf4c0e82f090e2832",
+ "pilot": {
+  "seed": 720,
+  "source_careful": {
+   "n": 22,
+   "successes": 22,
+   "violations": 0,
+   "reasons": {
+    "success": 22
+   }
+  },
+  "target": {
+   "n": 32,
+   "successes": 32,
+   "violations": 0,
+   "reasons": {
+    "success": 32
+   }
+  },
+  "passed": true
+ },
+ "decisions_made": 116480,
+ "physics_runs": 49185,
+ "needs": [
+  {
+   "seed": 701,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 137.04,
+   "lower_bound_s": 137.04,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "EP",
+   "status": "NOT_CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": null,
+   "lower_bound_s": 0,
+   "test_successes": 92,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.04,
+   "lower_bound_s": 91.04,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.04,
+   "lower_bound_s": 91.04,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 701,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 137.42,
+   "lower_bound_s": 137.42,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 137.42,
+   "lower_bound_s": 137.42,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 101,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 137.42,
+   "lower_bound_s": 137.42,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 702,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 101,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.26,
+   "lower_bound_s": 91.26,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 45.54,
+   "lower_bound_s": 45.54,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 45.54,
+   "lower_bound_s": 45.54,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 703,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 140.08,
+   "lower_bound_s": 140.08,
+   "test_successes": 101,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 1,
+   "last_tried": 1,
+   "seconds": 6.64,
+   "lower_bound_s": 6.64,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 47.16,
+   "lower_bound_s": 47.16,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 47.16,
+   "lower_bound_s": 47.16,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 47.16,
+   "lower_bound_s": 47.16,
+   "test_successes": 96,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 704,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 47.16,
+   "lower_bound_s": 47.16,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 90.66,
+   "lower_bound_s": 90.66,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 94,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 1,
+   "last_tried": 1,
+   "seconds": 4.88,
+   "lower_bound_s": 4.88,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 1,
+   "last_tried": 1,
+   "seconds": 4.88,
+   "lower_bound_s": 4.88,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 705,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.46,
+   "lower_bound_s": 91.46,
+   "test_successes": 100,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.46,
+   "lower_bound_s": 91.46,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 91.46,
+   "lower_bound_s": 91.46,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 706,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "A",
+   "status": "NOT_CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": null,
+   "lower_bound_s": 141.9,
+   "test_successes": 93,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 98,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 46.48,
+   "lower_bound_s": 46.48,
+   "test_successes": 98,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": 46.48,
+   "lower_bound_s": 46.48,
+   "test_successes": 98,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 707,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 32,
+   "last_tried": 32,
+   "seconds": 184.5,
+   "lower_bound_s": 184.5,
+   "test_successes": 101,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "ES",
+   "status": "NOT_CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": null,
+   "lower_bound_s": 0,
+   "test_successes": 93,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 138.46,
+   "lower_bound_s": 138.46,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "PH",
+   "status": "NOT_CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": null,
+   "lower_bound_s": 0,
+   "test_successes": 93,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 138.46,
+   "lower_bound_s": 138.46,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 708,
+   "method": "PT",
+   "status": "NOT_CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": null,
+   "lower_bound_s": 0,
+   "test_successes": 93,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "A",
+   "status": "CONFIRMED",
+   "budget": 24,
+   "last_tried": 24,
+   "seconds": 139.48,
+   "lower_bound_s": 139.48,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 92.9,
+   "lower_bound_s": 92.9,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 16,
+   "last_tried": 16,
+   "seconds": 92.9,
+   "lower_bound_s": 92.9,
+   "test_successes": 103,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 709,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "A",
+   "status": "NOT_CONFIRMED",
+   "budget": 8,
+   "last_tried": 8,
+   "seconds": null,
+   "lower_bound_s": 45.92,
+   "test_successes": 95,
+   "test_violations": 2,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "EP",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 104,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "ES",
+   "status": "CONFIRMED",
+   "budget": 0,
+   "last_tried": 0,
+   "seconds": 0,
+   "lower_bound_s": 0,
+   "test_successes": 102,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "PA",
+   "status": "CONFIRMED",
+   "budget": 4,
+   "last_tried": 4,
+   "seconds": 23.86,
+   "lower_bound_s": 23.86,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "PH",
+   "status": "CONFIRMED",
+   "budget": 2,
+   "last_tried": 2,
+   "seconds": 12.04,
+   "lower_bound_s": 12.04,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "PR",
+   "status": "CONFIRMED",
+   "budget": 4,
+   "last_tried": 4,
+   "seconds": 23.86,
+   "lower_bound_s": 23.86,
+   "test_successes": 99,
+   "test_violations": 0,
+   "n": 104
+  },
+  {
+   "seed": 710,
+   "method": "PT",
+   "status": "CONFIRMED",
+   "budget": 2,
+   "last_tried": 2,
+   "seconds": 12.04,
+   "lower_bound_s": 12.04,
+   "test_successes": 95,
+   "test_violations": 0,
+   "n": 104
+  }
+ ],
+ "totals_s": {
+  "A": {
+   "seconds": 1199.72,
+   "confirmed_seeds": 8
+  },
+  "PR": {
+   "seconds": 719.2,
+   "confirmed_seeds": 10
+  },
+  "PA": {
+   "seconds": 719.2,
+   "confirmed_seeds": 10
+  },
+  "PT": {
+   "seconds": 59.2,
+   "confirmed_seeds": 9
+  },
+  "PH": {
+   "seconds": 59.2,
+   "confirmed_seeds": 9
+  },
+  "ES": {
+   "seconds": 6.64,
+   "confirmed_seeds": 9
+  },
+  "EP": {
+   "seconds": 0,
+   "confirmed_seeds": 9
+  }
+ },
+ "ep_confirmed_on_every_seed": false,
+ "hypothesis_1": {
+  "per_seed": [
+   {
+    "seed": 701,
+    "saving_vs_A": null,
+    "baseline": "MEASURED",
+    "success_difference": -0.0962
+   },
+   {
+    "seed": 702,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": 0.0
+   },
+   {
+    "seed": 703,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": 0.0096
+   },
+   {
+    "seed": 704,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": -0.0577
+   },
+   {
+    "seed": 705,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": -0.0769
+   },
+   {
+    "seed": 706,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": 0.0288
+   },
+   {
+    "seed": 707,
+    "saving_vs_A": 1.0,
+    "baseline": "LOWER_BOUND",
+    "success_difference": 0.0481
+   },
+   {
+    "seed": 708,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": -0.0577
+   },
+   {
+    "seed": 709,
+    "saving_vs_A": 1.0,
+    "baseline": "MEASURED",
+    "success_difference": -0.0096
+   },
+   {
+    "seed": 710,
+    "saving_vs_A": 1.0,
+    "baseline": "LOWER_BOUND",
+    "success_difference": 0.0865
+   }
+  ],
+  "verdict": "NOT_SUPPORTED"
+ },
+ "hypothesis_2": {
+  "confirmed_on_every_seed": false,
+  "passed": false,
+  "human_marks_used": 0,
+  "verdict": "NOT_SUPPORTED"
+ },
+ "one_threshold_rule": {
+  "confirmed_on_every_seed": false,
+  "passed": false
+ },
+ "brown_specific_claim": false,
+ "cost_verdict": "UNMEASURED_COST"
+}

@@ -1,5 +1,7 @@
 """The M4 study: who may read what, the freeze, and the contract's verdict rules."""
 
+import importlib.util
+import json
 import tempfile
 import unittest
 from collections import Counter
@@ -249,6 +251,29 @@ class Verdict(unittest.TestCase):
         _, result = judged(cells, seconds)
         self.assertEqual(result["hypothesis_2"]["seeds_worse_than_PH"], [5])
         self.assertEqual((result["hypothesis_1"]["verdict"], result["hypothesis_2"]["verdict"]), ("NOT_SUPPORTED",) * 2)
+
+
+
+class Published(unittest.TestCase):
+    """The main study, recomputed from its scene ledger by code that does not import the study."""
+
+    folder = Path(__file__).resolve().parents[1] / "docs/v0.7/transfer"
+
+    def test_verdict_follows_from_the_ledger(self):
+        spec = importlib.util.spec_from_file_location("recompute", self.folder / "recompute.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        result = module.recompute(self.folder / "main-701-710")
+        self.assertEqual(tuple(result["seeds"]), s.SEEDS)
+        self.assertEqual((result["hypothesis_1"], result["hypothesis_2"], result["one_threshold_rule"]), (False,) * 3)
+
+    def test_failure_is_published_as_a_failure(self):
+        summary = json.loads((self.folder / "main-701-710/summary.json").read_text(encoding="utf-8"))
+        self.assertEqual((summary["purpose"], summary["status"]), ("MAIN_STUDY", "COMPLETED"))
+        self.assertFalse(summary["ep_confirmed_on_every_seed"] or summary["brown_specific_claim"])
+        self.assertEqual(summary["cost_verdict"], "UNMEASURED_COST")
+        lost = [n for n in summary["needs"] if n["method"] == "EP" and n["status"] != "CONFIRMED"]
+        self.assertEqual([(n["seed"], n["test_successes"], n["seconds"]) for n in lost], [(701, 92, None)])
 
 
 if __name__ == "__main__":

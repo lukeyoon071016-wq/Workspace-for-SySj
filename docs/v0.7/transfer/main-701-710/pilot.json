@@ -1,0 +1,20 @@
+{
+ "seed": 720,
+ "source_careful": {
+  "n": 22,
+  "successes": 22,
+  "violations": 0,
+  "reasons": {
+   "success": 22
+  }
+ },
+ "target": {
+  "n": 32,
+  "successes": 32,
+  "violations": 0,
+  "reasons": {
+   "success": 32
+  }
+ },
+ "passed": true
+}
